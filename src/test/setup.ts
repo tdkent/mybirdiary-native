@@ -14,12 +14,33 @@ jest.mock("react-native-appwrite", () => ({
 	})),
 
 	TablesDB: jest.fn().mockImplementation(() => ({
+		createRow: jest.fn(),
+		getRow: jest.fn(),
 		listRows: jest.fn(),
 	})),
 
 	ID: {
 		// Neutral default; tests that assert a specific id override it with mockReturnValueOnce
 		unique: jest.fn().mockReturnValue("unique-id"),
+	},
+
+	// Query, Permission and Role are pure string builders. The real SDK can't be
+	// loaded with jest.requireActual (it pulls in ESM-only mqtt), so these copy
+	// the output format of the SDK's implementations for the helpers the app uses.
+	Query: {
+		select: (attributes: string[]) =>
+			JSON.stringify({ method: "select", values: attributes }),
+	},
+
+	Permission: {
+		read: (role: string) => `read("${role}")`,
+		update: (role: string) => `update("${role}")`,
+		delete: (role: string) => `delete("${role}")`,
+	},
+
+	Role: {
+		user: (id: string, status = "") =>
+			status === "" ? `user:${id}` : `user:${id}/${status}`,
 	},
 
 	AppwriteException: class AppwriteException extends Error {
