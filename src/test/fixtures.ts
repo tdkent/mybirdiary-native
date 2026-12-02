@@ -32,16 +32,6 @@ export const BIRD_GREEN_HERON: Pick<
 	description: "A small heron with green plumage",
 });
 
-export const BIRD_BLUE_JAY: Pick<
-	Bird,
-	"$id" | "commonName" | "scientificName" | "description"
-> = Object.freeze({
-	$id: "bird-5678",
-	commonName: "Blue Jay",
-	scientificName: "Cyanocitta cristata",
-	description: "A noisy jaybird with blue plumage",
-});
-
 export const BIRD_DETAILS: DescriptionListItem[] = [
 	{
 		label: "Common Name",

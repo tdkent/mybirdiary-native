@@ -4,7 +4,7 @@ import BirdsScreen from "@/app/(app)/(tabs)/birds";
 import BirdDetailsScreen from "@/app/(app)/(tabs)/birds/[id]";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
-import { BIRD_BLUE_JAY } from "@/test/fixtures";
+import { BIRD_GREEN_HERON } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRDS,
 	MOCK_BIRD_ROW,
@@ -42,10 +42,10 @@ describe("BirdsScreen", () => {
 			{ wrapper: createQueryWrapper(createTestQueryClient()) },
 		);
 
-		const listItem = await screen.findByText(BIRD_BLUE_JAY.commonName);
+		const listItem = await screen.findByText(BIRD_GREEN_HERON.commonName);
 		const user = userEvent.setup();
 		await user.press(listItem);
 
-		expect(screen).toHavePathname(`/birds/${BIRD_BLUE_JAY.$id}`);
+		expect(screen).toHavePathname(`/birds/${BIRD_GREEN_HERON.$id}`);
 	});
 });

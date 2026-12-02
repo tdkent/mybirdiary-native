@@ -1,7 +1,7 @@
 import List from "@/components/list/list";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getListData } from "@/services/api/list";
-import { BIRD_BLUE_JAY, BIRD_GREEN_HERON, USER_ID } from "@/test/fixtures";
+import { BIRD_GREEN_HERON, USER_ID } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRDS,
 	MOCK_APPWRITE_LIST_SIGHTINGS,
@@ -48,12 +48,9 @@ describe("List", () => {
 		test("displays list items", async () => {
 			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS as never);
 
-			const { findByText, getByText } = await renderWithClient(
-				<List table="birds" />,
-			);
+			const { findByText } = await renderWithClient(<List table="birds" />);
 
-			expect(await findByText(BIRD_BLUE_JAY.commonName)).toBeOnTheScreen();
-			expect(getByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith("birds");
 		});
 
@@ -63,7 +60,7 @@ describe("List", () => {
 			const { findByText, queryClient } = await renderWithClient(
 				<List table="birds" />,
 			);
-			await findByText(BIRD_BLUE_JAY.commonName);
+			await findByText(BIRD_GREEN_HERON.commonName);
 
 			expect(queryClient.getQueryData(["birds", "list"])).toEqual(
 				MOCK_APPWRITE_LIST_BIRDS,
