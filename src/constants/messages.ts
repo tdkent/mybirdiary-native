@@ -17,12 +17,14 @@ export const ERROR_MESSAGES = {
 	REQUIRED_PASSWORD: "Password is required.",
 	SIGHTING_NAME_REQUIRED: "Name is required.",
 	SIGHTING_DESCRIPTION_LENGTH: "Description must be less than 150 characters.",
+	UNAUTHORIZED: "You are not authorized to view this resource.",
 	UNKNOWN_ERROR: "An unknown exception occurred.",
 } as const;
 
 /** Map Appwrite error types to UI messages. */
 export const appwriteErrorMessage = {
 	general_argument_invalid: ERROR_MESSAGES.INVALID_CREDENTIALS,
+	general_unauthorized_scope: ERROR_MESSAGES.UNAUTHORIZED,
 	user_already_exists: ERROR_MESSAGES.REGISTERED_EMAIL,
 	user_invalid_credentials: ERROR_MESSAGES.INCORRECT_CREDENTIALS,
 } as const;
