@@ -70,8 +70,8 @@ The import alias is `@/*` → `src/*`. All file names outside `src/app/` are keb
 
 ## Testing
 
-Tests live in `src/__tests__/{components,constants,context,lib,screens,services}`, mirroring `src/` with kebab-case names. Support files live in `src/test/`, outside `__tests__/`, because Jest treats every file under `__tests__/` as a suite. `src/test/setup.ts` globally mocks:
-- `react-native-appwrite` (Client, Account, TablesDB, ID, AppwriteException)
+Tests live in `src/__tests__/{components,constants,context,lib,screens,services}`, mirroring `src/` with kebab-case names. Support files live in `src/test/`, outside `__tests__/`, because Jest treats every file under `__tests__/` as a suite. `src/test/env.ts` (Jest `setupFiles`) sets fixed `EXPO_PUBLIC_*` values before any module loads, so `CONFIG` is the same locally and in CI, where there's no `.env`. `src/test/setup.ts` globally mocks:
+- `react-native-appwrite`: Client, Account, TablesDB (`listRows`, `getRow`, `createRow`), ID and AppwriteException, plus fakes for `Query.select`, `Permission.read/update/delete` and `Role.user`. The fakes copy the SDK's string output. The real SDK can't be loaded with `jest.requireActual` because it pulls in ESM-only `mqtt`, so add a fake here when a service starts using another helper.
 - `uniwind`
 
 It also silences `console.error` and calls `jest.clearAllMocks()` before each test.

@@ -13,6 +13,10 @@ describe("getErrorMessage", () => {
 			type: "general_argument_invalid",
 			msg: ERROR_MESSAGES.INVALID_CREDENTIALS,
 		},
+		{
+			type: "general_unauthorized_scope",
+			msg: ERROR_MESSAGES.UNAUTHORIZED,
+		},
 		{ type: "user_already_exists", msg: ERROR_MESSAGES.REGISTERED_EMAIL },
 		{
 			type: "user_invalid_credentials",

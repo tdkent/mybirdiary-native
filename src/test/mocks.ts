@@ -1,7 +1,6 @@
 import type { Models } from "react-native-appwrite";
 import type { Auth } from "@/context/auth-context";
 import {
-	BIRD_BLUE_JAY,
 	BIRD_GREEN_HERON,
 	SIGHTING_BASE,
 	USER_EMAIL,
@@ -52,12 +51,6 @@ export const MOCK_EMPTY_APPWRITE_LIST = Object.freeze({
 	total: 0,
 });
 
-/** Appwrite list with 2 bird results */
-export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
-	rows: [BIRD_GREEN_HERON, BIRD_BLUE_JAY],
-	total: 2,
-});
-
 /** Appwrite default row */
 export const MOCK_DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 	$id: "",
@@ -101,5 +94,11 @@ export const MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION: Sighting = Object.freeze(
 /** Appwrite list with 1 sighting result */
 export const MOCK_APPWRITE_LIST_SIGHTINGS = Object.freeze({
 	rows: [MOCK_SIGHTING_ROW],
+	total: 1,
+});
+
+/** Appwrite list with 1 bird result */
+export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
+	rows: [MOCK_BIRD_ROW],
 	total: 1,
 });
