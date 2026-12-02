@@ -1,3 +1,4 @@
+import { AppwriteException } from "react-native-appwrite";
 import Details from "@/components/details/details";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
@@ -23,7 +24,7 @@ describe("Details", () => {
 
 		test("displays error message if an error occurs", async () => {
 			mockGetDetailsData.mockRejectedValue(
-				new Error(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				new AppwriteException(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
 			);
 
 			const { findByText } = await renderWithClient(
