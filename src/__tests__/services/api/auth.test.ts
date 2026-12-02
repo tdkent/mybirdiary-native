@@ -11,6 +11,9 @@ const mockGet = jest.mocked(account.get);
 
 describe("createSession", () => {
 	test("calls account.createEmailPasswordSession with the correct inputs", async () => {
+		mockCreateEmailPasswordSession.mockResolvedValueOnce({} as never);
+		mockGet.mockResolvedValueOnce(MOCK_USER);
+
 		await createSession(VALID_LOGIN);
 
 		expect(mockCreateEmailPasswordSession).toHaveBeenCalledTimes(1);

@@ -100,5 +100,5 @@ export const MOCK_APPWRITE_LIST_SIGHTINGS = Object.freeze({
 /** Appwrite list with 1 bird result */
 export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
 	rows: [MOCK_BIRD_ROW],
-	total: 2,
+	total: 1,
 });

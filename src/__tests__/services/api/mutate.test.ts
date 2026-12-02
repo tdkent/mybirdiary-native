@@ -8,24 +8,16 @@ import type { SightingFormInputs } from "@/types/forms";
 
 const mockCreateRow = jest.mocked(tablesDB.createRow);
 
-const NOW = new Date(2026, 10, 27, 12, 0);
-
 const CREATE_SIGHTING_INPUTS: SightingFormInputs = {
 	commonName: BIRD_GREEN_HERON.commonName,
-	date: NOW,
+	date: new Date("2026-11-27T12:00:00.000Z"),
 	description: SIGHTING_BASE.description,
 };
 
 describe("createSighting", () => {
-	beforeEach(() => {
-		jest.useFakeTimers({ now: NOW });
-	});
-
-	afterEach(() => {
-		jest.useRealTimers();
-	});
-
 	test("calls createRow with correct inputs and permissions", async () => {
+		mockCreateRow.mockResolvedValueOnce({} as never);
+
 		const result = await createSighting({
 			userId: USER_ID,
 			formValues: CREATE_SIGHTING_INPUTS,
@@ -47,7 +39,7 @@ describe("createSighting", () => {
 				Permission.delete(Role.user(USER_ID)),
 			],
 		});
-		expect(result).toEqual(undefined);
+		expect(result).toBeUndefined();
 	});
 
 	test("fetch failed error throws with correct message", async () => {
