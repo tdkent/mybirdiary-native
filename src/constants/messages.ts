@@ -17,7 +17,7 @@ export const ERROR_MESSAGES = {
 	REQUIRED_PASSWORD: "Password is required.",
 	SIGHTING_NAME_REQUIRED: "Name is required.",
 	SIGHTING_DESCRIPTION_LENGTH: "Description must be less than 150 characters.",
-	UNAUTHORIZED: "You are not authorized to view this resource.",
+	UNAUTHORIZED: "Your session has expired. Please sign in again.",
 	UNKNOWN_ERROR: "An unknown exception occurred.",
 } as const;
 
