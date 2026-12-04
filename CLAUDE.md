@@ -4,21 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-My Birdiary is an Expo (SDK 58, React Native 0.88, React 19) app for logging bird sightings. The backend is Appwrite (auth plus a TablesDB database with `birds` and `sightings` tables). Styling uses Tailwind v4 through **Uniwind** (`className` on RN components).
+My Birdiary is an Expo (SDK 58, React Native 0.88, React 19) app for logging bird sightings. The backend is Appwrite (auth plus a TablesDB database with `birds`, `bird_families`, `bird_orders`, `bird_images` and `sightings` tables). Styling uses Tailwind v4 through **Uniwind** (`className` on RN components).
 
 The project will be the native version of the web app Birdiary at https://mybirdiary.com.
 
-### MVP 1
+### Milestones
 
-The current project state represents the end goal of MVP #1:
+MVP 1 (finished 12/2/2026): email/password auth, Birdpedia list and details screens, protected sightings list and details screens, and a basic new-sighting form (name, date, description) that submits a hardcoded `birdId`.
 
-- Basic email/password authentication
-- Birdpedia page with list of birds, each linking to a bird details page (currently using dummy data).
-- Protected sightings page with list of user's sightings, each linking to a sighting details page.
-- Basic form creates new sighting with name, date, and description.
-  - API intentionally submits a hardcoded `birdId` value.
+MVP 2 (in progress) moves the app onto the production bird data:
 
-No further features are planned for MVP #1.
+- [x] Build out the database and add production data
+- [ ] Display production data on the Birds list screen
+- [ ] Add Family and Order list and details screens
+- [ ] Display bird images
+- [ ] New-sighting form uses production data
+- [ ] Name input searches bird data to show auto-fill options
+
+The README's "Database" section documents every table's columns, relationships and permissions.
 
 ## Commands
 
@@ -55,7 +58,8 @@ The import alias is `@/*` → `src/*`. All file names outside `src/app/` are keb
 **Data flow**
 - `lib/appwrite.ts` exports the singleton `client`, `account` and `tablesDB`.
 - `constants/tables.ts` exports `TABLES`, one config per table typed `{ [K in TableName]: TableConfig<K> }`: `tableId` (from `CONFIG`), `userScoped`, `select` (Appwrite `Query.select` fields, e.g. `["*", "bird.*"]` to expand the sighting→bird relation), and two row mappers, `listItem` (`href` + `label`) and `details` (`headingText` + `descriptionList`). Each mapper's `row` is typed by `RowFor[K]`.
-- `services/api/` has thin Appwrite wrappers: `list.ts` (`getListData(table)`), `details.ts` (`getDetailsData({ table, rowId })`) and `mutate.ts` (`createSighting`, which sets per-user row permissions). The read functions are generic over the table (`<T extends TableName>`), take the table id and select fields from `TABLES[table]`, and return typed `RowFor[T]` rows. Each one catches and rethrows `new Error(getErrorMessage(e))`, so the UI only ever shows a user-friendly `error.message`.
+- Only `birds` and `sightings` are wired into the app so far (`CONFIG`, `types/db.ts`, `TABLES`). `bird_families`, `bird_orders` and `bird_images` exist in Appwrite but have no env var, row model or `TABLES` entry yet.
+- `services/api/` has thin Appwrite wrappers: `auth.ts` (`createSession`, used by `AuthProvider`), `list.ts` (`getListData(table)`), `details.ts` (`getDetailsData({ table, rowId })`) and `mutate.ts` (`createSighting`, which sets per-user row permissions). The read functions are generic over the table (`<T extends TableName>`), take the table id and select fields from `TABLES[table]`, and return typed `RowFor[T]` rows. Each one catches and rethrows `new Error(getErrorMessage(e))`, so the UI only ever shows a user-friendly `error.message`.
 - `services/errors/get-error-message.ts` (`getErrorMessage`) maps an `AppwriteException.type` to a message through `appwriteErrorMessage` in `constants/messages.ts`. All user-facing strings live in `constants/messages.ts`: `ERROR_MESSAGES` (errors and validation) and `DISPLAY_MESSAGES` (fallback display text such as `UNKNOWN_BIRD`, `NO_DESCRIPTION`).
 - `types/db.ts` defines the row models (`Bird`, `Sighting`), the `RowFor` table→row map and `TableName` (`keyof RowFor`). Generic data components take a `table: T extends TableName` prop and read everything table-specific from `TABLES`:
   - `components/list/list.tsx` takes an optional `userId` prop (required for user-scoped tables like sightings), runs `useQuery` with `queryKeys.list`, and renders a FlatList of `ListItem`, which renders `TABLES[table].listItem(row)`.
@@ -66,7 +70,11 @@ The import alias is `@/*` → `src/*`. All file names outside `src/app/` are keb
 
 **Forms:** `components/forms/` (`auth-form.tsx`, `sighting-form.tsx`) use Formik with Yup schemas in `services/validation/` (`auth.ts`, `sighting.ts`). Form value and mutation types are in `types/forms.ts`. Reusable themed UI primitives are in `components/ui/` (`ThemedText`, `ThemedButton`, `ThemedTextInput`, `ThemedSafeView`). Theme color tokens (`background`, `foreground`, `border`) are defined for light and dark in `src/global.css`.
 
-**Current state:** in `services/api/mutate.ts`, `createSighting` still uses a hardcoded test `birdId`. The form's `commonName` field isn't yet resolved to a bird row.
+**Image attribution:** `constants/licenses.ts` exports `LICENSES`, which maps each `bird_images.license` key (e.g. `cc-by-sa-4.0`, `cc0`, `public-domain`) to `{ label, href }`. `href` is `null` for public domain. Its keys must match the `license` enum in Appwrite. `license` and `author` can be empty on a row, so the UI has to handle both being missing. The credit line is built as `{author}, {license label linked to href}, via Wikimedia Commons`.
+
+**Seed data:** `data/` (gitignored) holds the Appwrite import CSVs: `bird_orders.csv`, `bird_families.csv`, `birds.csv` and `bird-images.csv`. Every row has a stable UUID `$id`, so re-imports and environments keep the same IDs. `bird-images.csv` derives its `$id` as UUIDv5 of `imageKey` under namespace `78c3b419-9813-5693-9e50-2351d049d3a8`. The source images from Wikimedia Commons are in `assets/bird-images/` (gitignored; the current set is in `raw-updated-12032026/`), named `{imageKey}.{ext}` where `imageKey` is `{slugified-common-name}-adult-1-v1`. Most sources are `.jpg`, but 14 are `.jpeg` and 1 is `.png`. They're converted with `sharp` to `.webp` at 300, 800 and 1280 px wide and served from S3 through CloudFront (see the README's "Images" section).
+
+**Current state:** in `services/api/mutate.ts`, `createSighting` still uses a hardcoded test `birdId`. The form's `commonName` field isn't yet resolved to a bird row. The `birds` table was reseeded with UUIDs and the current hardcoded ID isn't in `data/birds.csv`, so it must be replaced with one of those UUIDs or creating a sighting fails.
 
 ## Testing
 
