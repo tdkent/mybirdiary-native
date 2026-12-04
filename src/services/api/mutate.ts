@@ -20,7 +20,7 @@ export async function createSighting({
 			data: {
 				bird: birdId,
 				date: formValues.date,
-				description: formValues.description,
+				notes: formValues.notes,
 			},
 			permissions: [
 				Permission.read(Role.user(userId)),

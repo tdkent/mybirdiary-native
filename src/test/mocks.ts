@@ -61,7 +61,7 @@ export const MOCK_SIGHTING_ROW_WITH_NULL_BIRD: Sighting = Object.freeze({
 export const MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION: Sighting = Object.freeze(
 	{
 		...SIGHTING_GREEN_HERON,
-		description: "",
+		notes: null,
 	},
 );
 

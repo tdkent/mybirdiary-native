@@ -2,8 +2,8 @@ import { DISPLAY_MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
 import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
 import {
-	MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION,
 	MOCK_SIGHTING_ROW_WITH_NULL_BIRD,
+	MOCK_SIGHTING_ROW_WITH_NULL_NOTES,
 } from "@/test/mocks";
 
 describe("Tables constant", () => {
@@ -52,7 +52,7 @@ describe("Tables constant", () => {
 			);
 			expect(descriptionList).toStrictEqual([
 				{ label: "Species", details: SIGHTING_GREEN_HERON.bird?.commonName },
-				{ label: "Description", details: SIGHTING_GREEN_HERON.notes },
+				{ label: "Notes", details: SIGHTING_GREEN_HERON.notes },
 			]);
 		});
 
@@ -75,23 +75,23 @@ describe("Tables constant", () => {
 			expect(descriptionList).toStrictEqual([
 				{ label: "Species", details: DISPLAY_MESSAGES.UNKNOWN_BIRD },
 				{
-					label: "Description",
+					label: "Notes",
 					details: MOCK_SIGHTING_ROW_WITH_NULL_BIRD.notes,
 				},
 			]);
 		});
 
-		test("sighting details with no description shows alternate text", () => {
+		test("sighting details with no note shows alternate text", () => {
 			const { descriptionList } = TABLES.sightings.details(
-				MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION,
+				MOCK_SIGHTING_ROW_WITH_NULL_NOTES,
 			);
 
 			expect(descriptionList).toStrictEqual([
 				{
 					label: "Species",
-					details: MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION.bird?.commonName,
+					details: BIRD_GREEN_HERON.commonName,
 				},
-				{ label: "Description", details: DISPLAY_MESSAGES.NO_DESCRIPTION },
+				{ label: "Notes", details: DISPLAY_MESSAGES.NO_NOTE },
 			]);
 		});
 	});

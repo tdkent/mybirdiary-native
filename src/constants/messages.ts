@@ -16,7 +16,7 @@ export const ERROR_MESSAGES = {
 	REQUIRED_EMAIL: "Email is required.",
 	REQUIRED_PASSWORD: "Password is required.",
 	SIGHTING_NAME_REQUIRED: "Name is required.",
-	SIGHTING_DESCRIPTION_LENGTH: "Description must be less than 150 characters.",
+	SIGHTING_NOTES_LENGTH: "Note must be less than 150 characters.",
 	UNAUTHORIZED: "Your session has expired. Please sign in again.",
 	UNKNOWN_ERROR: "An unknown exception occurred.",
 } as const;
@@ -35,5 +35,5 @@ export type AppwriteErrorMessage = keyof typeof appwriteErrorMessage;
 /** Non-error UI messages and alerts. */
 export const DISPLAY_MESSAGES = {
 	UNKNOWN_BIRD: "Unknown bird",
-	NO_DESCRIPTION: "No description",
+	NO_NOTE: "No notes",
 } as const;

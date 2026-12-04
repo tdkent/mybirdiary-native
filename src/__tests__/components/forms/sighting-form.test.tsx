@@ -7,7 +7,11 @@ import { ERROR_MESSAGES } from "@/constants/messages";
 import { VALIDATION } from "@/constants/validation";
 import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
-import { BIRD_GREEN_HERON, SIGHTING_BASE, USER_ID } from "@/test/fixtures";
+import {
+	BIRD_GREEN_HERON,
+	SIGHTING_GREEN_HERON,
+	USER_ID,
+} from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_SIGHTINGS,
 	MOCK_EMPTY_APPWRITE_LIST,
@@ -37,8 +41,8 @@ async function submitValidForm() {
 		BIRD_GREEN_HERON.commonName,
 	);
 	await fireEvent.changeText(
-		screen.getByLabelText(/description/i),
-		SIGHTING_BASE.description,
+		screen.getByLabelText(/notes/i),
+		SIGHTING_GREEN_HERON.notes as string,
 	);
 	await fireEvent.press(screen.getByRole("button", { name: /submit/i }));
 }
@@ -58,7 +62,7 @@ describe("SightingForm", () => {
 
 		expect(getByLabelText(/common name/i)).toBeOnTheScreen();
 		expect(getByTestId(/sighting-date/i)).toBeOnTheScreen();
-		expect(getByLabelText(/description/i)).toBeOnTheScreen();
+		expect(getByLabelText(/notes/i)).toBeOnTheScreen();
 		expect(getByRole("button", { name: /submit/i })).toBeOnTheScreen();
 	});
 
@@ -96,23 +100,18 @@ describe("SightingForm", () => {
 		);
 
 		// Create 151-character string
-		const invalidDescription = new Array(
-			VALIDATION.DESCRIPTION_CHAR_LIMIT + 2,
-		).join("x");
+		const invalidNote = new Array(VALIDATION.NOTES_CHAR_LIMIT + 2).join("x");
 
 		await fireEvent.changeText(
 			getByLabelText(/common name/i),
 			BIRD_GREEN_HERON.commonName,
 		);
-		await fireEvent.changeText(
-			getByLabelText(/description/i),
-			invalidDescription,
-		);
+		await fireEvent.changeText(getByLabelText(/notes/i), invalidNote);
 		await fireEvent.press(getByRole("button", { name: /submit/i }));
 
-		expect(
-			await findByTestId(/description-validation-alert/i),
-		).toHaveTextContent(ERROR_MESSAGES.SIGHTING_DESCRIPTION_LENGTH);
+		expect(await findByTestId(/notes-validation-alert/i)).toHaveTextContent(
+			ERROR_MESSAGES.SIGHTING_NOTES_LENGTH,
+		);
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
@@ -163,7 +162,7 @@ describe("SightingForm", () => {
 			formValues: expect.objectContaining({
 				commonName: BIRD_GREEN_HERON.commonName,
 				date: sightingDate,
-				description: SIGHTING_BASE.description,
+				notes: SIGHTING_GREEN_HERON.notes,
 			}),
 		});
 	});

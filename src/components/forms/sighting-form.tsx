@@ -38,7 +38,7 @@ export default function SightingForm({ userId }: Props) {
 		<View>
 			{isError && <ThemedText>{error.message}</ThemedText>}
 			<Formik
-				initialValues={{ commonName: "", date: today, description: "" }}
+				initialValues={{ commonName: "", date: today, notes: "" }}
 				validationSchema={SightingSchema}
 				onSubmit={(formValues, { resetForm }) => {
 					mutate({ userId, formValues });
@@ -91,15 +91,15 @@ export default function SightingForm({ userId }: Props) {
 						</View>
 
 						<ThemedTextInput
-							handleBlur={handleBlur("description")}
-							label="Description"
+							handleBlur={handleBlur("notes")}
+							label="Notes"
 							disabled={isPending}
-							isTouched={touched.description}
-							onBlur={handleBlur("description")}
-							onChangeText={handleChange("description")}
-							testId="description-validation-alert"
-							validationError={errors.description}
-							value={values.description}
+							isTouched={touched.notes}
+							onBlur={handleBlur("notes")}
+							onChangeText={handleChange("notes")}
+							testId="notes-validation-alert"
+							validationError={errors.notes}
+							value={values.notes}
 						/>
 
 						<ThemedButton
