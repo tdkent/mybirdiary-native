@@ -10,14 +10,23 @@ The application is intended for birding enthusiasts looking for a user-friendly 
 
 ## Status
 
-The application is still in early development, with the first milestone (MVP #1) in cleanup mode.
+The application is still in early development, with the second milestone (MVP #2) in active development.
 
 ### MVP 1 Features
 
-- User authentication
-- Birdpedia and bird details screens (placeholder data)
-- Sightings and sighting details screens
-- Create a new sighting with user-specific read, update, delete permissions
+- [x] User authentication
+- [x] Birdpedia and bird details screens (placeholder data)
+- [x] Sightings and sighting details screens
+- [x] Create a new sighting with user-specific read, update, delete permissions
+
+### MVP 2 Features
+
+- [x] Build out the database and add production data (completed)
+- [ ] Display production data on Birds list screen
+- [ ] Add new Family and Order list and details screens
+- [ ] Display bird images
+- [ ] Create sighting form uses production data
+- [ ] Name input searches bird data to show auto-fill options
 
 ### Limitations and stubs
 
@@ -134,10 +143,59 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 
 `birds`
 
-- `$id`: auto-generated row id (string)
+- `$id`: stable uuid
 - `commonName`: common name of the bird species (varchar (64), required)
+- `searchName`: common name with some special characters removed, used for search and sorting (varchar (64), required)
 - `scientificName`: scientific name of the bird species (varchar (64), required)
-- `description`: description of the bird (text, required)
+- `description`: description of the bird (varchar (255), required)
+- `bird_images`: all images of the bird (from two-way `bird_images` relationship)
+- `bird_family`: family of bird (relationship)
+  - `relationship type`: two-way
+  - `related table`: `bird_families`
+  - `column key`: `bird_family`
+  - `relation`: many-to-one `bird_families` -> `birds`
+  - `on delete`: Restricted (a row in `bird_families` cannot be deleted if there is a related row in `bird`)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_families`
+
+- `$id`: stable uuid
+- `commonName`: common name of the bird family (varchar (64), required)
+- `scientificName`: scientific name of the bird family (varchar (64), required)
+- `description`: description of the bird family (varchar (255), required)
+- `birds`: all birds related to the family (from two-way `birds` relationship)
+- `bird_order`: order of bird family (relationship)
+  - `relationship type`: two-way
+  - `related table`: `bird_orders`
+  - `column key`: `bird_order`
+  - `relation`: many-to-one `bird_orders` -> `bird_families`
+  - `on delete`: Restricted (a row in `bird_orders` cannot be deleted if there is a related row in `bird_families`)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_orders`
+
+- `$id`: stable uuid
+- `commonName`: common name of the bird order (varchar (64), required)
+- `scientificName`: scientific name of the bird order (varchar (64), required)
+- `description`: description of the bird order (varchar (255), required)
+- `bird_families`: all bird families related to the order (from two-way `bird_families` relationship)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_images`
+
+- `$id`: stable uuid
+- `author`: attributed author of the image (varchar (255))
+- `license`: usage license of the image (varchar (64))
+- `imageKey`: key used to fetch image from bucket (varchar (64), required)
+- `bird`: bird depicted in the image (relationship)
+  - `relationship type`: two-way
+  - `related table`: `birds`
+  - `column key`: `bird`
+  - `relation`: many-to-one `birds` -> `bird_images`
+  - `on delete`: Restricted (a row in `birds` cannot be deleted if there is a related row in `bird_images`)
 - `$createdAt`: auto-generated when row is created (datetime)
 - `$updatedAt`: auto-generated when row is updated (datetime)
 
@@ -158,6 +216,12 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 #### Permissions
 
 - `birds`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
+- `bird_families`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
+- `bird_orders`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
+- `bird_images`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
 
 - `sightings`: Create permissions active for all authenticated users at the table level. Read, Update, and Delete must **not** be granted at table level. Turn on Row level security (RLS) so that the per-row permissions set in `mutate.ts` give access only to the user who created the row.
 
@@ -297,13 +361,8 @@ See [CLAUDE.md](CLAUDE.md) for the architecture in more detail.
 
 ### MVP 1
 
-Currently in cleanup mode.
+Finished 12/2/2026.
 
 ### MVP 2
 
-Here is an incomplete list of features planned for MVP #2:
-
-- Fully seed `birds` table
-- Add bird images
-- Add location data to a sighting
-- Diary and life list screens
+MVP is in active development. The focus of this milestone is displaying production bird data, creating new bird data screens, and creating new sightings with bird data.
