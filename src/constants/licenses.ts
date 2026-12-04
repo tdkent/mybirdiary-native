@@ -52,3 +52,5 @@ export const LICENSES = {
 		href: null,
 	},
 } as const;
+
+export type ImageLicense = keyof typeof LICENSES;

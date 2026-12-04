@@ -147,8 +147,8 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `searchName`: common name with some special characters removed, used for search and sorting (varchar (64), required)
 - `scientificName`: scientific name of the bird species (varchar (64), required)
 - `description`: description of the bird (varchar (255), required)
-- `bird_images`: all images of the bird (from two-way `bird_images` relationship)
-- `bird_family`: family of bird (relationship)
+- `birdImages`: all images of the bird (from two-way `bird_images` relationship)
+- `birdFamily`: family of bird (relationship)
   - `relationship type`: two-way
   - `related table`: `bird_families`
   - `column key`: `bird_family`
@@ -164,7 +164,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `scientificName`: scientific name of the bird family (varchar (64), required)
 - `description`: description of the bird family (varchar (255), required)
 - `birds`: all birds related to the family (from two-way `birds` relationship)
-- `bird_order`: order of bird family (relationship)
+- `birdOrder`: order of bird family (relationship)
   - `relationship type`: two-way
   - `related table`: `bird_orders`
   - `column key`: `bird_order`
@@ -179,7 +179,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `commonName`: common name of the bird order (varchar (64), required)
 - `scientificName`: scientific name of the bird order (varchar (64), required)
 - `description`: description of the bird order (varchar (255), required)
-- `bird_families`: all bird families related to the order (from two-way `bird_families` relationship)
+- `birdFamilies`: all bird families related to the order (from two-way `bird_families` relationship)
 - `$createdAt`: auto-generated when row is created (datetime)
 - `$updatedAt`: auto-generated when row is updated (datetime)
 
