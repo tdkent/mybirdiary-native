@@ -3,52 +3,52 @@ import { CONFIG } from "@/constants/config";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { tablesDB } from "@/lib/appwrite";
 import { getDetailsData } from "@/services/api/details";
-import { MOCK_BIRD_ROW, MOCK_SIGHTING_ROW } from "@/test/mocks";
+import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
 
 const mockGetRow = jest.mocked(tablesDB.getRow);
 
 describe("getDetailsData", () => {
 	test("requests bird details and receives expected data", async () => {
-		mockGetRow.mockResolvedValueOnce(MOCK_BIRD_ROW);
+		mockGetRow.mockResolvedValueOnce(BIRD_GREEN_HERON);
 
 		const result = await getDetailsData({
 			table: "birds",
-			rowId: MOCK_BIRD_ROW.$id,
+			rowId: BIRD_GREEN_HERON.$id,
 		});
 
 		expect(mockGetRow).toHaveBeenCalledTimes(1);
 		expect(mockGetRow).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRDS_TABLE_ID,
-			rowId: MOCK_BIRD_ROW.$id,
+			rowId: BIRD_GREEN_HERON.$id,
 			queries: [Query.select(["*"])],
 		});
-		expect(result).toEqual(MOCK_BIRD_ROW);
+		expect(result).toEqual(BIRD_GREEN_HERON);
 	});
 
 	test("requests sighting details and receives expected data", async () => {
-		mockGetRow.mockResolvedValueOnce(MOCK_SIGHTING_ROW);
+		mockGetRow.mockResolvedValueOnce(SIGHTING_GREEN_HERON);
 
 		const result = await getDetailsData({
 			table: "sightings",
-			rowId: MOCK_SIGHTING_ROW.$id,
+			rowId: SIGHTING_GREEN_HERON.$id,
 		});
 
 		expect(mockGetRow).toHaveBeenCalledTimes(1);
 		expect(mockGetRow).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.SIGHTINGS_TABLE_ID,
-			rowId: MOCK_SIGHTING_ROW.$id,
+			rowId: SIGHTING_GREEN_HERON.$id,
 			queries: [Query.select(["*", "bird.*"])],
 		});
-		expect(result).toEqual(MOCK_SIGHTING_ROW);
+		expect(result).toEqual(SIGHTING_GREEN_HERON);
 	});
 
 	test("fetch failed error throws with correct message", async () => {
 		mockGetRow.mockRejectedValueOnce(new Error("fetch failed"));
 
 		await expect(
-			getDetailsData({ table: "birds", rowId: MOCK_BIRD_ROW.$id }),
+			getDetailsData({ table: "birds", rowId: BIRD_GREEN_HERON.$id }),
 		).rejects.toThrow(ERROR_MESSAGES.FETCH_FAILED);
 	});
 
@@ -67,7 +67,7 @@ describe("getDetailsData", () => {
 		mockGetRow.mockRejectedValueOnce(new AppwriteException("xxx", code, type));
 
 		await expect(
-			getDetailsData({ table: "sightings", rowId: MOCK_SIGHTING_ROW.$id }),
+			getDetailsData({ table: "sightings", rowId: SIGHTING_GREEN_HERON.$id }),
 		).rejects.toThrow(msg);
 	});
 });

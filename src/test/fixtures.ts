@@ -82,10 +82,10 @@ export const BIRD_DETAILS: DescriptionListItem[] = [
 ];
 
 /* ── Sightings ──────────────────────────────────────────── */
-export const SIGHTING_BASE: Pick<Sighting, "$id" | "date" | "notes" | "bird"> =
-	Object.freeze({
-		$id: "sighting-1234",
-		date: "2026-11-01T00:00:00.000+00:00",
-		notes: "Fishing near a stream",
-		bird: null,
-	});
+export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "sighting-1234",
+	date: "2026-11-01T00:00:00.000+00:00",
+	notes: "Fishing near a stream",
+	bird: BIRD_GREEN_HERON,
+});

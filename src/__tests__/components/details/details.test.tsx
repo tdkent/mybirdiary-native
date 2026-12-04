@@ -1,8 +1,11 @@
 import Details from "@/components/details/details";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
-import { USER_ID } from "@/test/fixtures";
-import { MOCK_BIRD_ROW, MOCK_SIGHTING_ROW } from "@/test/mocks";
+import {
+	BIRD_GREEN_HERON,
+	SIGHTING_GREEN_HERON,
+	USER_ID,
+} from "@/test/fixtures";
 import { renderWithClient } from "@/test/query-client";
 
 jest.mock("@/services/api/details");
@@ -15,7 +18,7 @@ describe("Details", () => {
 			mockGetDetailsData.mockReturnValue(new Promise(() => {}));
 
 			const { getByText } = await renderWithClient(
-				<Details table="birds" rowId={MOCK_BIRD_ROW.$id} />,
+				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 
 			expect(getByText(/loading.../i)).toBeOnTheScreen();
@@ -27,7 +30,7 @@ describe("Details", () => {
 			);
 
 			const { findByText } = await renderWithClient(
-				<Details table="birds" rowId={MOCK_BIRD_ROW.$id} />,
+				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 
 			expect(
@@ -38,42 +41,42 @@ describe("Details", () => {
 
 	describe("birds", () => {
 		test("displays description list component if valid data is returned", async () => {
-			mockGetDetailsData.mockResolvedValue(MOCK_BIRD_ROW);
+			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
 
 			const { findByTestId } = await renderWithClient(
-				<Details table="birds" rowId={MOCK_BIRD_ROW.$id} />,
+				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 
 			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
 			expect(mockGetDetailsData).toHaveBeenCalledWith({
 				table: "birds",
-				rowId: MOCK_BIRD_ROW.$id,
+				rowId: BIRD_GREEN_HERON.$id,
 			});
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetDetailsData.mockResolvedValue(MOCK_BIRD_ROW);
+			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
 
 			const { findByTestId, queryClient } = await renderWithClient(
-				<Details table="birds" rowId={MOCK_BIRD_ROW.$id} />,
+				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 			await findByTestId(/description-list/i);
 
 			expect(
-				queryClient.getQueryData(["birds", "detail", MOCK_BIRD_ROW.$id]),
-			).toEqual(MOCK_BIRD_ROW);
+				queryClient.getQueryData(["birds", "detail", BIRD_GREEN_HERON.$id]),
+			).toEqual(BIRD_GREEN_HERON);
 		});
 	});
 
 	describe("sightings", () => {
 		test("displays description list component if valid data is returned", async () => {
-			mockGetDetailsData.mockResolvedValue(MOCK_SIGHTING_ROW);
+			mockGetDetailsData.mockResolvedValue(SIGHTING_GREEN_HERON);
 
 			const { findByTestId } = await renderWithClient(
 				<Details
 					table="sightings"
 					userId={USER_ID}
-					rowId={MOCK_SIGHTING_ROW.$id}
+					rowId={SIGHTING_GREEN_HERON.$id}
 				/>,
 			);
 
@@ -81,13 +84,13 @@ describe("Details", () => {
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetDetailsData.mockResolvedValue(MOCK_SIGHTING_ROW);
+			mockGetDetailsData.mockResolvedValue(SIGHTING_GREEN_HERON);
 
 			const { findByTestId, queryClient } = await renderWithClient(
 				<Details
 					table="sightings"
 					userId={USER_ID}
-					rowId={MOCK_SIGHTING_ROW.$id}
+					rowId={SIGHTING_GREEN_HERON.$id}
 				/>,
 			);
 			await findByTestId(/description-list/i);
@@ -97,9 +100,9 @@ describe("Details", () => {
 					"sightings",
 					USER_ID,
 					"detail",
-					MOCK_SIGHTING_ROW.$id,
+					SIGHTING_GREEN_HERON.$id,
 				]),
-			).toEqual(MOCK_SIGHTING_ROW);
+			).toEqual(SIGHTING_GREEN_HERON);
 		});
 	});
 });

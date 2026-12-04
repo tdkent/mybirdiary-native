@@ -7,7 +7,6 @@ import { getListData } from "@/services/api/list";
 import { BIRD_GREEN_HERON } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRDS,
-	MOCK_BIRD_ROW,
 	MOCK_EMPTY_APPWRITE_LIST,
 } from "@/test/mocks";
 import {
@@ -32,7 +31,7 @@ describe("BirdsScreen", () => {
 
 	test("pressing an item navigates to correct bird details screen", async () => {
 		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS as never);
-		jest.mocked(getDetailsData).mockResolvedValue(MOCK_BIRD_ROW);
+		jest.mocked(getDetailsData).mockResolvedValue(BIRD_GREEN_HERON);
 
 		await renderRouter(
 			{

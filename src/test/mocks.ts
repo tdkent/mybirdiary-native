@@ -2,11 +2,11 @@ import type { Models } from "react-native-appwrite";
 import type { Auth } from "@/context/auth-context";
 import {
 	BIRD_GREEN_HERON,
-	SIGHTING_BASE,
+	SIGHTING_GREEN_HERON,
 	USER_EMAIL,
 	USER_ID,
 } from "@/test/fixtures";
-import type { Bird, Sighting } from "@/types/db";
+import type { Sighting } from "@/types/db";
 
 /* ── Auth ──────────────────────────────────────────── */
 
@@ -51,54 +51,28 @@ export const MOCK_EMPTY_APPWRITE_LIST = Object.freeze({
 	total: 0,
 });
 
-/** Appwrite default row */
-export const MOCK_DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
-	$id: "",
-	$sequence: "",
-	$tableId: "",
-	$databaseId: "",
-	$createdAt: "",
-	$updatedAt: "",
-	$permissions: [],
-});
-
-/** Appwrite row with Bird data */
-export const MOCK_BIRD_ROW: Bird = Object.freeze({
-	...MOCK_DEFAULT_APPWRITE_ROW,
-	...BIRD_GREEN_HERON,
-});
-
-/** Appwrite row with Sighting data */
-export const MOCK_SIGHTING_ROW: Sighting = Object.freeze({
-	...MOCK_DEFAULT_APPWRITE_ROW,
-	...SIGHTING_BASE,
-	bird: MOCK_BIRD_ROW,
-});
-
 /** Appwrite row with Sighting data */
 export const MOCK_SIGHTING_ROW_WITH_NULL_BIRD: Sighting = Object.freeze({
-	...MOCK_DEFAULT_APPWRITE_ROW,
-	...SIGHTING_BASE,
+	...SIGHTING_GREEN_HERON,
+	bird: null,
 });
 
 /** Appwrite row with Sighting data with empty description */
 export const MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION: Sighting = Object.freeze(
 	{
-		...MOCK_DEFAULT_APPWRITE_ROW,
-		...SIGHTING_BASE,
-		bird: MOCK_BIRD_ROW,
+		...SIGHTING_GREEN_HERON,
 		description: "",
 	},
 );
 
 /** Appwrite list with 1 sighting result */
 export const MOCK_APPWRITE_LIST_SIGHTINGS = Object.freeze({
-	rows: [MOCK_SIGHTING_ROW],
+	rows: [SIGHTING_GREEN_HERON],
 	total: 1,
 });
 
 /** Appwrite list with 1 bird result */
 export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
-	rows: [MOCK_BIRD_ROW],
+	rows: [BIRD_GREEN_HERON],
 	total: 1,
 });
