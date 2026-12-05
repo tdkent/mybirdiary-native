@@ -1,6 +1,9 @@
 import { queryKeys } from "@/lib/query-keys";
-import { SIGHTING_BASE, USER_ID } from "@/test/fixtures";
-import { MOCK_BIRD_ROW } from "@/test/mocks";
+import {
+	BIRD_GREEN_HERON,
+	SIGHTING_GREEN_HERON,
+	USER_ID,
+} from "@/test/fixtures";
 
 describe("queryKeys factory", () => {
 	describe("sightings", () => {
@@ -13,14 +16,14 @@ describe("queryKeys factory", () => {
 			const key = queryKeys.detail({
 				table: "sightings",
 				userId: USER_ID,
-				rowId: SIGHTING_BASE.$id,
+				rowId: SIGHTING_GREEN_HERON.$id,
 			});
 
 			expect(key).toStrictEqual([
 				"sightings",
 				USER_ID,
 				"detail",
-				SIGHTING_BASE.$id,
+				SIGHTING_GREEN_HERON.$id,
 			]);
 		});
 	});
@@ -36,10 +39,10 @@ describe("queryKeys factory", () => {
 			const key = queryKeys.detail({
 				table: "birds",
 				userId: USER_ID,
-				rowId: MOCK_BIRD_ROW.$id,
+				rowId: BIRD_GREEN_HERON.$id,
 			});
 
-			expect(key).toStrictEqual(["birds", "detail", MOCK_BIRD_ROW.$id]);
+			expect(key).toStrictEqual(["birds", "detail", BIRD_GREEN_HERON.$id]);
 		});
 
 		test("returns correct birds list query key without a user", () => {
@@ -51,10 +54,10 @@ describe("queryKeys factory", () => {
 		test("returns correct bird details query key without a user", () => {
 			const key = queryKeys.detail({
 				table: "birds",
-				rowId: MOCK_BIRD_ROW.$id,
+				rowId: BIRD_GREEN_HERON.$id,
 			});
 
-			expect(key).toStrictEqual(["birds", "detail", MOCK_BIRD_ROW.$id]);
+			expect(key).toStrictEqual(["birds", "detail", BIRD_GREEN_HERON.$id]);
 		});
 	});
 
@@ -70,7 +73,7 @@ describe("queryKeys factory", () => {
 			);
 			expect(
 				queryKeys
-					.detail({ table, userId, rowId: SIGHTING_BASE.$id })
+					.detail({ table, userId, rowId: SIGHTING_GREEN_HERON.$id })
 					.slice(0, all.length),
 			).toEqual(all);
 		});

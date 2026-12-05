@@ -10,18 +10,26 @@ The application is intended for birding enthusiasts looking for a user-friendly 
 
 ## Status
 
-The application is still in early development, with the first milestone (MVP #1) in cleanup mode.
+The application is still in early development, with the second milestone (MVP #2) in active development.
 
 ### MVP 1 Features
 
-- User authentication
-- Birdpedia and bird details screens (placeholder data)
-- Sightings and sighting details screens
-- Create a new sighting with user-specific read, update, delete permissions
+- [x] User authentication
+- [x] Birdpedia and bird details screens (placeholder data)
+- [x] Sightings and sighting details screens
+- [x] Create a new sighting with user-specific read, update, delete permissions
+
+### MVP 2 Features
+
+- [x] Build out the database and add production data (completed)
+- [ ] Display production data on Birds list screen
+- [ ] Add new Family and Order list and details screens
+- [ ] Display bird images
+- [ ] Create sighting form uses production data
+- [ ] Name input searches bird data to show auto-fill options
 
 ### Limitations and stubs
 
-- Placeholder bird data
 - New sighting form incomplete
   - sends hardcoded bird id to db only
   - no location data
@@ -73,7 +81,7 @@ See the [Roadmap section](#roadmap) for more info
 # .env.example
 
 # Appwrite client
-EXPO_PUBLIC_APPWRITE_ENDPOINT=https://<REGION>.cloud.appwrite.io/v1
+EXPO_PUBLIC_APPWRITE_ENDPOINT=https://<region>.cloud.appwrite.io/v1
 EXPO_PUBLIC_APPWRITE_PLATFORM=com.mybirdiary.app
 EXPO_PUBLIC_APPWRITE_PROJECT_ID=
 
@@ -134,10 +142,61 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 
 `birds`
 
-- `$id`: auto-generated row id (string)
+- `$id`: stable uuid
 - `commonName`: common name of the bird species (varchar (64), required)
+- `searchName`: common name with some special characters removed, used for search and sorting (varchar (64), required)
 - `scientificName`: scientific name of the bird species (varchar (64), required)
-- `description`: description of the bird (text, required)
+- `description`: description of the bird (varchar (255), required)
+- `birdImages`: all images of the bird (from two-way `bird_images` relationship)
+- `birdFamily`: family of bird (relationship)
+  - `relationship type`: two-way
+  - `related table`: `bird_families`
+  - `column key`: `birdFamily`
+  - `relation`: many-to-one `bird_families` -> `birds`
+  - `on delete`: Restricted (a row in `bird_families` cannot be deleted if there is a related row in `bird`)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_families`
+
+- `$id`: stable uuid
+- `commonName`: common name of the bird family (varchar (64), required)
+- `scientificName`: scientific name of the bird family (varchar (64), required)
+- `description`: description of the bird family (varchar (255), required)
+- `birds`: all birds related to the family (from two-way `birds` relationship)
+- `birdOrder`: order of bird family (relationship)
+  - `relationship type`: two-way
+  - `related table`: `bird_orders`
+  - `column key`: `birdOrder`
+  - `relation`: many-to-one `bird_orders` -> `bird_families`
+  - `on delete`: Restricted (a row in `bird_orders` cannot be deleted if there is a related row in `bird_families`)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_orders`
+
+- `$id`: stable uuid
+- `commonName`: common name of the bird order (varchar (64), required)
+- `scientificName`: scientific name of the bird order (varchar (64), required)
+- `description`: description of the bird order (varchar (255), required)
+- `birdFamilies`: all bird families related to the order (from two-way `bird_families` relationship)
+- `$createdAt`: auto-generated when row is created (datetime)
+- `$updatedAt`: auto-generated when row is updated (datetime)
+
+`bird_images`
+
+- `$id`: stable uuid
+- `author`: attributed author of the image (varchar (255), nullable)
+- `license`: usage license of the image (varchar (64), nullable)
+  - license must match `src/constants/licenses.ts` or be `null`
+- `imageKey`: key used to fetch image from bucket (varchar (64), required)
+- `variant`: variation of depicted bird (enum: "Adult", "Juvenile")
+- `bird`: bird depicted in the image (relationship)
+  - `relationship type`: two-way
+  - `related table`: `birds`
+  - `column key`: `bird`
+  - `relation`: many-to-one `birds` -> `bird_images`
+  - `on delete`: Restricted (a row in `birds` cannot be deleted if there is a related row in `bird_images`)
 - `$createdAt`: auto-generated when row is created (datetime)
 - `$updatedAt`: auto-generated when row is updated (datetime)
 
@@ -151,7 +210,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
   - `relation`: many-to-one `sightings` -> `birds`
   - `on delete`: Restricted (a row in `birds` cannot be deleted if there is a related row in `sightings`)
 - `date`: date of sighting (datetime, required)
-- `description`: description of sighting (varchar (150))
+- `notes`: optional user-generated notes on their sighting (varchar (150), nullable)
 - `$createdAt`: auto-generated when row is created (datetime)
 - `$updatedAt`: auto-generated when row is updated (datetime)
 
@@ -159,11 +218,42 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 
 - `birds`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
 
+- `bird_families`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
+- `bird_orders`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
+- `bird_images`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
+
 - `sightings`: Create permissions active for all authenticated users at the table level. Read, Update, and Delete must **not** be granted at table level. Turn on Row level security (RLS) so that the per-row permissions set in `mutate.ts` give access only to the user who created the row.
 
 #### Seed data
 
-Since `birdId` is currently hardcoded when creating a new sighting, create at least one `birds` row and put its ID in `mutate.ts`, or creating a new sighting will fail.
+The seed data lives in `data/` as CSV files, one per table. The folder is gitignored. Every row has a stable UUID `$id`, so IDs stay the same across re-imports and environments.
+
+| File                | Table           | Relationship column |
+| ------------------- | --------------- | ------------------- |
+| `bird_orders.csv`   | `bird_orders`   | —                   |
+| `bird_families.csv` | `bird_families` | `birdOrder`         |
+| `birds.csv`         | `birds`         | `birdFamily`        |
+| `bird-images.csv`   | `bird_images`   | `bird`              |
+
+Import them in the order above with Appwrite's [CSV import](https://appwrite.io/docs/products/databases/tablesdb/csv-imports). Each relationship column holds the `$id` of a row in the table before it, so that row must already exist.
+
+Things to know about CSV imports:
+
+- Save the files with LF line endings. With CRLF endings, an import of `bird-images.csv` failed on the first row of every batch after the first.
+- Appwrite imports rows in batches of 100. If any `$id` in a batch already exists, the whole batch fails, so don't re-import a full file into a table that already has rows. To retry failed rows, import a CSV containing only those rows.
+- Enum columns such as `bird_images.license` reject any value outside their allowed list. An empty value only imports if the column isn't required.
+
+The source image files are in `assets/bird-images/` (gitignored), named after their `bird_images` row's `imageKey`. See [Images](#images) for how they're processed and served.
+
+`birdId` is currently hardcoded when creating a new sighting. Set it in `mutate.ts` to the `$id` of a row in `birds.csv`, or creating a new sighting will fail.
+
+### Images
+
+All bird images are downloaded from Wikimedia Commons (mostly in `.jpg` format) with attribution and licensing information. Each image is processed with `sharp` to `.webp` format in three sizes (300, 800, and 1280 width).
+
+Bird images are stored and fetched from S3 via CloudFront CDN.
 
 ## Scripts
 
@@ -221,23 +311,34 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 
 ### Where tests live
 
-| Folder                      | What it covers                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`, details text mapping   |
-| `src/__tests__/screens/`    | Each route screen                                                              |
-| `src/__tests__/context/`    | Auth context                                                                   |
-| `src/__tests__/services/`   | Error-message mapping                                                          |
-| `src/test/`                 | Static data (`fixtures.ts`), hook and context mocks (`mocks.ts`), types, setup |
+| Folder                      | What it covers                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------- |
+| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`                                         |
+| `src/__tests__/constants/`  | `TABLES` row mappers                                                                           |
+| `src/__tests__/context/`    | Auth context                                                                                   |
+| `src/__tests__/lib/`        | Query key factory                                                                              |
+| `src/__tests__/screens/`    | Each route screen                                                                              |
+| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping  |
+| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks |
+
+`src/test/` holds:
+
+- `env.ts`: fixed `EXPO_PUBLIC_*` values, set before any module loads, so tests don't need a `.env`
+- `setup.ts`: the global mocks below
+- `query-client.tsx`: `renderWithClient`, `createTestQueryClient` and `createQueryWrapper`
+- `fixtures.ts`: static test data, including a default Appwrite row and full bird, family, order and sighting rows built on it
+- `mocks.ts`: Appwrite lists, edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
 
 ### Global mocks
 
 `src/test/setup.ts` mocks these modules for every test:
 
-- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, so no test reaches a real Appwrite backend
+- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query.select`, `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
 - `uniwind`
-- `@tanstack/react-query`: only `useQuery` and `useMutation`, so tests have no real `QueryClient`
 
 Before each test it also clears all mocks and silences `console.error`.
+
+TanStack Query is **not** mocked. Components that use it are rendered inside a real test `QueryClient` with `renderWithClient`, and tests control the data by mocking the `services/api` modules.
 
 ### Testing scripts
 
@@ -268,27 +369,30 @@ The `test` workflow is continuous integration (CI) script that lints and tests a
 ## Project structure
 
 ```text
+assets/
+└── bird-images/         bird image files (gitignored)
+data/                    seed CSVs for Appwrite import (gitignored)
 src/
 ├── app/                 Expo Router screens and layouts
 │   ├── (auth)/          login and register, logged-out only
 │   └── (app)/(tabs)/    protected tabs: new-sighting, sightings, birds, account
 ├── components/
-│   ├── details/         generic Details, DescriptionList, per-table details text
+│   ├── details/         generic Details, DescriptionList
 │   ├── forms/           auth-form, sighting-form
 │   ├── list/            generic List and ListItem
 │   ├── navigators/      root-navigator with Stack.Protected
 │   └── ui/              themed primitives
-├── constants/           config, messages, dates, navigation
+├── constants/           config, licenses, messages, navigation, tables, validation
 ├── context/             auth context
 ├── hooks/               use-auth
-├── lib/                 Appwrite client, QueryClient
+├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle
 ├── services/
-│   ├── api/             Appwrite list, details, mutate
+│   ├── api/             Appwrite auth, list, details, mutate
 │   ├── errors/          Appwrite error to message
 │   └── validation/      Yup schemas
 ├── types/               db, forms, ui
 ├── __tests__/           Jest tests
-└── test/                fixtures, mocks, types, Jest setup
+└── test/                Jest env and setup, test QueryClient, fixtures, mocks
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the architecture in more detail.
@@ -297,13 +401,8 @@ See [CLAUDE.md](CLAUDE.md) for the architecture in more detail.
 
 ### MVP 1
 
-Currently in cleanup mode.
+Finished 12/2/2026.
 
 ### MVP 2
 
-Here is an incomplete list of features planned for MVP #2:
-
-- Fully seed `birds` table
-- Add bird images
-- Add location data to a sighting
-- Diary and life list screens
+MVP 2 is in active development. The focus of this milestone is displaying production bird data, creating new bird data screens, and creating new sightings with bird data.

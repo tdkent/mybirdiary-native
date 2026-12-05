@@ -64,8 +64,8 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					details: birdName(row),
 				},
 				{
-					label: "Description",
-					details: row.description || DISPLAY_MESSAGES.NO_DESCRIPTION,
+					label: "Notes",
+					details: row.notes || DISPLAY_MESSAGES.NO_NOTE,
 				},
 			],
 		}),

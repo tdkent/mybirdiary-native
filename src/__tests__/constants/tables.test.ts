@@ -1,57 +1,58 @@
 import { DISPLAY_MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
+import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
 import {
-	MOCK_BIRD_ROW,
-	MOCK_SIGHTING_ROW,
-	MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION,
 	MOCK_SIGHTING_ROW_WITH_NULL_BIRD,
+	MOCK_SIGHTING_ROW_WITH_NULL_NOTES,
 } from "@/test/mocks";
 
 describe("Tables constant", () => {
 	describe("birds record", () => {
 		test("returns bird list item href and label", () => {
-			const { href, label } = TABLES.birds.listItem(MOCK_BIRD_ROW);
+			const { href, label } = TABLES.birds.listItem(BIRD_GREEN_HERON);
 
-			expect(label).toEqual(MOCK_BIRD_ROW.commonName);
+			expect(label).toEqual(BIRD_GREEN_HERON.commonName);
 			expect(href).toStrictEqual({
 				pathname: "/(app)/(tabs)/birds/[id]",
-				params: { id: MOCK_BIRD_ROW.$id },
+				params: { id: BIRD_GREEN_HERON.$id },
 			});
 		});
 		test("returns bird details heading text and description list", () => {
 			const { headingText, descriptionList } =
-				TABLES.birds.details(MOCK_BIRD_ROW);
+				TABLES.birds.details(BIRD_GREEN_HERON);
 
-			expect(headingText).toEqual(`Bird Details: ${MOCK_BIRD_ROW.commonName}`);
+			expect(headingText).toEqual(
+				`Bird Details: ${BIRD_GREEN_HERON.commonName}`,
+			);
 			expect(descriptionList).toStrictEqual([
-				{ label: "Common Name", details: MOCK_BIRD_ROW.commonName },
-				{ label: "Scientific Name", details: MOCK_BIRD_ROW.scientificName },
-				{ label: "Description", details: MOCK_BIRD_ROW.description },
+				{ label: "Common Name", details: BIRD_GREEN_HERON.commonName },
+				{ label: "Scientific Name", details: BIRD_GREEN_HERON.scientificName },
+				{ label: "Description", details: BIRD_GREEN_HERON.description },
 			]);
 		});
 	});
 
 	describe("sightings record", () => {
 		test("returns sighting list item href and label", () => {
-			const { href, label } = TABLES.sightings.listItem(MOCK_SIGHTING_ROW);
+			const { href, label } = TABLES.sightings.listItem(SIGHTING_GREEN_HERON);
 
-			expect(label).toEqual(MOCK_SIGHTING_ROW.bird?.commonName);
+			expect(label).toEqual(SIGHTING_GREEN_HERON.bird?.commonName);
 			expect(href).toStrictEqual({
 				pathname: "/(app)/(tabs)/sightings/[id]",
-				params: { id: MOCK_SIGHTING_ROW.$id },
+				params: { id: SIGHTING_GREEN_HERON.$id },
 			});
 		});
 
 		test("returns sighting heading text and description list", () => {
 			const { headingText, descriptionList } =
-				TABLES.sightings.details(MOCK_SIGHTING_ROW);
+				TABLES.sightings.details(SIGHTING_GREEN_HERON);
 
 			expect(headingText).toEqual(
-				`Sighting Details: ${MOCK_SIGHTING_ROW.bird?.commonName}`,
+				`Sighting Details: ${SIGHTING_GREEN_HERON.bird?.commonName}`,
 			);
 			expect(descriptionList).toStrictEqual([
-				{ label: "Species", details: MOCK_SIGHTING_ROW.bird?.commonName },
-				{ label: "Description", details: MOCK_SIGHTING_ROW.description },
+				{ label: "Species", details: SIGHTING_GREEN_HERON.bird?.commonName },
+				{ label: "Notes", details: SIGHTING_GREEN_HERON.notes },
 			]);
 		});
 
@@ -74,23 +75,23 @@ describe("Tables constant", () => {
 			expect(descriptionList).toStrictEqual([
 				{ label: "Species", details: DISPLAY_MESSAGES.UNKNOWN_BIRD },
 				{
-					label: "Description",
-					details: MOCK_SIGHTING_ROW_WITH_NULL_BIRD.description,
+					label: "Notes",
+					details: MOCK_SIGHTING_ROW_WITH_NULL_BIRD.notes,
 				},
 			]);
 		});
 
-		test("sighting details with no description shows alternate text", () => {
+		test("sighting details with no note shows alternate text", () => {
 			const { descriptionList } = TABLES.sightings.details(
-				MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION,
+				MOCK_SIGHTING_ROW_WITH_NULL_NOTES,
 			);
 
 			expect(descriptionList).toStrictEqual([
 				{
 					label: "Species",
-					details: MOCK_SIGHTING_ROW_WITH_EMPTY_DESCRIPTION.bird?.commonName,
+					details: BIRD_GREEN_HERON.commonName,
 				},
-				{ label: "Description", details: DISPLAY_MESSAGES.NO_DESCRIPTION },
+				{ label: "Notes", details: DISPLAY_MESSAGES.NO_NOTE },
 			]);
 		});
 	});

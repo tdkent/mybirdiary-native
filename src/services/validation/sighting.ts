@@ -15,13 +15,13 @@ export const SightingDate = Yup.date()
 			(value >= getOneYearAgoStartOfDay() && value <= getEndOfToday()),
 	);
 
-const Description = Yup.string().max(
-	VALIDATION.DESCRIPTION_CHAR_LIMIT,
-	ERROR_MESSAGES.SIGHTING_DESCRIPTION_LENGTH,
+const Notes = Yup.string().max(
+	VALIDATION.NOTES_CHAR_LIMIT,
+	ERROR_MESSAGES.SIGHTING_NOTES_LENGTH,
 );
 
 export const SightingSchema = Yup.object().shape({
 	commonName: CommonName,
 	date: SightingDate,
-	description: Description,
+	notes: Notes,
 });

@@ -8,7 +8,7 @@ export interface UserAuthInputs {
 export interface SightingFormInputs {
 	commonName: string;
 	date: Date;
-	description: string;
+	notes: string;
 }
 
 export interface SightingMutationInputs {

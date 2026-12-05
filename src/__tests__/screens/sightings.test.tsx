@@ -4,11 +4,10 @@ import SightingsScreen from "@/app/(app)/(tabs)/sightings";
 import SightingDetailsScreen from "@/app/(app)/(tabs)/sightings/[id]";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
-import { BIRD_GREEN_HERON } from "@/test/fixtures";
+import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_SIGHTINGS,
 	MOCK_EMPTY_APPWRITE_LIST,
-	MOCK_SIGHTING_ROW,
 } from "@/test/mocks";
 import {
 	createQueryWrapper,
@@ -43,7 +42,7 @@ describe("SightingsScreen", () => {
 
 	test("pressing an item navigates to correct sighting details screen", async () => {
 		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_SIGHTINGS as never);
-		jest.mocked(getDetailsData).mockResolvedValue(MOCK_SIGHTING_ROW);
+		jest.mocked(getDetailsData).mockResolvedValue(SIGHTING_GREEN_HERON);
 
 		await renderRouter(
 			{
@@ -57,6 +56,6 @@ describe("SightingsScreen", () => {
 		const user = userEvent.setup();
 		await user.press(listItem);
 
-		expect(screen).toHavePathname(`/sightings/${MOCK_SIGHTING_ROW.$id}`);
+		expect(screen).toHavePathname(`/sightings/${SIGHTING_GREEN_HERON.$id}`);
 	});
 });

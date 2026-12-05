@@ -3,7 +3,11 @@ import { CONFIG } from "@/constants/config";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { tablesDB } from "@/lib/appwrite";
 import { birdId, createSighting } from "@/services/api/mutate";
-import { BIRD_GREEN_HERON, SIGHTING_BASE, USER_ID } from "@/test/fixtures";
+import {
+	BIRD_GREEN_HERON,
+	SIGHTING_GREEN_HERON,
+	USER_ID,
+} from "@/test/fixtures";
 import type { SightingFormInputs } from "@/types/forms";
 
 const mockCreateRow = jest.mocked(tablesDB.createRow);
@@ -11,7 +15,7 @@ const mockCreateRow = jest.mocked(tablesDB.createRow);
 const CREATE_SIGHTING_INPUTS: SightingFormInputs = {
 	commonName: BIRD_GREEN_HERON.commonName,
 	date: new Date("2026-11-27T12:00:00.000Z"),
-	description: SIGHTING_BASE.description,
+	notes: SIGHTING_GREEN_HERON.notes as string,
 };
 
 describe("createSighting", () => {
@@ -31,7 +35,7 @@ describe("createSighting", () => {
 			data: {
 				bird: birdId,
 				date: CREATE_SIGHTING_INPUTS.date,
-				description: CREATE_SIGHTING_INPUTS.description,
+				notes: SIGHTING_GREEN_HERON.notes,
 			},
 			permissions: [
 				Permission.read(Role.user(USER_ID)),
