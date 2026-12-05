@@ -61,7 +61,20 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 	commonName: "Green Heron",
 	searchName: "green heron",
 	scientificName: "Butorides virescens",
-	description: "A small heron with green plumage",
+	description:
+		"A small heron with a glossy greenish-black cap and iridescent greenish back. It lives around wetlands, ponds, lakes, and canals in North and Central America.",
+	birdFamily: BIRD_FAMILY_ARDEIDAE,
+	birdImages: [],
+});
+
+export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "bird-2345",
+	commonName: "Great Blue Heron",
+	searchName: "great blue heron",
+	scientificName: "Ardea herodias",
+	description:
+		"A large wading bird common near shores and wetlands over most of North and Central America. An all-white population lives in South Florida and the Caribbean.",
 	birdFamily: BIRD_FAMILY_ARDEIDAE,
 	birdImages: [],
 });
@@ -88,4 +101,12 @@ export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 	date: "2026-11-01T00:00:00.000+00:00",
 	notes: "Fishing near a stream",
 	bird: BIRD_GREEN_HERON,
+});
+
+export const SIGHTING_GREAT_BLUE_HERON: Sighting = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "sighting-2345",
+	date: "2026-11-02T00:00:00.000+00:00",
+	notes: "Wading in water looking for fish",
+	bird: BIRD_GREAT_BLUE_HERON,
 });

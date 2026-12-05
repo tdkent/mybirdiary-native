@@ -1,7 +1,11 @@
 import List from "@/components/list/list";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getListData } from "@/services/api/list";
-import { BIRD_GREEN_HERON, USER_ID } from "@/test/fixtures";
+import {
+	BIRD_GREAT_BLUE_HERON,
+	BIRD_GREEN_HERON,
+	USER_ID,
+} from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRDS,
 	MOCK_APPWRITE_LIST_SIGHTINGS,
@@ -48,9 +52,12 @@ describe("List", () => {
 		test("displays list items", async () => {
 			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS as never);
 
-			const { findByText } = await renderWithClient(<List table="birds" />);
+			const { findByText, getByText } = await renderWithClient(
+				<List table="birds" />,
+			);
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith("birds");
 		});
 
@@ -72,11 +79,12 @@ describe("List", () => {
 		test("displays list items", async () => {
 			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_SIGHTINGS as never);
 
-			const { findByText } = await renderWithClient(
+			const { findByText, getByText } = await renderWithClient(
 				<List table="sightings" userId={USER_ID} />,
 			);
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith("sightings");
 		});
 
