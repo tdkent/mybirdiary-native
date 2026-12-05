@@ -151,7 +151,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `birdFamily`: family of bird (relationship)
   - `relationship type`: two-way
   - `related table`: `bird_families`
-  - `column key`: `bird_family`
+  - `column key`: `birdFamily`
   - `relation`: many-to-one `bird_families` -> `birds`
   - `on delete`: Restricted (a row in `bird_families` cannot be deleted if there is a related row in `bird`)
 - `$createdAt`: auto-generated when row is created (datetime)
@@ -167,7 +167,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `birdOrder`: order of bird family (relationship)
   - `relationship type`: two-way
   - `related table`: `bird_orders`
-  - `column key`: `bird_order`
+  - `column key`: `birdOrder`
   - `relation`: many-to-one `bird_orders` -> `bird_families`
   - `on delete`: Restricted (a row in `bird_orders` cannot be deleted if there is a related row in `bird_families`)
 - `$createdAt`: auto-generated when row is created (datetime)
@@ -233,8 +233,8 @@ The seed data lives in `data/` as CSV files, one per table. The folder is gitign
 | File                | Table           | Relationship column |
 | ------------------- | --------------- | ------------------- |
 | `bird_orders.csv`   | `bird_orders`   | —                   |
-| `bird_families.csv` | `bird_families` | `bird_order`        |
-| `birds.csv`         | `birds`         | `bird_family`       |
+| `bird_families.csv` | `bird_families` | `birdOrder`         |
+| `birds.csv`         | `birds`         | `birdFamily`        |
 | `bird-images.csv`   | `bird_images`   | `bird`              |
 
 Import them in the order above with Appwrite's [CSV import](https://appwrite.io/docs/products/databases/tablesdb/csv-imports). Each relationship column holds the `$id` of a row in the table before it, so that row must already exist.
@@ -326,8 +326,8 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 - `env.ts`: fixed `EXPO_PUBLIC_*` values, set before any module loads, so tests don't need a `.env`
 - `setup.ts`: the global mocks below
 - `query-client.tsx`: `renderWithClient`, `createTestQueryClient` and `createQueryWrapper`
-- `fixtures.ts`: static test data
-- `mocks.ts`: Appwrite rows and lists, `MOCK_USER` and the default auth context
+- `fixtures.ts`: static test data, including a default Appwrite row and full bird, family, order and sighting rows built on it
+- `mocks.ts`: Appwrite lists, edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
 
 ### Global mocks
 
