@@ -188,7 +188,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `$id`: stable uuid
 - `author`: attributed author of the image (varchar (255), nullable)
 - `license`: usage license of the image (varchar (64), nullable)
-  - license must match `src/constants/licenses.ts` or be `null`
+  - on import, must match key of `src/constants/licenses.ts` or be `null`
 - `imageKey`: key used to fetch image from bucket (varchar (64), required)
 - `variant`: variation of depicted bird (enum: "Adult", "Juvenile")
 - `bird`: bird depicted in the image (relationship)
@@ -243,17 +243,21 @@ Things to know about CSV imports:
 
 - Save the files with LF line endings. With CRLF endings, an import of `bird-images.csv` failed on the first row of every batch after the first.
 - Appwrite imports rows in batches of 100. If any `$id` in a batch already exists, the whole batch fails, so don't re-import a full file into a table that already has rows. To retry failed rows, import a CSV containing only those rows.
-- Enum columns such as `bird_images.license` reject any value outside their allowed list. An empty value only imports if the column isn't required.
+- Enum columns such as `bird_images.variant` reject any value outside their allowed list. An empty value only imports if the column isn't required.
 
-The source image files are in `assets/bird-images/` (gitignored), named after their `bird_images` row's `imageKey`. See [Images](#images) for how they're processed and served.
+Each `bird_images` row's `imageKey` is the base name (ex. `blue-jay-adult-1-v1` of full file name `blue-jay-adult-1-v1@1280.webp`) of the default image, and its `$id` is the UUIDv5 of that `imageKey` under the namespace `78c3b419-9813-5693-9e50-2351d049d3a8`, so the same image always gets the same ID.
+
+The source image files are in `assets/bird-images/` (gitignored; the current set is in `raw-updated-12032026/`), named `{imageKey}.{ext}`. See [Images](#images) for how they're processed and served.
 
 `birdId` is currently hardcoded when creating a new sighting. Set it in `mutate.ts` to the `$id` of a row in `birds.csv`, or creating a new sighting will fail.
 
 ### Images
 
-All bird images are downloaded from Wikimedia Commons (mostly in `.jpg` format) with attribution and licensing information. Each image is processed with `sharp` to `.webp` format in three sizes (300, 800, and 1280 width).
+All bird images are downloaded from Wikimedia Commons (mostly `.jpg`, plus some `.jpeg` and one `.png`) with attribution and licensing information. Each image is processed with `sharp` to `.webp` format in three sizes (300, 800, and 1280 width).
 
 Bird images are stored and fetched from S3 via CloudFront CDN.
+
+Each image is credited as `{author}, {license label}, via Wikimedia Commons`, with the license label linked to its `href` from `LICENSES` in `src/constants/licenses.ts`. Public domain images have no link (`href` is `null`). A row's `author` and `license` can both be `null`, so the credit has to handle either one missing.
 
 ## Scripts
 
@@ -364,7 +368,9 @@ On each push, Husky runs `npm run typecheck` to check the project for TypeScript
 
 ### GitHub Actions `test` workflow
 
-The `test` workflow is continuous integration (CI) script that lints and tests an incoming branch PR before merging.
+The `test` workflow (`.github/workflows/test.yml`) runs when a PR is opened or updated, and can also be run manually. It runs `npm run check`, `npm run typegen`, `npm run typecheck` and `npm run test`.
+
+It doesn't run on PRs that only change `.husky/`, `assets/`, `README.md` or `.gitignore`, so those PRs show no checks.
 
 ## Project structure
 
@@ -395,7 +401,7 @@ src/
 └── test/                Jest env and setup, test QueryClient, fixtures, mocks
 ```
 
-See [CLAUDE.md](CLAUDE.md) for the architecture in more detail.
+See [CLAUDE.md](CLAUDE.md) for coding conventions and how the data layer fits together.
 
 ## Roadmap
 
