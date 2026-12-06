@@ -11,7 +11,12 @@ export interface SightingFormInputs {
 	notes: string;
 }
 
-export interface SightingMutationInputs {
+/** Sighting mutation with user id and nullable description. */
+export interface SightingMutation {
 	userId: string;
-	formValues: SightingFormInputs;
+	formValues: {
+		commonName: SightingFormInputs["commonName"];
+		date: SightingFormInputs["date"];
+		notes: string | null;
+	};
 }

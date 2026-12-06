@@ -94,7 +94,7 @@ describe("SightingForm", () => {
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
-	test("rejects description over character limit and displays correct error message", async () => {
+	test("rejects notes over character limit and displays correct error message", async () => {
 		const { findByTestId, getByLabelText, getByRole } = await renderWithClient(
 			<SightingForm userId={USER_ID} />,
 		);

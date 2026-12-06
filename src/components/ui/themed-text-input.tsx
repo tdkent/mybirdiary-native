@@ -1,3 +1,4 @@
+import type { Noop } from "react-hook-form";
 import {
 	type KeyboardTypeOptions,
 	TextInput,
@@ -7,29 +8,27 @@ import {
 import ThemedText from "@/components/ui/themed-text";
 
 interface Props extends TextInputProps {
-	handleBlur: (e: unknown) => void;
+	onBlur: Noop;
+	onChangeText: (text: string) => unknown;
+	value: string;
 	disabled: boolean;
-	isTouched: boolean | undefined;
 	keyboardType?: KeyboardTypeOptions;
 	label: string;
-	onChangeText: (text: string) => unknown;
 	secure?: boolean;
 	testId?: string;
 	validationError: string | undefined;
-	value: string;
 }
 
 export default function ThemedTextInput({
-	handleBlur,
+	onBlur,
+	onChangeText,
+	value,
 	disabled,
-	isTouched,
 	keyboardType,
 	label,
-	onChangeText,
 	secure,
 	testId,
 	validationError,
-	value,
 }: Props) {
 	return (
 		<View>
@@ -39,12 +38,12 @@ export default function ThemedTextInput({
 				className="p-4 border w-80 text-foreground border-border"
 				editable={!disabled}
 				keyboardType={keyboardType}
-				onBlur={handleBlur}
+				onBlur={onBlur}
 				onChangeText={onChangeText}
 				secureTextEntry={secure}
 				value={value}
 			/>
-			{isTouched && validationError && (
+			{validationError && (
 				<ThemedText testId={testId}>{validationError}</ThemedText>
 			)}
 		</View>

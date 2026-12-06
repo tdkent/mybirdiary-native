@@ -1,4 +1,3 @@
-import { ERROR_MESSAGES } from "@/constants/messages";
 import { SightingDate } from "@/services/validation/sighting";
 
 const NOW = new Date(2026, 10, 27, 12, 0);
@@ -15,15 +14,13 @@ describe("SightingSchema", () => {
 		});
 
 		test("rejects one minute before start of date range", async () => {
-			await expect(
-				SightingDate.validate(new Date(2025, 10, 26, 23, 59)),
-			).rejects.toThrow(ERROR_MESSAGES.INVALID_DATE);
+			const result = SightingDate.validate(new Date(2025, 10, 26, 23, 59));
+			expect(result).toEqual(false);
 		});
 
 		test("rejects at midnight of the next day", async () => {
-			await expect(
-				SightingDate.validate(new Date(2026, 10, 28, 0, 0)),
-			).rejects.toThrow(ERROR_MESSAGES.INVALID_DATE);
+			const result = SightingDate.validate(new Date(2026, 10, 28, 0, 0));
+			expect(result).toEqual(false);
 		});
 
 		test.each([
@@ -31,7 +28,8 @@ describe("SightingSchema", () => {
 			["now", NOW],
 			["end of valid range", new Date(2026, 10, 27, 23, 59)],
 		])("accepts %s", async (_, date) => {
-			await expect(SightingDate.validate(date)).resolves.toEqual(date);
+			const result = SightingDate.validate(date);
+			expect(result).toEqual(true);
 		});
 	});
 });

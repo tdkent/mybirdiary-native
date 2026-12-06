@@ -38,11 +38,11 @@ describe("AuthForm", () => {
 		await fireEvent.press(button);
 
 		expect(await findByTestId("email-validation-alert")).toHaveTextContent(
-			ERROR_MESSAGES.REQUIRED_EMAIL,
+			ERROR_MESSAGES.INVALID_EMAIL,
 		);
 
 		expect(await findByTestId("password-validation-alert")).toHaveTextContent(
-			ERROR_MESSAGES.REQUIRED_PASSWORD,
+			ERROR_MESSAGES.PASSWORD_LENGTH_SHORT,
 		);
 	});
 
@@ -57,7 +57,7 @@ describe("AuthForm", () => {
 		const button = getByRole("button", { name: /submit/i });
 		await fireEvent.press(button);
 
-		expect(await findByTestId("email-validation-alert")).toHaveTextContent(
+		expect(await findByTestId(/email-validation-alert/i)).toHaveTextContent(
 			ERROR_MESSAGES.INVALID_EMAIL,
 		);
 	});
