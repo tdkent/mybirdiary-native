@@ -17,6 +17,5 @@ export const SightingSchema = z.object({
 	date: SightingDate,
 	notes: z
 		.string()
-		.min(0)
 		.max(VALIDATION.NOTES_CHAR_LIMIT, ERROR_MESSAGES.SIGHTING_NOTES_LENGTH),
 });
