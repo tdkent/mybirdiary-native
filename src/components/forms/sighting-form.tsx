@@ -1,15 +1,17 @@
 import DateTimePicker from "@expo/ui/community/datetime-picker";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { Formik } from "formik";
-import { type GestureResponderEvent, View } from "react-native";
+import { Controller, useForm } from "react-hook-form";
+import { View } from "react-native";
+import type { z } from "zod";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
 import { SightingSchema } from "@/services/validation/sighting";
-import type { SightingMutationInputs } from "@/types/forms";
+import type { SightingFormInputs, SightingMutation } from "@/types/forms";
 import { getOneYearAgo, getToday } from "@/utils/dates";
 
 interface Props {
@@ -21,7 +23,7 @@ export default function SightingForm({ userId }: Props) {
 	const router = useRouter();
 
 	const { error, isError, isPending, mutate } = useMutation({
-		mutationFn: ({ userId, formValues }: SightingMutationInputs) =>
+		mutationFn: ({ userId, formValues }: SightingMutation) =>
 			createSighting({ userId, formValues }),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
@@ -31,85 +33,97 @@ export default function SightingForm({ userId }: Props) {
 		},
 	});
 
-	const today = getToday();
-	const oneYearAgo = getOneYearAgo();
+	const {
+		control,
+		handleSubmit,
+		formState: { errors },
+		reset,
+	} = useForm<z.infer<typeof SightingSchema>>({
+		resolver: zodResolver(SightingSchema),
+		defaultValues: { commonName: "", date: getToday(), notes: "" },
+	});
+
+	function onSubmit(values: SightingFormInputs) {
+		mutate({
+			userId,
+			formValues: {
+				...values,
+				notes: values.notes.trim() || null,
+			},
+		});
+		reset();
+	}
 
 	return (
 		<View>
 			{isError && <ThemedText>{error.message}</ThemedText>}
-			<Formik
-				initialValues={{ commonName: "", date: today, notes: "" }}
-				validationSchema={SightingSchema}
-				onSubmit={(formValues, { resetForm }) => {
-					mutate({ userId, formValues });
-					resetForm();
-				}}
-			>
-				{({
-					errors,
-					handleChange,
-					handleBlur,
-					handleSubmit,
-					setFieldValue,
-					touched,
-					values,
-				}) => (
-					<View className="my-10">
-						<ThemedTextInput
-							handleBlur={handleBlur("commonName")}
-							label="Common Name"
+
+			<Controller
+				control={control}
+				render={({ field: { onChange, onBlur, value } }) => (
+					<ThemedTextInput
+						onBlur={onBlur}
+						onChangeText={onChange}
+						value={value}
+						disabled={isPending}
+						label="Common Name"
+						testId="commonName-validation-alert"
+						validationError={errors.commonName?.message}
+					/>
+				)}
+				name="commonName"
+			/>
+
+			<Controller
+				control={control}
+				render={({ field: { onChange, value } }) => (
+					<View>
+						<ThemedText>Date</ThemedText>
+						<DateTimePicker
 							disabled={isPending}
-							isTouched={touched.commonName}
-							onBlur={handleBlur("commonName")}
-							onChangeText={handleChange("commonName")}
-							testId="commonName-validation-alert"
-							validationError={errors.commonName}
-							value={values.commonName}
+							display="default"
+							maximumDate={getToday()}
+							minimumDate={getOneYearAgo()}
+							mode="date"
+							onValueChange={(_, selectedDate) => {
+								if (selectedDate) {
+									onChange(selectedDate);
+								}
+							}}
+							testID="sighting-date"
+							value={value}
 						/>
-
-						<View>
-							<ThemedText>Date</ThemedText>
-							<DateTimePicker
-								disabled={isPending}
-								display="default"
-								maximumDate={today}
-								minimumDate={oneYearAgo}
-								mode="date"
-								onValueChange={(_, selectedDate) => {
-									if (selectedDate) {
-										setFieldValue("date", selectedDate);
-									}
-								}}
-								testID="sighting-date"
-								value={values.date}
-							/>
-							{touched.date && typeof errors.date === "string" && (
-								<ThemedText testId="date-validation-alert">
-									{errors.date}
-								</ThemedText>
-							)}
-						</View>
-
-						<ThemedTextInput
-							handleBlur={handleBlur("notes")}
-							label="Notes"
-							disabled={isPending}
-							isTouched={touched.notes}
-							onBlur={handleBlur("notes")}
-							onChangeText={handleChange("notes")}
-							testId="notes-validation-alert"
-							validationError={errors.notes}
-							value={values.notes}
-						/>
-
-						<ThemedButton
-							isLoading={isPending}
-							label={isPending ? `Submitting...` : `Submit`}
-							onPress={handleSubmit as (e?: GestureResponderEvent) => void}
-						/>
+						{errors.date && (
+							<ThemedText testId="date-validation-alert">
+								{errors.date.message}
+							</ThemedText>
+						)}
 					</View>
 				)}
-			</Formik>
+				name="date"
+			/>
+
+			<Controller
+				control={control}
+				render={({ field: { onChange, onBlur, value } }) => (
+					<ThemedTextInput
+						onBlur={onBlur}
+						onChangeText={onChange}
+						value={value ?? ""}
+						disabled={isPending}
+						label="Notes"
+						testId="notes-validation-alert"
+						validationError={errors.notes?.message}
+					/>
+				)}
+				name="notes"
+			/>
+
+			<ThemedButton
+				disabled={isPending}
+				label={isPending ? `Submitting...` : `Submit`}
+				onPress={handleSubmit(onSubmit)}
+			/>
 		</View>
 	);
 }

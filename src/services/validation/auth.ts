@@ -1,16 +1,10 @@
-import * as Yup from "yup";
+import * as z from "zod";
 import { ERROR_MESSAGES } from "@/constants/messages";
 
-const Email = Yup.string()
-	.email(ERROR_MESSAGES.INVALID_EMAIL)
-	.required(ERROR_MESSAGES.REQUIRED_EMAIL);
-
-const Password = Yup.string()
-	.min(8, ERROR_MESSAGES.PASSWORD_LENGTH_SHORT)
-	.max(128, ERROR_MESSAGES.PASSWORD_LENGTH_LONG)
-	.required(ERROR_MESSAGES.REQUIRED_PASSWORD);
-
-export const AuthSchema = Yup.object().shape({
-	email: Email,
-	password: Password,
+export const AuthSchema = z.object({
+	email: z.email(ERROR_MESSAGES.INVALID_EMAIL),
+	password: z
+		.string()
+		.min(8, ERROR_MESSAGES.PASSWORD_LENGTH_SHORT)
+		.max(128, ERROR_MESSAGES.PASSWORD_LENGTH_LONG),
 });

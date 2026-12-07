@@ -1,27 +1,21 @@
-import * as Yup from "yup";
+import * as z from "zod";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { VALIDATION } from "@/constants/validation";
 import { getEndOfToday, getOneYearAgoStartOfDay } from "@/utils/dates";
 
-const CommonName = Yup.string().required(ERROR_MESSAGES.SIGHTING_NAME_REQUIRED);
-
-export const SightingDate = Yup.date()
-	.required(ERROR_MESSAGES.REQUIRED_DATE)
-	.test(
-		"date-in-range",
-		ERROR_MESSAGES.INVALID_DATE,
-		(value) =>
-			!value ||
-			(value >= getOneYearAgoStartOfDay() && value <= getEndOfToday()),
+export const SightingDate = z
+	.date()
+	.refine(
+		(date) => date >= getOneYearAgoStartOfDay() && date <= getEndOfToday(),
+		{
+			error: ERROR_MESSAGES.INVALID_DATE,
+		},
 	);
 
-const Notes = Yup.string().max(
-	VALIDATION.NOTES_CHAR_LIMIT,
-	ERROR_MESSAGES.SIGHTING_NOTES_LENGTH,
-);
-
-export const SightingSchema = Yup.object().shape({
-	commonName: CommonName,
+export const SightingSchema = z.object({
+	commonName: z.string().min(1, ERROR_MESSAGES.SIGHTING_NAME_REQUIRED),
 	date: SightingDate,
-	notes: Notes,
+	notes: z
+		.string()
+		.max(VALIDATION.NOTES_CHAR_LIMIT, ERROR_MESSAGES.SIGHTING_NOTES_LENGTH),
 });
