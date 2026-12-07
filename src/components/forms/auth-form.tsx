@@ -77,7 +77,7 @@ export default function AuthForm({ isLogin }: Props) {
 			/>
 
 			<ThemedButton
-				isLoading={isLoading}
+				disabled={isLoading}
 				label={isLoading ? `Submitting...` : `Submit`}
 				onPress={handleSubmit(onSubmit)}
 			/>

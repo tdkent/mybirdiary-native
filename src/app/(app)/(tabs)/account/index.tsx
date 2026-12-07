@@ -12,7 +12,7 @@ export default function AccountScreen() {
 			<ThemedText>Show account and profile info. Session options.</ThemedText>
 
 			<View>
-				<ThemedButton isLoading={isLoading} label="Log out" onPress={logout} />
+				<ThemedButton disabled={isLoading} label="Log out" onPress={logout} />
 				{logoutError && (
 					<ThemedText testId="logout-error">{logoutError}</ThemedText>
 				)}

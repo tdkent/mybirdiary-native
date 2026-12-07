@@ -120,7 +120,7 @@ export default function SightingForm({ userId }: Props) {
 			/>
 
 			<ThemedButton
-				isLoading={isPending}
+				disabled={isPending}
 				label={isPending ? `Submitting...` : `Submit`}
 				onPress={handleSubmit(onSubmit)}
 			/>
