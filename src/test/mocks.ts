@@ -1,6 +1,8 @@
 import type { Models } from "react-native-appwrite";
 import type { Auth } from "@/context/auth-context";
 import {
+	BIRD_FAMILY_ACCIPITRIDAE,
+	BIRD_FAMILY_ARDEIDAE,
 	BIRD_GREAT_BLUE_HERON,
 	BIRD_GREEN_HERON,
 	SIGHTING_GREAT_BLUE_HERON,
@@ -74,5 +76,10 @@ export const MOCK_APPWRITE_LIST_SIGHTINGS = Object.freeze({
 /** Appwrite list with 2 birds */
 export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
 	rows: [BIRD_GREEN_HERON, BIRD_GREAT_BLUE_HERON],
+	total: 2,
+});
+
+export const MOCK_APPWRITE_LIST_BIRD_FAMILIES = Object.freeze({
+	rows: [BIRD_FAMILY_ARDEIDAE, BIRD_FAMILY_ACCIPITRIDAE],
 	total: 2,
 });

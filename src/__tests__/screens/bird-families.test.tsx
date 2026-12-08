@@ -1,0 +1,54 @@
+import { screen, userEvent } from "@testing-library/react-native";
+import { renderRouter } from "expo-router/build/testing-library/index.js";
+import BirdFamiliesScreen from "@/app/(app)/(tabs)/birds/families";
+import BirdFamilyDetailsScreen from "@/app/(app)/(tabs)/birds/families/[id]";
+import { getDetailsData } from "@/services/api/details";
+import { getListData } from "@/services/api/list";
+import { BIRD_FAMILY_ARDEIDAE } from "@/test/fixtures";
+import {
+	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
+	MOCK_EMPTY_APPWRITE_LIST,
+} from "@/test/mocks";
+import {
+	createQueryWrapper,
+	createTestQueryClient,
+	renderWithClient,
+} from "@/test/query-client";
+
+jest.mock("@/services/api/details");
+jest.mock("@/services/api/list");
+
+const mockGetListData = jest.mocked(getListData);
+
+describe("BirdFamiliesScreen", () => {
+	test("displays the expected screen heading", async () => {
+		mockGetListData.mockResolvedValue(MOCK_EMPTY_APPWRITE_LIST as never);
+
+		const { findByText } = await renderWithClient(<BirdFamiliesScreen />);
+
+		expect(await findByText(/bird families/i)).toBeOnTheScreen();
+	});
+
+	test("pressing an item navigates to correct bird family details screen", async () => {
+		mockGetListData.mockResolvedValue(
+			MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
+		);
+		jest.mocked(getDetailsData).mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
+
+		await renderRouter(
+			{
+				index: BirdFamiliesScreen,
+				"birds/families/[id]": BirdFamilyDetailsScreen,
+			},
+			{ wrapper: createQueryWrapper(createTestQueryClient()) },
+		);
+
+		const listItem = await screen.findByText(BIRD_FAMILY_ARDEIDAE.commonName);
+		const user = userEvent.setup();
+		await user.press(listItem);
+
+		expect(screen).toHavePathname(
+			`/birds/families/${BIRD_FAMILY_ARDEIDAE.$id}`,
+		);
+	});
+});

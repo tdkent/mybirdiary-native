@@ -88,6 +88,7 @@ EXPO_PUBLIC_APPWRITE_PROJECT_ID=
 # Appwrite database
 EXPO_PUBLIC_DATABASE_ID=
 EXPO_PUBLIC_BIRDS_TABLE_ID=
+EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID=
 EXPO_PUBLIC_SIGHTINGS_TABLE_ID=
 ```
 
@@ -114,6 +115,12 @@ Appwrite console -> Projects -> Databases
 #### `EXPO_PUBLIC_BIRDS_TABLE_ID`
 
 > ID of the `birds` table
+
+Appwrite console -> Projects -> Databases -> Database tables
+
+#### `EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID`
+
+> ID of the `bird_families` table
 
 Appwrite console -> Projects -> Databases -> Database tables
 

@@ -22,13 +22,50 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birds: {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
-		select: ["*"],
+		select: ["*", "birdFamily.*"],
 		listItem: (row) => ({
 			href: { pathname: "/(app)/(tabs)/birds/[id]", params: { id: row.$id } },
 			label: row.commonName,
 		}),
-		details: ({ commonName, scientificName, description }) => ({
+		details: ({ commonName, scientificName, description, birdFamily }) => ({
 			headingText: `Bird Details: ${commonName}`,
+			descriptionList: [
+				{
+					label: "Common Name",
+					details: commonName,
+				},
+				{
+					label: "Scientific Name",
+					details: scientificName,
+				},
+				{
+					label: "Description",
+					details: description,
+				},
+				{
+					label: "Family",
+					details: birdFamily.commonName,
+					href: {
+						pathname: "/(app)/(tabs)/birds/families/[id]",
+						params: { id: birdFamily.$id },
+					},
+				},
+			],
+		}),
+	},
+	birdFamilies: {
+		tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
+		userScoped: false,
+		select: ["*"],
+		listItem: (row) => ({
+			href: {
+				pathname: "/(app)/(tabs)/birds/families/[id]",
+				params: { id: row.$id },
+			},
+			label: row.commonName,
+		}),
+		details: ({ commonName, scientificName, description }) => ({
+			headingText: `Bird Family Details: ${commonName}`,
 			descriptionList: [
 				{
 					label: "Common Name",
