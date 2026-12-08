@@ -1,6 +1,10 @@
 import { DISPLAY_MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
-import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
+import {
+	BIRD_DESCRIPTION_LIST,
+	BIRD_GREEN_HERON,
+	SIGHTING_GREEN_HERON,
+} from "@/test/fixtures";
 import {
 	MOCK_SIGHTING_ROW_WITH_NULL_BIRD,
 	MOCK_SIGHTING_ROW_WITH_NULL_NOTES,
@@ -24,19 +28,7 @@ describe("Tables constant", () => {
 			expect(headingText).toEqual(
 				`Bird Details: ${BIRD_GREEN_HERON.commonName}`,
 			);
-			expect(descriptionList).toStrictEqual([
-				{ label: "Common Name", details: BIRD_GREEN_HERON.commonName },
-				{ label: "Scientific Name", details: BIRD_GREEN_HERON.scientificName },
-				{ label: "Description", details: BIRD_GREEN_HERON.description },
-				{
-					label: "Family",
-					details: BIRD_GREEN_HERON.birdFamily.commonName,
-					href: {
-						pathname: "/birds/families/[id]",
-						params: { id: BIRD_GREEN_HERON.birdFamily.$id },
-					},
-				},
-			]);
+			expect(descriptionList).toStrictEqual(BIRD_DESCRIPTION_LIST);
 		});
 	});
 

@@ -28,6 +28,18 @@ export default function BirdsLayout() {
 					title: "Bird Family Details",
 				}}
 			/>
+			<Stack.Screen
+				name="orders/index"
+				options={{
+					title: "Bird Orders",
+				}}
+			/>
+			<Stack.Screen
+				name="orders/[id]"
+				options={{
+					title: "Bird Order Details",
+				}}
+			/>
 		</Stack>
 	);
 }

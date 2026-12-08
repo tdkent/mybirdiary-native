@@ -6,10 +6,13 @@ import {
 	BIRD_FAMILY_ARDEIDAE,
 	BIRD_GREAT_BLUE_HERON,
 	BIRD_GREEN_HERON,
+	BIRD_ORDER_ACCIPITRIFORMES,
+	BIRD_ORDER_PELECANIFORMES,
 	USER_ID,
 } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
+	MOCK_APPWRITE_LIST_BIRD_ORDERS,
 	MOCK_APPWRITE_LIST_BIRDS,
 	MOCK_APPWRITE_LIST_SIGHTINGS,
 	MOCK_EMPTY_APPWRITE_LIST,
@@ -107,6 +110,39 @@ describe("List", () => {
 
 			expect(queryClient.getQueryData(["birdFamilies", "list"])).toEqual(
 				MOCK_APPWRITE_LIST_BIRD_FAMILIES,
+			);
+		});
+	});
+
+	describe("birdOrders", () => {
+		test("displays list items", async () => {
+			mockGetListData.mockResolvedValue(
+				MOCK_APPWRITE_LIST_BIRD_ORDERS as never,
+			);
+
+			const { findByText, getByText } = await renderWithClient(
+				<List table="birdOrders" />,
+			);
+
+			expect(
+				await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_ORDER_PELECANIFORMES.commonName)).toBeOnTheScreen();
+			expect(mockGetListData).toHaveBeenCalledWith("birdOrders");
+		});
+
+		test("uses the correct cache keys", async () => {
+			mockGetListData.mockResolvedValue(
+				MOCK_APPWRITE_LIST_BIRD_ORDERS as never,
+			);
+
+			const { findByText, queryClient } = await renderWithClient(
+				<List table="birdOrders" />,
+			);
+			await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName);
+
+			expect(queryClient.getQueryData(["birdOrders", "list"])).toEqual(
+				MOCK_APPWRITE_LIST_BIRD_ORDERS,
 			);
 		});
 	});
