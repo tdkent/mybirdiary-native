@@ -42,9 +42,7 @@ describe("Index", () => {
 
 		const { getByTestId } = await render(<Index />);
 
-		expect(getByTestId("redirect").props.children).toBe(
-			"/(app)/(tabs)/new-sighting",
-		);
+		expect(getByTestId("redirect").props.children).toBe("/new-sighting");
 	});
 
 	it("redirects unauthenticated users to login", async () => {
@@ -55,6 +53,6 @@ describe("Index", () => {
 
 		const { getByTestId } = await render(<Index />);
 
-		expect(getByTestId("redirect").props.children).toBe("/(auth)/login");
+		expect(getByTestId("redirect").props.children).toBe("/login");
 	});
 });

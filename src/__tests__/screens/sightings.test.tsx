@@ -57,5 +57,6 @@ describe("SightingsScreen", () => {
 		await user.press(listItem);
 
 		expect(screen).toHavePathname(`/sightings/${SIGHTING_GREEN_HERON.$id}`);
+		expect(screen.getByText(/sighting details/i)).toBeOnTheScreen();
 	});
 });

@@ -50,5 +50,6 @@ describe("BirdFamiliesScreen", () => {
 		expect(screen).toHavePathname(
 			`/birds/families/${BIRD_FAMILY_ARDEIDAE.$id}`,
 		);
+		expect(screen.getByText(/bird family details/i)).toBeOnTheScreen();
 	});
 });

@@ -119,7 +119,7 @@ export const BIRD_DETAILS: DescriptionListItem[] = [
 		label: "Family",
 		details: BIRD_GREEN_HERON.birdFamily.commonName,
 		href: {
-			pathname: "/(app)/(tabs)/birds/families/[id]",
+			pathname: "/birds/families/[id]",
 			params: { id: BIRD_GREEN_HERON.birdFamily.$id },
 		},
 	},

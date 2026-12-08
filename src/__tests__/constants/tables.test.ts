@@ -13,7 +13,7 @@ describe("Tables constant", () => {
 
 			expect(label).toEqual(BIRD_GREEN_HERON.commonName);
 			expect(href).toStrictEqual({
-				pathname: "/(app)/(tabs)/birds/[id]",
+				pathname: "/birds/[id]",
 				params: { id: BIRD_GREEN_HERON.$id },
 			});
 		});
@@ -32,7 +32,7 @@ describe("Tables constant", () => {
 					label: "Family",
 					details: BIRD_GREEN_HERON.birdFamily.commonName,
 					href: {
-						pathname: "/(app)/(tabs)/birds/families/[id]",
+						pathname: "/birds/families/[id]",
 						params: { id: BIRD_GREEN_HERON.birdFamily.$id },
 					},
 				},
@@ -46,7 +46,7 @@ describe("Tables constant", () => {
 
 			expect(label).toEqual(SIGHTING_GREEN_HERON.bird?.commonName);
 			expect(href).toStrictEqual({
-				pathname: "/(app)/(tabs)/sightings/[id]",
+				pathname: "/sightings/[id]",
 				params: { id: SIGHTING_GREEN_HERON.$id },
 			});
 		});

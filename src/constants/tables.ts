@@ -8,6 +8,8 @@ interface TableConfig<K extends TableName> {
 	tableId: string;
 	userScoped: boolean;
 	select: string[];
+	label: string;
+	listHref: Href;
 	listItem: (row: RowFor[K]) => {
 		href: Href;
 		label: string;
@@ -23,8 +25,10 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
 		select: ["*", "birdFamily.*"],
+		label: "birds",
+		listHref: "/birds",
 		listItem: (row) => ({
-			href: { pathname: "/(app)/(tabs)/birds/[id]", params: { id: row.$id } },
+			href: { pathname: "/birds/[id]", params: { id: row.$id } },
 			label: row.commonName,
 		}),
 		details: ({ commonName, scientificName, description, birdFamily }) => ({
@@ -46,7 +50,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					label: "Family",
 					details: birdFamily.commonName,
 					href: {
-						pathname: "/(app)/(tabs)/birds/families/[id]",
+						pathname: "/birds/families/[id]",
 						params: { id: birdFamily.$id },
 					},
 				},
@@ -57,9 +61,11 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
 		userScoped: false,
 		select: ["*"],
+		label: "families",
+		listHref: "/birds/families",
 		listItem: (row) => ({
 			href: {
-				pathname: "/(app)/(tabs)/birds/families/[id]",
+				pathname: "/birds/families/[id]",
 				params: { id: row.$id },
 			},
 			label: row.commonName,
@@ -86,9 +92,11 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		tableId: CONFIG.SIGHTINGS_TABLE_ID,
 		userScoped: true,
 		select: ["*", "bird.*"],
+		label: "sightings",
+		listHref: "/sightings",
 		listItem: (row) => ({
 			href: {
-				pathname: "/(app)/(tabs)/sightings/[id]",
+				pathname: "/sightings/[id]",
 				params: { id: row.$id },
 			},
 			label: birdName(row),
