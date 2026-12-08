@@ -8,7 +8,5 @@ export default function Index() {
 		return null;
 	}
 
-	return (
-		<Redirect href={user ? "/(app)/(tabs)/new-sighting" : "/(auth)/login"} />
-	);
+	return <Redirect href={user ? "/new-sighting" : "/login"} />;
 }

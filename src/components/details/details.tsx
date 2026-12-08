@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "expo-router";
 import React from "react";
 import DescriptionList from "@/components/details/description-list";
 import ThemedText from "@/components/ui/themed-text";
@@ -34,11 +35,17 @@ export default function Details<T extends TableName>({
 		return <ThemedText>{error.message}</ThemedText>;
 	}
 
-	const { headingText, descriptionList } = TABLES[table].details(data);
+	const { label, listHref, details } = TABLES[table];
+	const { headingText, descriptionList } = details(data);
 
 	return (
 		<React.Fragment>
 			<ThemedText variant="heading">{headingText}</ThemedText>
+
+			<Link dismissTo href={listHref}>
+				<ThemedText>View all {label}</ThemedText>
+			</Link>
+
 			<DescriptionList descriptionList={descriptionList} />
 		</React.Fragment>
 	);

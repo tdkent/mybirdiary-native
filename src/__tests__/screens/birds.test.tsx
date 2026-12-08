@@ -46,5 +46,6 @@ describe("BirdsScreen", () => {
 		await user.press(listItem);
 
 		expect(screen).toHavePathname(`/birds/${BIRD_GREEN_HERON.$id}`);
+		expect(screen.getByText(/bird details: green heron/i)).toBeOnTheScreen();
 	});
 });

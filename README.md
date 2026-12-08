@@ -23,7 +23,8 @@ The application is still in early development, with the second milestone (MVP #2
 
 - [x] Build out the database and add production data (completed)
 - [ ] Display production data on Birds list screen
-- [ ] Add new Family and Order list and details screens
+- [x] Add new Bird Family list and details screens
+- [ ] Add new Bird Order list and details screens
 - [ ] Display bird images
 - [ ] Create sighting form uses production data
 - [ ] Name input searches bird data to show auto-fill options
@@ -88,6 +89,7 @@ EXPO_PUBLIC_APPWRITE_PROJECT_ID=
 # Appwrite database
 EXPO_PUBLIC_DATABASE_ID=
 EXPO_PUBLIC_BIRDS_TABLE_ID=
+EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID=
 EXPO_PUBLIC_SIGHTINGS_TABLE_ID=
 ```
 
@@ -114,6 +116,12 @@ Appwrite console -> Projects -> Databases
 #### `EXPO_PUBLIC_BIRDS_TABLE_ID`
 
 > ID of the `birds` table
+
+Appwrite console -> Projects -> Databases -> Database tables
+
+#### `EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID`
+
+> ID of the `bird_families` table
 
 Appwrite console -> Projects -> Databases -> Database tables
 
@@ -382,6 +390,7 @@ src/
 ├── app/                 Expo Router screens and layouts
 │   ├── (auth)/          login and register, logged-out only
 │   └── (app)/(tabs)/    protected tabs: new-sighting, sightings, birds, account
+│       └── birds/       bird list and details, plus families/ list and details
 ├── components/
 │   ├── details/         generic Details, DescriptionList
 │   ├── forms/           auth-form, sighting-form
@@ -411,4 +420,4 @@ Finished 12/2/2026.
 
 ### MVP 2
 
-MVP 2 is in active development. The focus of this milestone is displaying production bird data, creating new bird data screens, and creating new sightings with bird data.
+MVP 2 is in active development. The focus of this milestone is displaying production bird data, pagination and sorting of lists, creating new bird data screens, and creating new sightings with bird data.

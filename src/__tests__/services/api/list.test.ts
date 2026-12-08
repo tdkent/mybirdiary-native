@@ -34,7 +34,7 @@ describe("getListData", () => {
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRDS_TABLE_ID,
-			queries: [Query.select(["*"])],
+			queries: [Query.select(["*", "birdFamily.*"])],
 		});
 		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRDS);
 	});

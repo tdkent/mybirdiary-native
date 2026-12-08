@@ -2,11 +2,14 @@ import List from "@/components/list/list";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getListData } from "@/services/api/list";
 import {
+	BIRD_FAMILY_ACCIPITRIDAE,
+	BIRD_FAMILY_ARDEIDAE,
 	BIRD_GREAT_BLUE_HERON,
 	BIRD_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
 import {
+	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
 	MOCK_APPWRITE_LIST_BIRDS,
 	MOCK_APPWRITE_LIST_SIGHTINGS,
 	MOCK_EMPTY_APPWRITE_LIST,
@@ -71,6 +74,39 @@ describe("List", () => {
 
 			expect(queryClient.getQueryData(["birds", "list"])).toEqual(
 				MOCK_APPWRITE_LIST_BIRDS,
+			);
+		});
+	});
+
+	describe("birdFamilies", () => {
+		test("displays list items", async () => {
+			mockGetListData.mockResolvedValue(
+				MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
+			);
+
+			const { findByText, getByText } = await renderWithClient(
+				<List table="birdFamilies" />,
+			);
+
+			expect(
+				await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_FAMILY_ARDEIDAE.commonName)).toBeOnTheScreen();
+			expect(mockGetListData).toHaveBeenCalledWith("birdFamilies");
+		});
+
+		test("uses the correct cache keys", async () => {
+			mockGetListData.mockResolvedValue(
+				MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
+			);
+
+			const { findByText, queryClient } = await renderWithClient(
+				<List table="birdFamilies" />,
+			);
+			await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName);
+
+			expect(queryClient.getQueryData(["birdFamilies", "list"])).toEqual(
+				MOCK_APPWRITE_LIST_BIRD_FAMILIES,
 			);
 		});
 	});

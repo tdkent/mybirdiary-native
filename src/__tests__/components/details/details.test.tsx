@@ -2,6 +2,7 @@ import Details from "@/components/details/details";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import {
+	BIRD_FAMILY_ARDEIDAE,
 	BIRD_GREEN_HERON,
 	SIGHTING_GREEN_HERON,
 	USER_ID,
@@ -65,6 +66,39 @@ describe("Details", () => {
 			expect(
 				queryClient.getQueryData(["birds", "detail", BIRD_GREEN_HERON.$id]),
 			).toEqual(BIRD_GREEN_HERON);
+		});
+	});
+
+	describe("bird families", () => {
+		test("displays description list component if valid data is returned", async () => {
+			mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
+
+			const { findByTestId } = await renderWithClient(
+				<Details table="birdFamilies" rowId={BIRD_FAMILY_ARDEIDAE.$id} />,
+			);
+
+			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			expect(mockGetDetailsData).toHaveBeenCalledWith({
+				table: "birdFamilies",
+				rowId: BIRD_FAMILY_ARDEIDAE.$id,
+			});
+		});
+
+		test("uses the correct cache keys", async () => {
+			mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
+
+			const { findByTestId, queryClient } = await renderWithClient(
+				<Details table="birdFamilies" rowId={BIRD_FAMILY_ARDEIDAE.$id} />,
+			);
+			await findByTestId(/description-list/i);
+
+			expect(
+				queryClient.getQueryData([
+					"birdFamilies",
+					"detail",
+					BIRD_FAMILY_ARDEIDAE.$id,
+				]),
+			).toEqual(BIRD_FAMILY_ARDEIDAE);
 		});
 	});
 

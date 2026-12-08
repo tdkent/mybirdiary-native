@@ -5,5 +5,7 @@ export const CONFIG = {
 	APPWRITE_PROJECT: process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID as string,
 	DATABASE_ID: process.env.EXPO_PUBLIC_DATABASE_ID as string,
 	BIRDS_TABLE_ID: process.env.EXPO_PUBLIC_BIRDS_TABLE_ID as string,
+	BIRD_FAMILIES_TABLE_ID: process.env
+		.EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID as string,
 	SIGHTINGS_TABLE_ID: process.env.EXPO_PUBLIC_SIGHTINGS_TABLE_ID as string,
 } as const;

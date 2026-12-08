@@ -36,8 +36,19 @@ export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 
 /* ── Birds ──────────────────────────────────────────── */
 
+export const BIRD_ORDER_ACCIPITRIFORMES: BirdOrder = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "bird-order-1234",
+	commonName: "Hawks, Kites, Eagles, and Allies",
+	scientificName: "Accipitriformes",
+	description:
+		"Most of the birds of prey active by day, including hawks, eagles, kites, ospreys, and Old World vultures.",
+	birdFamilies: [],
+});
+
 export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
+	$id: "bird-order-2345",
 	commonName: "Pelicans, Herons, Ibises, and Allies",
 	scientificName: "Pelecaniformes",
 	description:
@@ -47,12 +58,24 @@ export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 
 export const BIRD_FAMILY_ARDEIDAE: BirdFamily = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
+	$id: "bird-family-1234",
 	commonName: "Herons, Egrets, and Bitterns",
 	scientificName: "Ardeidae",
 	description:
 		"Long-legged, long-necked birds of fresh water and coasts with long bills. The family includes the herons, the egrets, which are mostly white or have showy breeding plumes, and the bitterns.",
 	birds: [],
 	birdOrder: BIRD_ORDER_PELECANIFORMES,
+});
+
+export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "bird-family-2345",
+	commonName: "Hawks, Eagles, and Kites",
+	scientificName: "Accipitridae",
+	description:
+		"Small to large birds of prey with strongly hooked bills, including hawks, eagles, kites, and Old World vultures.",
+	birds: [],
+	birdOrder: BIRD_ORDER_ACCIPITRIFORMES,
 });
 
 export const BIRD_GREEN_HERON: Bird = Object.freeze({
@@ -91,6 +114,14 @@ export const BIRD_DETAILS: DescriptionListItem[] = [
 	{
 		label: "Description",
 		details: BIRD_GREEN_HERON.description,
+	},
+	{
+		label: "Family",
+		details: BIRD_GREEN_HERON.birdFamily.commonName,
+		href: {
+			pathname: "/birds/families/[id]",
+			params: { id: BIRD_GREEN_HERON.birdFamily.$id },
+		},
 	},
 ];
 
