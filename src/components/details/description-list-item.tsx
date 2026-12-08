@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { View } from "react-native";
 import ThemedText from "@/components/ui/themed-text";
 import type { DescriptionListItem as DLItem } from "@/types/ui";
@@ -11,7 +12,13 @@ export default function DescriptionListItem({ item }: Props) {
 	return (
 		<View>
 			<ThemedText>{item.label}</ThemedText>
-			<ThemedText>{item.details}</ThemedText>
+			{item.href ? (
+				<Link href={item.href}>
+					<ThemedText>{item.details}</ThemedText>
+				</Link>
+			) : (
+				<ThemedText>{item.details}</ThemedText>
+			)}
 		</View>
 	);
 }
