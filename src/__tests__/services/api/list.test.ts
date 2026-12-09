@@ -22,7 +22,7 @@ describe("getListData", () => {
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRDS_TABLE_ID,
-			queries: [Query.select(["*", "birdFamily.*", "birdFamily.birdOrder.*"])],
+			queries: [Query.select(["*"])],
 		});
 		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRDS);
 	});
@@ -36,7 +36,7 @@ describe("getListData", () => {
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
-			queries: [Query.select(["*", "birdOrder.*"])],
+			queries: [Query.select(["*"])],
 		});
 		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRD_FAMILIES);
 	});

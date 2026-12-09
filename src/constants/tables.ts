@@ -7,7 +7,10 @@ import type { DescriptionListItem } from "@/types/ui";
 interface TableConfig<K extends TableName> {
 	tableId: string;
 	userScoped: boolean;
-	select: string[];
+	/** Queries used to fetch list data. */
+	listSelect: string[];
+	/** Queries used to fetch details data. */
+	detailsSelect: string[];
 	label: string;
 	listHref: Href;
 	listItem: (row: RowFor[K]) => {
@@ -24,7 +27,8 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birds: {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
-		select: ["*", "birdFamily.*", "birdFamily.birdOrder.*"],
+		listSelect: ["*"],
+		detailsSelect: ["*", "birdFamily.*", "birdFamily.birdOrder.*"],
 		label: "birds",
 		listHref: "/birds",
 		listItem: (row) => ({
@@ -68,7 +72,8 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birdFamilies: {
 		tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
 		userScoped: false,
-		select: ["*", "birdOrder.*"],
+		listSelect: ["*"],
+		detailsSelect: ["*", "birdOrder.*"],
 		label: "families",
 		listHref: "/birds/families",
 		listItem: (row) => ({
@@ -107,7 +112,8 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birdOrders: {
 		tableId: CONFIG.BIRD_ORDERS_TABLE_ID,
 		userScoped: false,
-		select: ["*"],
+		listSelect: ["*"],
+		detailsSelect: ["*"],
 		label: "orders",
 		listHref: "/birds/orders",
 		listItem: (row) => ({
@@ -138,7 +144,8 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	sightings: {
 		tableId: CONFIG.SIGHTINGS_TABLE_ID,
 		userScoped: true,
-		select: ["*", "bird.*"],
+		listSelect: ["*", "bird.*"],
+		detailsSelect: ["*", "bird.*"],
 		label: "sightings",
 		listHref: "/sightings",
 		listItem: (row) => ({
