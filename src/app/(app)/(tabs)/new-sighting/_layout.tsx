@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { MESSAGES } from "@/constants/messages";
 import { DEFAULT_HEADER_OPTIONS } from "@/constants/navigation";
 
 export default function NewSightingLayout() {
@@ -7,7 +8,7 @@ export default function NewSightingLayout() {
 			<Stack.Screen
 				name="index"
 				options={{
-					title: "Create a New Sighting",
+					title: MESSAGES.sightings.titles.new,
 				}}
 			/>
 		</Stack>

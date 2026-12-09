@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { MESSAGES } from "@/constants/messages";
 import { DEFAULT_HEADER_OPTIONS } from "@/constants/navigation";
 
 export default function SightingsLayout() {
@@ -7,13 +8,13 @@ export default function SightingsLayout() {
 			<Stack.Screen
 				name="index"
 				options={{
-					title: "My Sightings",
+					title: MESSAGES.sightings.titles.index,
 				}}
 			/>
 			<Stack.Screen
 				name="[id]"
 				options={{
-					title: "Sighting Details",
+					title: MESSAGES.sightings.titles.details,
 				}}
 			/>
 		</Stack>

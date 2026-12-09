@@ -1,6 +1,6 @@
 import type { Href } from "expo-router";
 import { CONFIG } from "@/constants/config";
-import { DISPLAY_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import type { RowFor, Sighting, TableName } from "@/types/db";
 import type { DescriptionListItem } from "@/types/ui";
 
@@ -11,8 +11,7 @@ interface TableConfig<K extends TableName> {
 	listSelect: string[];
 	/** Queries used to fetch details data. */
 	detailsSelect: string[];
-	label: string;
-	listHref: Href;
+	viewAllHref: Href;
 	listItem: (row: RowFor[K]) => {
 		href: Href;
 		label: string;
@@ -29,29 +28,31 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: false,
 		listSelect: ["*"],
 		detailsSelect: ["*", "birdFamily.*", "birdFamily.birdOrder.*"],
-		label: "birds",
-		listHref: "/birds",
+		viewAllHref: "/birds",
 		listItem: (row) => ({
 			href: { pathname: "/birds/[id]", params: { id: row.$id } },
 			label: row.commonName,
 		}),
 		details: ({ commonName, scientificName, description, birdFamily }) => ({
-			headingText: `Bird Details: ${commonName}`,
+			headingText: MESSAGES.common.detailsHeading(
+				MESSAGES.birds.titles.details,
+				commonName,
+			),
 			descriptionList: [
 				{
-					label: "Common Name",
+					label: MESSAGES.common.fields.commonName,
 					details: commonName,
 				},
 				{
-					label: "Scientific Name",
+					label: MESSAGES.common.fields.scientificName,
 					details: scientificName,
 				},
 				{
-					label: "Description",
+					label: MESSAGES.common.fields.description,
 					details: description,
 				},
 				{
-					label: "Family",
+					label: MESSAGES.common.fields.family,
 					details: birdFamily.commonName,
 					href: {
 						pathname: "/birds/families/[id]",
@@ -59,7 +60,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					},
 				},
 				{
-					label: "Order",
+					label: MESSAGES.common.fields.order,
 					details: birdFamily.birdOrder.commonName,
 					href: {
 						pathname: "/birds/orders/[id]",
@@ -74,8 +75,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: false,
 		listSelect: ["*"],
 		detailsSelect: ["*", "birdOrder.*"],
-		label: "families",
-		listHref: "/birds/families",
+		viewAllHref: "/birds/families",
 		listItem: (row) => ({
 			href: {
 				pathname: "/birds/families/[id]",
@@ -84,22 +84,25 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 			label: row.commonName,
 		}),
 		details: ({ commonName, scientificName, description, birdOrder }) => ({
-			headingText: `Bird Family Details: ${commonName}`,
+			headingText: MESSAGES.common.detailsHeading(
+				MESSAGES.birdFamilies.titles.details,
+				commonName,
+			),
 			descriptionList: [
 				{
-					label: "Common Name",
+					label: MESSAGES.common.fields.commonName,
 					details: commonName,
 				},
 				{
-					label: "Scientific Name",
+					label: MESSAGES.common.fields.scientificName,
 					details: scientificName,
 				},
 				{
-					label: "Description",
+					label: MESSAGES.common.fields.description,
 					details: description,
 				},
 				{
-					label: "Order",
+					label: MESSAGES.common.fields.order,
 					details: birdOrder.commonName,
 					href: {
 						pathname: "/birds/orders/[id]",
@@ -114,8 +117,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: false,
 		listSelect: ["*"],
 		detailsSelect: ["*"],
-		label: "orders",
-		listHref: "/birds/orders",
+		viewAllHref: "/birds/orders",
 		listItem: (row) => ({
 			href: {
 				pathname: "/birds/orders/[id]",
@@ -124,18 +126,21 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 			label: row.commonName,
 		}),
 		details: ({ commonName, scientificName, description }) => ({
-			headingText: `Bird Order Details: ${commonName}`,
+			headingText: MESSAGES.common.detailsHeading(
+				MESSAGES.birdOrders.titles.details,
+				commonName,
+			),
 			descriptionList: [
 				{
-					label: "Common Name",
+					label: MESSAGES.common.fields.commonName,
 					details: commonName,
 				},
 				{
-					label: "Scientific Name",
+					label: MESSAGES.common.fields.scientificName,
 					details: scientificName,
 				},
 				{
-					label: "Description",
+					label: MESSAGES.common.fields.description,
 					details: description,
 				},
 			],
@@ -146,25 +151,27 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: true,
 		listSelect: ["*", "bird.*"],
 		detailsSelect: ["*", "bird.*"],
-		label: "sightings",
-		listHref: "/sightings",
+		viewAllHref: "/sightings",
 		listItem: (row) => ({
 			href: {
 				pathname: "/sightings/[id]",
 				params: { id: row.$id },
 			},
-			label: birdName(row),
+			label: birdNameOrUnknown(row),
 		}),
 		details: (row) => ({
-			headingText: `Sighting Details: ${birdName(row)}`,
+			headingText: MESSAGES.common.detailsHeading(
+				MESSAGES.sightings.titles.details,
+				birdNameOrUnknown(row),
+			),
 			descriptionList: [
 				{
-					label: "Species",
-					details: birdName(row),
+					label: MESSAGES.common.fields.species,
+					details: birdNameOrUnknown(row),
 				},
 				{
-					label: "Notes",
-					details: row.notes || DISPLAY_MESSAGES.NO_NOTE,
+					label: MESSAGES.common.fields.notes,
+					details: row.notes || MESSAGES.sightings.empty.notes,
 				},
 			],
 		}),
@@ -172,7 +179,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 };
 
 /** Get common name or alt text. */
-function birdName(row: Sighting) {
-	if (!row.bird) return DISPLAY_MESSAGES.UNKNOWN_BIRD;
+function birdNameOrUnknown(row: Sighting) {
+	if (!row.bird) return MESSAGES.sightings.empty.bird;
 	return row.bird.commonName;
 }

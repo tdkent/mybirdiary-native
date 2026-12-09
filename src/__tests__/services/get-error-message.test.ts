@@ -1,28 +1,31 @@
 import { AppwriteException } from "react-native-appwrite";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { getErrorMessage } from "@/services/errors/get-error-message";
 
 describe("getErrorMessage", () => {
 	test("fetch failed error returns correct message", () => {
 		const msg = getErrorMessage(Error("fetch failed"));
-		expect(msg).toBe(ERROR_MESSAGES.FETCH_FAILED);
+		expect(msg).toBe(MESSAGES.common.errors.fetchFailed);
 	});
 
 	const appwriteErrors = [
 		{
 			type: "general_argument_invalid",
-			msg: ERROR_MESSAGES.INVALID_CREDENTIALS,
+			msg: MESSAGES.auth.errors.invalidCredentials,
 		},
 		{
 			type: "general_unauthorized_scope",
-			msg: ERROR_MESSAGES.UNAUTHORIZED,
+			msg: MESSAGES.auth.errors.unauthorized,
 		},
-		{ type: "user_already_exists", msg: ERROR_MESSAGES.REGISTERED_EMAIL },
+		{
+			type: "user_already_exists",
+			msg: MESSAGES.auth.errors.alreadyRegistered,
+		},
 		{
 			type: "user_invalid_credentials",
-			msg: ERROR_MESSAGES.INCORRECT_CREDENTIALS,
+			msg: MESSAGES.auth.errors.incorrectCredentials,
 		},
-		{ type: "some_other_type", msg: ERROR_MESSAGES.APPWRITE_UNEXPECTED },
+		{ type: "some_other_type", msg: MESSAGES.common.errors.appwriteUnexpected },
 	];
 
 	test.each(appwriteErrors)(
@@ -35,6 +38,6 @@ describe("getErrorMessage", () => {
 
 	test("unknown error returns correct message", () => {
 		const msg = getErrorMessage(Error("unknown error"));
-		expect(msg).toBe(ERROR_MESSAGES.UNKNOWN_ERROR);
+		expect(msg).toBe(MESSAGES.common.errors.unknown);
 	});
 });

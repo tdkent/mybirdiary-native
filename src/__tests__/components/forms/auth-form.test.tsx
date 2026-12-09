@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import AuthForm from "@/components/forms/auth-form";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { INVALID_LOGIN, VALID_LOGIN } from "@/test/fixtures";
 import { MOCK_DEFAULT_AUTH_CONTEXT } from "@/test/mocks";
 
@@ -26,23 +26,25 @@ describe("AuthForm", () => {
 	test("renders email and password inputs and submit button", async () => {
 		const { getByLabelText, getByRole } = await render(<AuthForm isLogin />);
 
-		getByLabelText("email");
-		getByLabelText("password");
-		getByRole("button", { name: /submit/i });
+		getByLabelText(MESSAGES.auth.fields.email);
+		getByLabelText(MESSAGES.auth.fields.password);
+		getByRole("button", { name: MESSAGES.common.actions.submit });
 	});
 
 	test("rejects empty inputs and displays correct error message", async () => {
 		const { findByTestId, getByRole } = await render(<AuthForm isLogin />);
 
-		const button = getByRole("button", { name: /submit/i });
+		const button = getByRole("button", {
+			name: MESSAGES.common.actions.submit,
+		});
 		await fireEvent.press(button);
 
 		expect(await findByTestId("email-validation-alert")).toHaveTextContent(
-			ERROR_MESSAGES.INVALID_EMAIL,
+			MESSAGES.auth.errors.invalidEmail,
 		);
 
 		expect(await findByTestId("password-validation-alert")).toHaveTextContent(
-			ERROR_MESSAGES.PASSWORD_LENGTH_SHORT,
+			MESSAGES.auth.errors.passwordTooShort,
 		);
 	});
 
@@ -51,14 +53,16 @@ describe("AuthForm", () => {
 			<AuthForm isLogin />,
 		);
 
-		const emailInput = getByLabelText("email");
+		const emailInput = getByLabelText(MESSAGES.auth.fields.email);
 		await fireEvent.changeText(emailInput, INVALID_LOGIN.email);
 
-		const button = getByRole("button", { name: /submit/i });
+		const button = getByRole("button", {
+			name: MESSAGES.common.actions.submit,
+		});
 		await fireEvent.press(button);
 
 		expect(await findByTestId(/email-validation-alert/i)).toHaveTextContent(
-			ERROR_MESSAGES.INVALID_EMAIL,
+			MESSAGES.auth.errors.invalidEmail,
 		);
 	});
 
@@ -67,14 +71,16 @@ describe("AuthForm", () => {
 			<AuthForm isLogin />,
 		);
 
-		const passwordInput = getByLabelText("password");
+		const passwordInput = getByLabelText(MESSAGES.auth.fields.password);
 		await fireEvent.changeText(passwordInput, INVALID_LOGIN.password);
 
-		const button = getByRole("button", { name: /submit/i });
+		const button = getByRole("button", {
+			name: MESSAGES.common.actions.submit,
+		});
 		await fireEvent.press(button);
 
 		expect(await findByTestId("password-validation-alert")).toHaveTextContent(
-			ERROR_MESSAGES.PASSWORD_LENGTH_SHORT,
+			MESSAGES.auth.errors.passwordTooShort,
 		);
 	});
 
@@ -87,16 +93,20 @@ describe("AuthForm", () => {
 
 		const { getByRole, getByText } = await render(<AuthForm isLogin />);
 
-		expect(getByText(/submitting/i)).toBeOnTheScreen();
-		expect(getByRole("button", { name: /submitting/i })).toBeDisabled();
+		expect(getByText(MESSAGES.common.actions.submitting)).toBeOnTheScreen();
+		expect(
+			getByRole("button", { name: MESSAGES.common.actions.submitting }),
+		).toBeDisabled();
 	});
 
 	test("calls login with valid credentials", async () => {
 		const { getByLabelText, getByRole } = await render(<AuthForm isLogin />);
 
-		const emailInput = getByLabelText("email");
-		const passwordInput = getByLabelText("password");
-		const button = getByRole("button", { name: /submit/i });
+		const emailInput = getByLabelText(MESSAGES.auth.fields.email);
+		const passwordInput = getByLabelText(MESSAGES.auth.fields.password);
+		const button = getByRole("button", {
+			name: MESSAGES.common.actions.submit,
+		});
 
 		await fireEvent.changeText(emailInput, VALID_LOGIN.email);
 		await fireEvent.changeText(passwordInput, VALID_LOGIN.password);
@@ -108,9 +118,11 @@ describe("AuthForm", () => {
 	test("calls register with valid credentials", async () => {
 		const { getByLabelText, getByRole } = await render(<AuthForm />);
 
-		const emailInput = getByLabelText("email");
-		const passwordInput = getByLabelText("password");
-		const button = getByRole("button", { name: /submit/i });
+		const emailInput = getByLabelText(MESSAGES.auth.fields.email);
+		const passwordInput = getByLabelText(MESSAGES.auth.fields.password);
+		const button = getByRole("button", {
+			name: MESSAGES.common.actions.submit,
+		});
 
 		await fireEvent.changeText(emailInput, VALID_LOGIN.email);
 		await fireEvent.changeText(passwordInput, VALID_LOGIN.password);

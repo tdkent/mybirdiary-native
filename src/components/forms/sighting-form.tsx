@@ -8,6 +8,7 @@ import type { z } from "zod";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
+import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
 import { SightingSchema } from "@/services/validation/sighting";
@@ -66,7 +67,7 @@ export default function SightingForm({ userId }: Props) {
 						onChangeText={onChange}
 						value={value}
 						disabled={isPending}
-						label="Common Name"
+						label={MESSAGES.common.fields.commonName}
 						testId="commonName-validation-alert"
 						validationError={errors.commonName?.message}
 					/>
@@ -78,7 +79,7 @@ export default function SightingForm({ userId }: Props) {
 				control={control}
 				render={({ field: { onChange, value } }) => (
 					<View>
-						<ThemedText>Date</ThemedText>
+						<ThemedText>{MESSAGES.common.fields.date}</ThemedText>
 						<DateTimePicker
 							disabled={isPending}
 							display="default"
@@ -111,7 +112,7 @@ export default function SightingForm({ userId }: Props) {
 						onChangeText={onChange}
 						value={value ?? ""}
 						disabled={isPending}
-						label="Notes"
+						label={MESSAGES.common.fields.notes}
 						testId="notes-validation-alert"
 						validationError={errors.notes?.message}
 					/>
@@ -121,7 +122,11 @@ export default function SightingForm({ userId }: Props) {
 
 			<ThemedButton
 				disabled={isPending}
-				label={isPending ? `Submitting...` : `Submit`}
+				label={
+					isPending
+						? MESSAGES.common.actions.submitting
+						: MESSAGES.common.actions.submit
+				}
 				onPress={handleSubmit(onSubmit)}
 			/>
 		</View>

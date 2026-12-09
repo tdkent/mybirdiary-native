@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { FlatList } from "react-native";
 import ListItem from "@/components/list/list-item";
 import ThemedText from "@/components/ui/themed-text";
+import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { getListData } from "@/services/api/list";
 import type { TableName } from "@/types/db";
@@ -23,7 +24,7 @@ export default function List<T extends TableName>({
 	});
 
 	if (isPending) {
-		return <ThemedText>Loading...</ThemedText>;
+		return <ThemedText>{MESSAGES.common.loading}</ThemedText>;
 	}
 
 	if (isError) {
@@ -33,7 +34,13 @@ export default function List<T extends TableName>({
 	const { rows } = data;
 
 	if (!rows.length) {
-		return <ThemedText>No data to show.</ThemedText>;
+		return (
+			<ThemedText>
+				{table === "sightings"
+					? MESSAGES.sightings.empty.list
+					: MESSAGES.common.empty.list}
+			</ThemedText>
+		);
 	}
 
 	return (

@@ -1,11 +1,12 @@
 import List from "@/components/list/list";
 import ThemedSafeView from "@/components/ui/themed-safe-view";
 import ThemedText from "@/components/ui/themed-text";
+import { MESSAGES } from "@/constants/messages";
 
 export default function BirdsScreen() {
 	return (
 		<ThemedSafeView>
-			<ThemedText variant="heading">Birdpedia</ThemedText>
+			<ThemedText variant="heading">{MESSAGES.birds.titles.index}</ThemedText>
 			<List table="birds" />
 		</ThemedSafeView>
 	);

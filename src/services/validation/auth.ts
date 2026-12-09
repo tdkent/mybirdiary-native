@@ -1,10 +1,10 @@
 import * as z from "zod";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 
 export const AuthSchema = z.object({
-	email: z.email(ERROR_MESSAGES.INVALID_EMAIL),
+	email: z.email(MESSAGES.auth.errors.invalidEmail),
 	password: z
 		.string()
-		.min(8, ERROR_MESSAGES.PASSWORD_LENGTH_SHORT)
-		.max(128, ERROR_MESSAGES.PASSWORD_LENGTH_LONG),
+		.min(8, MESSAGES.auth.errors.passwordTooShort)
+		.max(128, MESSAGES.auth.errors.passwordTooLong),
 });

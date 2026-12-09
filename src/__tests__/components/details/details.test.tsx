@@ -1,5 +1,5 @@
 import Details from "@/components/details/details";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import {
 	BIRD_FAMILY_ARDEIDAE,
@@ -23,12 +23,12 @@ describe("Details", () => {
 				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 
-			expect(getByText(/loading.../i)).toBeOnTheScreen();
+			expect(getByText(MESSAGES.common.loading)).toBeOnTheScreen();
 		});
 
 		test("displays error message if an error occurs", async () => {
 			mockGetDetailsData.mockRejectedValue(
-				new Error(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				new Error(MESSAGES.common.errors.appwriteUnexpected),
 			);
 
 			const { findByText } = await renderWithClient(
@@ -36,7 +36,7 @@ describe("Details", () => {
 			);
 
 			expect(
-				await findByText(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				await findByText(MESSAGES.common.errors.appwriteUnexpected),
 			).toBeOnTheScreen();
 		});
 	});

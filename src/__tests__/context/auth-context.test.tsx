@@ -1,7 +1,7 @@
 import { fireEvent } from "@testing-library/react-native";
 import { Button, Text, View } from "react-native";
 import { AppwriteException, ID } from "react-native-appwrite";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { AuthProvider } from "@/context/auth-context";
 import { useAuth } from "@/hooks/use-auth";
 import { account } from "@/lib/appwrite";
@@ -49,7 +49,9 @@ describe("AuthContext", () => {
 			mockCreateEmailPasswordSession.mockReturnValue({} as never);
 			mockGetUser.mockReturnValue(MOCK_USER as never);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(mockCreateEmailPasswordSession).toHaveBeenCalledTimes(1);
@@ -76,12 +78,14 @@ describe("AuthContext", () => {
 			// Check if signed out by default
 			expect(getByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			// Check for error message and user still signed out
 			expect(
-				await findByText(ERROR_MESSAGES.INCORRECT_CREDENTIALS),
+				await findByText(MESSAGES.auth.errors.incorrectCredentials),
 			).toBeOnTheScreen();
 			expect(await findByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 		});
@@ -98,7 +102,9 @@ describe("AuthContext", () => {
 			// Check if signed out by default
 			expect(getByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByText(AUTH_STATUS.authenticated)).toBeOnTheScreen();
@@ -114,7 +120,9 @@ describe("AuthContext", () => {
 			const clear = jest.spyOn(queryClient, "clear");
 			mockGetUser.mockReturnValue(MOCK_USER as never);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByText(AUTH_STATUS.authenticated)).toBeOnTheScreen();
@@ -133,7 +141,9 @@ describe("AuthContext", () => {
 				new AppwriteException("An error occurred"),
 			);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByTestId("auth-error")).toBeOnTheScreen();
@@ -151,10 +161,14 @@ describe("AuthContext", () => {
 				new Error("fetch failed"),
 			);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
-			expect(await findByText(ERROR_MESSAGES.FETCH_FAILED)).toBeOnTheScreen();
+			expect(
+				await findByText(MESSAGES.common.errors.fetchFailed),
+			).toBeOnTheScreen();
 		});
 	});
 
@@ -171,7 +185,9 @@ describe("AuthContext", () => {
 			mockCreateEmailPasswordSession.mockReturnValueOnce({} as never);
 			mockGetUser.mockReturnValueOnce(MOCK_USER as never);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			// Create user
@@ -204,12 +220,14 @@ describe("AuthContext", () => {
 			// Check if signed out by default
 			expect(getByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			// Check for error text and still signed out
 			expect(
-				await findByText(ERROR_MESSAGES.REGISTERED_EMAIL),
+				await findByText(MESSAGES.auth.errors.alreadyRegistered),
 			).toBeOnTheScreen();
 			expect(await findByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 		});
@@ -226,7 +244,9 @@ describe("AuthContext", () => {
 			// User is signed out by default
 			expect(getByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByText(AUTH_STATUS.authenticated)).toBeOnTheScreen();
@@ -242,7 +262,9 @@ describe("AuthContext", () => {
 			const clear = jest.spyOn(queryClient, "clear");
 			mockGetUser.mockReturnValue(MOCK_USER as never);
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByText(AUTH_STATUS.authenticated)).toBeOnTheScreen();
@@ -261,7 +283,9 @@ describe("AuthContext", () => {
 			);
 			const clear = jest.spyOn(queryClient, "clear");
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByTestId("auth-error")).toBeOnTheScreen();
@@ -277,10 +301,14 @@ describe("AuthContext", () => {
 
 			mockCreateUser.mockRejectedValueOnce(new Error("fetch failed"));
 
-			const button = getByRole("button", { name: /submit/i });
+			const button = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(button);
 
-			expect(await findByText(ERROR_MESSAGES.FETCH_FAILED)).toBeOnTheScreen();
+			expect(
+				await findByText(MESSAGES.common.errors.fetchFailed),
+			).toBeOnTheScreen();
 		});
 	});
 
@@ -294,7 +322,9 @@ describe("AuthContext", () => {
 
 			mockDeleteSession.mockReturnValueOnce({} as never);
 
-			const button = getByRole("button", { name: /logout/i });
+			const button = getByRole("button", {
+				name: MESSAGES.account.actions.logout,
+			});
 			await fireEvent.press(button);
 
 			expect(mockDeleteSession).toHaveBeenCalledTimes(1);
@@ -311,12 +341,16 @@ describe("AuthContext", () => {
 			mockDeleteSession.mockReturnValueOnce({} as never);
 
 			// Sign in user and check auth status
-			const submitBtn = getByRole("button", { name: /submit/i });
+			const submitBtn = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
 			await fireEvent.press(submitBtn);
 			expect(await findByText(AUTH_STATUS.authenticated)).toBeOnTheScreen();
 
 			// Log user out and check auth status
-			const logoutBtn = getByRole("button", { name: /logout/i });
+			const logoutBtn = getByRole("button", {
+				name: MESSAGES.account.actions.logout,
+			});
 			await fireEvent.press(logoutBtn);
 			expect(await findByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 		});
@@ -330,7 +364,9 @@ describe("AuthContext", () => {
 
 			const clear = jest.spyOn(queryClient, "clear");
 
-			const button = getByRole("button", { name: /logout/i });
+			const button = getByRole("button", {
+				name: MESSAGES.account.actions.logout,
+			});
 			await fireEvent.press(button);
 
 			expect(clear).toHaveBeenCalledTimes(1);
@@ -347,12 +383,14 @@ describe("AuthContext", () => {
 				new AppwriteException("An error occurred"),
 			);
 
-			const button = getByRole("button", { name: /logout/i });
+			const button = getByRole("button", {
+				name: MESSAGES.account.actions.logout,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByTestId("logout-error")).toBeOnTheScreen();
 			expect(
-				await findByText(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				await findByText(MESSAGES.common.errors.appwriteUnexpected),
 			).toBeOnTheScreen();
 		});
 
@@ -368,7 +406,9 @@ describe("AuthContext", () => {
 				new AppwriteException("An error occurred"),
 			);
 
-			const button = getByRole("button", { name: /logout/i });
+			const button = getByRole("button", {
+				name: MESSAGES.account.actions.logout,
+			});
 			await fireEvent.press(button);
 
 			expect(await findByTestId("logout-error")).toBeOnTheScreen();
@@ -439,8 +479,8 @@ function AuthTestComponent({ isLogin }: { isLogin?: boolean }) {
 			<Text>
 				{user ? AUTH_STATUS.authenticated : AUTH_STATUS.unauthenticated}
 			</Text>
-			<Button onPress={handleSubmit} title="submit" />
-			<Button onPress={logout} title="logout" />
+			<Button onPress={handleSubmit} title={MESSAGES.common.actions.submit} />
+			<Button onPress={logout} title={MESSAGES.account.actions.logout} />
 		</View>
 	);
 }

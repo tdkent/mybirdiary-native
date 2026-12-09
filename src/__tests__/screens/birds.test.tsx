@@ -2,6 +2,7 @@ import { screen, userEvent } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/build/testing-library/index.js";
 import BirdsScreen from "@/app/(app)/(tabs)/birds";
 import BirdDetailsScreen from "@/app/(app)/(tabs)/birds/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_GREEN_HERON } from "@/test/fixtures";
@@ -26,7 +27,7 @@ describe("BirdsScreen", () => {
 
 		const { findByText } = await renderWithClient(<BirdsScreen />);
 
-		expect(await findByText(/birdpedia/i)).toBeOnTheScreen();
+		expect(await findByText(MESSAGES.birds.titles.index)).toBeOnTheScreen();
 	});
 
 	test("pressing an item navigates to correct bird details screen", async () => {
@@ -46,6 +47,13 @@ describe("BirdsScreen", () => {
 		await user.press(listItem);
 
 		expect(screen).toHavePathname(`/birds/${BIRD_GREEN_HERON.$id}`);
-		expect(screen.getByText(/bird details: green heron/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birds.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 });

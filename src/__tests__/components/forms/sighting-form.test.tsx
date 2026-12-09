@@ -3,7 +3,7 @@ import { DateTime } from "luxon";
 import { View } from "react-native";
 import SightingForm from "@/components/forms/sighting-form";
 import List from "@/components/list/list";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { VALIDATION } from "@/constants/validation";
 import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
@@ -37,14 +37,16 @@ beforeEach(() => {
 /** Fill the form with valid values and submit it. */
 async function submitValidForm() {
 	await fireEvent.changeText(
-		screen.getByLabelText(/common name/i),
+		screen.getByLabelText(MESSAGES.common.fields.commonName),
 		BIRD_GREEN_HERON.commonName,
 	);
 	await fireEvent.changeText(
-		screen.getByLabelText(/notes/i),
+		screen.getByLabelText(MESSAGES.common.fields.notes),
 		SIGHTING_GREEN_HERON.notes as string,
 	);
-	await fireEvent.press(screen.getByRole("button", { name: /submit/i }));
+	await fireEvent.press(
+		screen.getByRole("button", { name: MESSAGES.common.actions.submit }),
+	);
 }
 
 /** Use native date picker. */
@@ -60,10 +62,12 @@ describe("SightingForm", () => {
 			<SightingForm userId={USER_ID} />,
 		);
 
-		expect(getByLabelText(/common name/i)).toBeOnTheScreen();
+		expect(getByLabelText(MESSAGES.common.fields.commonName)).toBeOnTheScreen();
 		expect(getByTestId(/sighting-date/i)).toBeOnTheScreen();
-		expect(getByLabelText(/notes/i)).toBeOnTheScreen();
-		expect(getByRole("button", { name: /submit/i })).toBeOnTheScreen();
+		expect(getByLabelText(MESSAGES.common.fields.notes)).toBeOnTheScreen();
+		expect(
+			getByRole("button", { name: MESSAGES.common.actions.submit }),
+		).toBeOnTheScreen();
 	});
 
 	test("rejects empty common name input and displays correct error message", async () => {
@@ -71,11 +75,13 @@ describe("SightingForm", () => {
 			<SightingForm userId={USER_ID} />,
 		);
 
-		await fireEvent.press(getByRole("button", { name: /submit/i }));
+		await fireEvent.press(
+			getByRole("button", { name: MESSAGES.common.actions.submit }),
+		);
 
 		expect(
 			await findByTestId(/commonName-validation-alert/i),
-		).toHaveTextContent(ERROR_MESSAGES.SIGHTING_NAME_REQUIRED);
+		).toHaveTextContent(MESSAGES.sightings.errors.nameRequired);
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
@@ -89,7 +95,7 @@ describe("SightingForm", () => {
 		await submitValidForm();
 
 		expect(await findByTestId(/date-validation-alert/i)).toHaveTextContent(
-			ERROR_MESSAGES.INVALID_DATE,
+			MESSAGES.sightings.errors.invalidDate,
 		);
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
@@ -103,14 +109,19 @@ describe("SightingForm", () => {
 		const invalidNote = new Array(VALIDATION.NOTES_CHAR_LIMIT + 2).join("x");
 
 		await fireEvent.changeText(
-			getByLabelText(/common name/i),
+			getByLabelText(MESSAGES.common.fields.commonName),
 			BIRD_GREEN_HERON.commonName,
 		);
-		await fireEvent.changeText(getByLabelText(/notes/i), invalidNote);
-		await fireEvent.press(getByRole("button", { name: /submit/i }));
+		await fireEvent.changeText(
+			getByLabelText(MESSAGES.common.fields.notes),
+			invalidNote,
+		);
+		await fireEvent.press(
+			getByRole("button", { name: MESSAGES.common.actions.submit }),
+		);
 
 		expect(await findByTestId(/notes-validation-alert/i)).toHaveTextContent(
-			ERROR_MESSAGES.SIGHTING_NOTES_LENGTH,
+			MESSAGES.sightings.errors.notesTooLong,
 		);
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
@@ -124,13 +135,17 @@ describe("SightingForm", () => {
 
 		await submitValidForm();
 
-		expect(await findByText(/submitting/i)).toBeOnTheScreen();
-		expect(getByRole("button", { name: /submit/i })).toBeDisabled();
+		expect(
+			await findByText(MESSAGES.common.actions.submitting),
+		).toBeOnTheScreen();
+		expect(
+			getByRole("button", { name: MESSAGES.common.actions.submitting }),
+		).toBeDisabled();
 	});
 
 	test("displays error message if a server error occurs", async () => {
 		mockCreateSighting.mockRejectedValue(
-			new Error(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+			new Error(MESSAGES.common.errors.appwriteUnexpected),
 		);
 
 		const { findByText } = await renderWithClient(
@@ -140,7 +155,7 @@ describe("SightingForm", () => {
 		await submitValidForm();
 
 		expect(
-			await findByText(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+			await findByText(MESSAGES.common.errors.appwriteUnexpected),
 		).toBeOnTheScreen();
 		expect(mockPush).not.toHaveBeenCalled();
 	});
@@ -192,7 +207,7 @@ describe("SightingForm", () => {
 			queryClient,
 		);
 
-		expect(await findByText(/no data to show/i)).toBeOnTheScreen();
+		expect(await findByText(MESSAGES.sightings.empty.list)).toBeOnTheScreen();
 
 		await submitValidForm();
 

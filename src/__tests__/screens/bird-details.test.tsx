@@ -4,6 +4,7 @@ import BirdsScreen from "@/app/(app)/(tabs)/birds";
 import BirdDetailsScreen from "@/app/(app)/(tabs)/birds/[id]";
 import BirdFamilyDetailsScreen from "@/app/(app)/(tabs)/birds/families/[id]";
 import BirdOrderDetailsScreen from "@/app/(app)/(tabs)/birds/orders/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import {
@@ -63,7 +64,12 @@ describe("BirdDetailsScreen", () => {
 		await renderBirdDetailAndFamilyDetails();
 
 		expect(
-			await screen.findByText(/bird details: green heron/i),
+			await screen.findByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birds.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
+			),
 		).toBeOnTheScreen();
 	});
 
@@ -74,14 +80,14 @@ describe("BirdDetailsScreen", () => {
 		await renderBirdDetailsAndBirdList();
 
 		const birdsLink = await screen.findByRole("link", {
-			name: "View all birds",
+			name: MESSAGES.birds.links.viewAll,
 		});
 
 		const user = userEvent.setup();
 		await user.press(birdsLink);
 
 		expect(screen).toHavePathname(`/birds`);
-		expect(screen.getByText(/birdpedia/i)).toBeOnTheScreen();
+		expect(screen.getByText(MESSAGES.birds.titles.index)).toBeOnTheScreen();
 	});
 
 	test("pressing family link navigates to correct bird family screen", async () => {
@@ -101,7 +107,14 @@ describe("BirdDetailsScreen", () => {
 		expect(screen).toHavePathname(
 			`/birds/families/${BIRD_FAMILY_ARDEIDAE.$id}`,
 		);
-		expect(screen.getByText(/bird family details/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdFamilies.titles.details,
+					BIRD_FAMILY_ARDEIDAE.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 
 	test("pressing order link navigates to correct bird order screen", async () => {
@@ -121,6 +134,13 @@ describe("BirdDetailsScreen", () => {
 		expect(screen).toHavePathname(
 			`/birds/orders/${BIRD_ORDER_PELECANIFORMES.$id}`,
 		);
-		expect(screen.getByText(/bird order details/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdOrders.titles.details,
+					BIRD_ORDER_PELECANIFORMES.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 });
