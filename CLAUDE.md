@@ -15,7 +15,7 @@ npm run check / check:fix    # Biome lint + format + import sort; CI runs `check
 npm run validate             # check + typecheck + test (what pre-push runs)
 ```
 
-Pre-commit runs Biome on staged files; pre-push runs `validate`. CI runs check, typegen, typecheck and tests on PRs (skipped when a PR only touches `README.md`, `assets/`, `.husky/` or `.gitignore`).
+Pre-commit runs Biome on staged files; pre-push runs `validate`. CI runs check, typegen, typecheck and tests on PRs (skipped when a PR only touches `README.md`, `CLAUDE.md`, `assets/`, `.husky/` or `.gitignore`).
 
 Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so don't merge PRs.
 
@@ -38,6 +38,7 @@ The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id,
 `birds`, `birdFamilies`, `birdOrders` and `sightings` are wired in. To add a table: env var in `CONFIG` (plus a test value in `src/test/env.ts` and `.env.example`) → row model and `RowFor` entry in `types/db.ts` → `TABLES` entry (tsc fails until every `TableName` has one).
 
 - Appwrite returns only an ID for a relationship column unless `select` expands it (`"bird.*"`, nested `"bird.birdFamily.*"`). Types model relations as full rows, so only read one as an object when that table's `select` loads it. `TABLES.birds.select` expands `birdFamily.*` and `birdFamily.birdOrder.*` (bird details links to the family and order), and `TABLES.birdFamilies.select` expands `birdOrder.*`. The list and details reads share each table's `select`.
+- Appwrite can't enforce required relationship columns. `birds.birdFamily`, `birdFamilies.birdOrder` and `birdImages.bird` are typed non-null because the seed data guarantees them and clients can't write those tables. `sightings.bird` is user-written, so it's `Bird | null` and every read must handle `null`. Don't change either typing without changing that guarantee. The README's "Relationship columns are nullable" section has the reasoning and when to add server-side enforcement.
 - Column keys are camelCase; table names are snake_case.
 - Write hrefs without route groups (`/birds/[id]`, not `/(app)/(tabs)/birds/[id]`). No path is shared across groups, and `renderRouter` tests register routes without groups, so grouped hrefs render "Unmatched Route" there.
 - `LICENSES` (`constants/licenses.ts`) keys must match the Appwrite `license` enum. Image credit format and `bird_images` ID derivation are in the README's "Images" and "Seed data" sections.
