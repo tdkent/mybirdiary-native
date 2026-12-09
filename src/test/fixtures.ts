@@ -133,6 +133,44 @@ export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 	},
 ];
 
+export const BIRD_FAMILY_DESCRIPTION_LIST: DescriptionListItem[] = [
+	{
+		label: "Common Name",
+		details: BIRD_FAMILY_ARDEIDAE.commonName,
+	},
+	{
+		label: "Scientific Name",
+		details: BIRD_FAMILY_ARDEIDAE.scientificName,
+	},
+	{
+		label: "Description",
+		details: BIRD_FAMILY_ARDEIDAE.description,
+	},
+	{
+		label: "Order",
+		details: BIRD_FAMILY_ARDEIDAE.birdOrder.commonName,
+		href: {
+			pathname: "/birds/orders/[id]",
+			params: { id: BIRD_FAMILY_ARDEIDAE.birdOrder.$id },
+		},
+	},
+];
+
+export const BIRD_ORDER_DESCRIPTION_LIST: DescriptionListItem[] = [
+	{
+		label: "Common Name",
+		details: BIRD_ORDER_PELECANIFORMES.commonName,
+	},
+	{
+		label: "Scientific Name",
+		details: BIRD_ORDER_PELECANIFORMES.scientificName,
+	},
+	{
+		label: "Description",
+		details: BIRD_ORDER_PELECANIFORMES.description,
+	},
+];
+
 /* ── Sightings ──────────────────────────────────────────── */
 export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,

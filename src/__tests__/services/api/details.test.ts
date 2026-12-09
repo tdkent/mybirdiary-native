@@ -3,7 +3,12 @@ import { CONFIG } from "@/constants/config";
 import { ERROR_MESSAGES } from "@/constants/messages";
 import { tablesDB } from "@/lib/appwrite";
 import { getDetailsData } from "@/services/api/details";
-import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
+import {
+	BIRD_FAMILY_ARDEIDAE,
+	BIRD_GREEN_HERON,
+	BIRD_ORDER_PELECANIFORMES,
+	SIGHTING_GREEN_HERON,
+} from "@/test/fixtures";
 
 const mockGetRow = jest.mocked(tablesDB.getRow);
 
@@ -24,6 +29,42 @@ describe("getDetailsData", () => {
 			queries: [Query.select(["*", "birdFamily.*", "birdFamily.birdOrder.*"])],
 		});
 		expect(result).toEqual(BIRD_GREEN_HERON);
+	});
+
+	test("requests bird family details and receives expected data", async () => {
+		mockGetRow.mockResolvedValueOnce(BIRD_FAMILY_ARDEIDAE);
+
+		const result = await getDetailsData({
+			table: "birdFamilies",
+			rowId: BIRD_FAMILY_ARDEIDAE.$id,
+		});
+
+		expect(mockGetRow).toHaveBeenCalledTimes(1);
+		expect(mockGetRow).toHaveBeenCalledWith({
+			databaseId: CONFIG.DATABASE_ID,
+			tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
+			rowId: BIRD_FAMILY_ARDEIDAE.$id,
+			queries: [Query.select(["*", "birdOrder.*"])],
+		});
+		expect(result).toEqual(BIRD_FAMILY_ARDEIDAE);
+	});
+
+	test("requests bird order details and receives expected data", async () => {
+		mockGetRow.mockResolvedValueOnce(BIRD_ORDER_PELECANIFORMES);
+
+		const result = await getDetailsData({
+			table: "birdOrders",
+			rowId: BIRD_ORDER_PELECANIFORMES.$id,
+		});
+
+		expect(mockGetRow).toHaveBeenCalledTimes(1);
+		expect(mockGetRow).toHaveBeenCalledWith({
+			databaseId: CONFIG.DATABASE_ID,
+			tableId: CONFIG.BIRD_ORDERS_TABLE_ID,
+			rowId: BIRD_ORDER_PELECANIFORMES.$id,
+			queries: [Query.select(["*"])],
+		});
+		expect(result).toEqual(BIRD_ORDER_PELECANIFORMES);
 	});
 
 	test("requests sighting details and receives expected data", async () => {

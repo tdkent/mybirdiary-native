@@ -2,7 +2,11 @@ import { DISPLAY_MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
 import {
 	BIRD_DESCRIPTION_LIST,
+	BIRD_FAMILY_ARDEIDAE,
+	BIRD_FAMILY_DESCRIPTION_LIST,
 	BIRD_GREEN_HERON,
+	BIRD_ORDER_DESCRIPTION_LIST,
+	BIRD_ORDER_PELECANIFORMES,
 	SIGHTING_GREEN_HERON,
 } from "@/test/fixtures";
 import {
@@ -29,6 +33,54 @@ describe("Tables constant", () => {
 				`Bird Details: ${BIRD_GREEN_HERON.commonName}`,
 			);
 			expect(descriptionList).toStrictEqual(BIRD_DESCRIPTION_LIST);
+		});
+	});
+
+	describe("birdFamilies record", () => {
+		test("returns family list item href and label", () => {
+			const { href, label } =
+				TABLES.birdFamilies.listItem(BIRD_FAMILY_ARDEIDAE);
+
+			expect(label).toEqual(BIRD_FAMILY_ARDEIDAE.commonName);
+			expect(href).toStrictEqual({
+				pathname: "/birds/families/[id]",
+				params: { id: BIRD_FAMILY_ARDEIDAE.$id },
+			});
+		});
+
+		test("returns bird family details heading text and description list", () => {
+			const { headingText, descriptionList } =
+				TABLES.birdFamilies.details(BIRD_FAMILY_ARDEIDAE);
+
+			expect(headingText).toEqual(
+				`Bird Family Details: ${BIRD_FAMILY_ARDEIDAE.commonName}`,
+			);
+			expect(descriptionList).toStrictEqual(BIRD_FAMILY_DESCRIPTION_LIST);
+		});
+	});
+
+	describe("birdOrders record", () => {
+		test("returns order list item href and label", () => {
+			const { href, label } = TABLES.birdOrders.listItem(
+				BIRD_ORDER_PELECANIFORMES,
+			);
+
+			expect(label).toEqual(BIRD_ORDER_PELECANIFORMES.commonName);
+			expect(href).toStrictEqual({
+				pathname: "/birds/orders/[id]",
+				params: { id: BIRD_ORDER_PELECANIFORMES.$id },
+			});
+		});
+
+		test("returns bird order details heading text and description list", () => {
+			const { headingText, descriptionList } = TABLES.birdOrders.details(
+				BIRD_ORDER_PELECANIFORMES,
+			);
+
+			expect(headingText).toEqual(
+				`Bird Order Details: ${BIRD_ORDER_PELECANIFORMES.commonName}`,
+			);
+			expect(descriptionList).toStrictEqual(BIRD_ORDER_DESCRIPTION_LIST);
 		});
 	});
 

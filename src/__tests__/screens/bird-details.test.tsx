@@ -3,9 +3,14 @@ import { renderRouter } from "expo-router/build/testing-library/index.js";
 import BirdsScreen from "@/app/(app)/(tabs)/birds";
 import BirdDetailsScreen from "@/app/(app)/(tabs)/birds/[id]";
 import BirdFamilyDetailsScreen from "@/app/(app)/(tabs)/birds/families/[id]";
+import BirdOrderDetailsScreen from "@/app/(app)/(tabs)/birds/orders/[id]";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
-import { BIRD_FAMILY_ARDEIDAE, BIRD_GREEN_HERON } from "@/test/fixtures";
+import {
+	BIRD_FAMILY_ARDEIDAE,
+	BIRD_GREEN_HERON,
+	BIRD_ORDER_PELECANIFORMES,
+} from "@/test/fixtures";
 import { MOCK_APPWRITE_LIST_BIRDS } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
@@ -14,6 +19,18 @@ jest.mock("@/services/api/list");
 
 const mockGetDetailsData = jest.mocked(getDetailsData);
 const mockGetListData = jest.mocked(getListData);
+
+const renderBirdDetailsAndBirdList = () =>
+	renderRouter(
+		{
+			"birds/[id]": BirdDetailsScreen,
+			"birds/index": BirdsScreen,
+		},
+		{
+			initialUrl: `/birds/${BIRD_GREEN_HERON.$id}`,
+			wrapper: createQueryWrapper(createTestQueryClient()),
+		},
+	);
 
 const renderBirdDetailAndFamilyDetails = () =>
 	renderRouter(
@@ -27,11 +44,11 @@ const renderBirdDetailAndFamilyDetails = () =>
 		},
 	);
 
-const renderBirdDetailsAndBirdList = () =>
+const renderBirdDetailAndOrderDetails = () =>
 	renderRouter(
 		{
 			"birds/[id]": BirdDetailsScreen,
-			"birds/index": BirdsScreen,
+			"birds/orders/[id]": BirdOrderDetailsScreen,
 		},
 		{
 			initialUrl: `/birds/${BIRD_GREEN_HERON.$id}`,
@@ -85,5 +102,25 @@ describe("BirdDetailsScreen", () => {
 			`/birds/families/${BIRD_FAMILY_ARDEIDAE.$id}`,
 		);
 		expect(screen.getByText(/bird family details/i)).toBeOnTheScreen();
+	});
+
+	test("pressing order link navigates to correct bird order screen", async () => {
+		mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
+
+		await renderBirdDetailAndOrderDetails();
+
+		mockGetDetailsData.mockResolvedValue(BIRD_ORDER_PELECANIFORMES);
+
+		const familyLink = await screen.findByRole("link", {
+			name: BIRD_GREEN_HERON.birdFamily.birdOrder.commonName,
+		});
+
+		const user = userEvent.setup();
+		await user.press(familyLink);
+
+		expect(screen).toHavePathname(
+			`/birds/orders/${BIRD_ORDER_PELECANIFORMES.$id}`,
+		);
+		expect(screen.getByText(/bird order details/i)).toBeOnTheScreen();
 	});
 });
