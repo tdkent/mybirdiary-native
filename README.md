@@ -21,8 +21,8 @@ The application is still in early development, with the second milestone (MVP #2
 
 ### MVP 2 Features
 
-- [x] Build out the database and add production data (completed)
-- [x] Display production data on Birds list screen
+- [x] Build out the database and add production data
+- [ ] Display production data on all screens
 - [x] Add new Bird Family list and details screens
 - [x] Add new Bird Order list and details screens
 - [ ] Display bird images
@@ -30,6 +30,8 @@ The application is still in early development, with the second milestone (MVP #2
 - [ ] Name input searches bird data to show auto-fill options
 - [ ] Apply basic styling
 - [ ] Add manual light/dark mode switcher
+- [ ] Paginate lists
+- [ ] Sort lists
 
 ### Limitations and stubs
 
@@ -298,7 +300,11 @@ Opens the app in iOS Simulator. Includes `WITH_ROZENITE=true` in script to open 
 
 #### `npm start`
 
-Runs `npx expo start` to start up application with options to run in Expo Go or a simulator.
+Runs `expo start` to start up application with options to run in Expo Go or a simulator.
+
+#### `npm start clear`
+
+Runs `expo start` with `--clear` flag to refresh stale code after Metro or package updates, or updating config files.
 
 ### Quality
 
@@ -330,9 +336,39 @@ Runs automatically on `npm install`. Installs Husky git hooks.
 
 Type checker that runs TypeScript compiler `tsc` with `--noEmit` flag.
 
+#### `npm run typecheck:watch`
+
+Runs type checker in watch mode.
+
 #### `npm run typegen`
 
 Generates gitignored type files required to pass type check when clean installing.
+
+#### `npm run postinstall`
+
+`postinstall` is a lifecycle script that automatically runs after `npm install` or `npm ci`.
+
+Runs `npm run typegen`.
+
+#### `npm run validate`
+
+Runs `npm run check`, `npm run typecheck` and `npm run test`.
+
+## Dependencies
+
+#### `npm run deps:check`
+
+Checks when installed packages need to be updated.
+
+#### `npm run deps:fix`
+
+Updates any invalid package versions.
+
+#### `npm run doctor`
+
+Runs [expo-doctor](https://docs.expo.dev/develop/tools/#expo-doctor)
+
+
 
 ## Testing
 
@@ -378,6 +414,10 @@ Runs Jest once.
 #### `npm run test:watch`
 
 Runs Jest in watch mode.
+
+#### `npm run test:coverage`
+
+Creates testing coverage report.
 
 ## Quality and Workflow
 

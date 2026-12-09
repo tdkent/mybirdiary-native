@@ -7,12 +7,12 @@ import type { RowFor, TableName } from "@/types/db";
 
 /** Get list items. */
 export async function getListData<T extends TableName>(table: T) {
-	const { tableId, select } = TABLES[table];
+	const { tableId, listSelect } = TABLES[table];
 	try {
 		const result = await tablesDB.listRows<RowFor[T]>({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId,
-			queries: [Query.select(select)],
+			queries: [Query.select(listSelect)],
 		});
 
 		return result;

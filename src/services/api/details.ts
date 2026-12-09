@@ -13,14 +13,14 @@ export async function getDetailsData<T extends TableName>({
 	table: T;
 	rowId: string;
 }) {
-	const { tableId, select } = TABLES[table];
+	const { tableId, detailsSelect } = TABLES[table];
 
 	try {
 		const row = await tablesDB.getRow<RowFor[T]>({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId,
 			rowId,
-			queries: [Query.select(select)],
+			queries: [Query.select(detailsSelect)],
 		});
 
 		return row;
