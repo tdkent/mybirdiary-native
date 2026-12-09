@@ -47,8 +47,9 @@ export type Sighting = Models.Row & {
 /** Map tables to data types. */
 export interface RowFor {
 	birds: Bird;
-	sightings: Sighting;
 	birdFamilies: BirdFamily;
+	birdOrders: BirdOrder;
+	sightings: Sighting;
 }
 
 /** Names of queryable tables in db. */

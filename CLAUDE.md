@@ -35,9 +35,9 @@ Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so 
 
 The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id, `userScoped` flag, `select` fields, `label` and `listHref` (for the details screen's "View all" link) and row mappers (`listItem`, `details`). The generic `List` and `Details` components and the `services/api` read functions are generic over `TableName` and read everything table-specific from it.
 
-`birds`, `birdFamilies` and `sightings` are wired in. To add a table: env var in `CONFIG` → row model and `RowFor` entry in `types/db.ts` → `TABLES` entry (tsc fails until every `TableName` has one).
+`birds`, `birdFamilies`, `birdOrders` and `sightings` are wired in. To add a table: env var in `CONFIG` (plus a test value in `src/test/env.ts` and `.env.example`) → row model and `RowFor` entry in `types/db.ts` → `TABLES` entry (tsc fails until every `TableName` has one).
 
-- Appwrite returns only an ID for a relationship column unless `select` expands it (`"bird.*"`, nested `"bird.birdFamily.*"`). Types model relations as full rows, so only read one as an object when that table's `select` loads it. `TABLES.birds.select` expands `birdFamily.*` (the bird details screen links to the family), and the list and details reads share it.
+- Appwrite returns only an ID for a relationship column unless `select` expands it (`"bird.*"`, nested `"bird.birdFamily.*"`). Types model relations as full rows, so only read one as an object when that table's `select` loads it. `TABLES.birds.select` expands `birdFamily.*` and `birdFamily.birdOrder.*` (bird details links to the family and order), and `TABLES.birdFamilies.select` expands `birdOrder.*`. The list and details reads share each table's `select`.
 - Column keys are camelCase; table names are snake_case.
 - Write hrefs without route groups (`/birds/[id]`, not `/(app)/(tabs)/birds/[id]`). No path is shared across groups, and `renderRouter` tests register routes without groups, so grouped hrefs render "Unmatched Route" there.
 - `LICENSES` (`constants/licenses.ts`) keys must match the Appwrite `license` enum. Image credit format and `bird_images` ID derivation are in the README's "Images" and "Seed data" sections.
@@ -53,3 +53,4 @@ The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id,
 ## Known issues
 
 - `createSighting` (`services/api/mutate.ts`) uses a hardcoded `birdId` that isn't in `data/birds.csv`, so creating a sighting fails until it's replaced with a real UUID. The form's `commonName` isn't resolved to a bird row yet.
+- `getListData` (`services/api/list.ts`) sends no `Query.limit` or paging, so lists get Appwrite's default page (25 rows) and longer tables (birds, families, orders) are cut short.

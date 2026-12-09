@@ -102,7 +102,7 @@ export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 	birdImages: [],
 });
 
-export const BIRD_DETAILS: DescriptionListItem[] = [
+export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{
 		label: "Common Name",
 		details: BIRD_GREEN_HERON.commonName,
@@ -122,6 +122,52 @@ export const BIRD_DETAILS: DescriptionListItem[] = [
 			pathname: "/birds/families/[id]",
 			params: { id: BIRD_GREEN_HERON.birdFamily.$id },
 		},
+	},
+	{
+		label: "Order",
+		details: BIRD_GREEN_HERON.birdFamily.birdOrder.commonName,
+		href: {
+			pathname: "/birds/orders/[id]",
+			params: { id: BIRD_GREEN_HERON.birdFamily.birdOrder.$id },
+		},
+	},
+];
+
+export const BIRD_FAMILY_DESCRIPTION_LIST: DescriptionListItem[] = [
+	{
+		label: "Common Name",
+		details: BIRD_FAMILY_ARDEIDAE.commonName,
+	},
+	{
+		label: "Scientific Name",
+		details: BIRD_FAMILY_ARDEIDAE.scientificName,
+	},
+	{
+		label: "Description",
+		details: BIRD_FAMILY_ARDEIDAE.description,
+	},
+	{
+		label: "Order",
+		details: BIRD_FAMILY_ARDEIDAE.birdOrder.commonName,
+		href: {
+			pathname: "/birds/orders/[id]",
+			params: { id: BIRD_FAMILY_ARDEIDAE.birdOrder.$id },
+		},
+	},
+];
+
+export const BIRD_ORDER_DESCRIPTION_LIST: DescriptionListItem[] = [
+	{
+		label: "Common Name",
+		details: BIRD_ORDER_PELECANIFORMES.commonName,
+	},
+	{
+		label: "Scientific Name",
+		details: BIRD_ORDER_PELECANIFORMES.scientificName,
+	},
+	{
+		label: "Description",
+		details: BIRD_ORDER_PELECANIFORMES.description,
 	},
 ];
 

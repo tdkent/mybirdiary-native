@@ -22,12 +22,14 @@ The application is still in early development, with the second milestone (MVP #2
 ### MVP 2 Features
 
 - [x] Build out the database and add production data (completed)
-- [ ] Display production data on Birds list screen
+- [x] Display production data on Birds list screen
 - [x] Add new Bird Family list and details screens
-- [ ] Add new Bird Order list and details screens
+- [x] Add new Bird Order list and details screens
 - [ ] Display bird images
 - [ ] Create sighting form uses production data
 - [ ] Name input searches bird data to show auto-fill options
+- [ ] Apply basic styling
+- [ ] Add manual light/dark mode switcher
 
 ### Limitations and stubs
 
@@ -52,7 +54,8 @@ See the [Roadmap section](#roadmap) for more info
 - Appwrite
 - TanStack Query
 - Tailwind, Uniwind
-- Formik, Yup
+- React Hook Form
+- Zod
 - Jest
 - Biome
 - Luxon
@@ -90,6 +93,7 @@ EXPO_PUBLIC_APPWRITE_PROJECT_ID=
 EXPO_PUBLIC_DATABASE_ID=
 EXPO_PUBLIC_BIRDS_TABLE_ID=
 EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID=
+EXPO_PUBLIC_BIRD_ORDERS_TABLE_ID=
 EXPO_PUBLIC_SIGHTINGS_TABLE_ID=
 ```
 
@@ -122,6 +126,12 @@ Appwrite console -> Projects -> Databases -> Database tables
 #### `EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID`
 
 > ID of the `bird_families` table
+
+Appwrite console -> Projects -> Databases -> Database tables
+
+#### `EXPO_PUBLIC_BIRD_ORDERS_TABLE_ID`
+
+> ID of the `bird_orders` table
 
 Appwrite console -> Projects -> Databases -> Database tables
 
@@ -372,7 +382,7 @@ Husky runs Biome linter and formatter via `lint-staged` on each code commit. Err
 
 ### Pre-push
 
-On each push, Husky runs `npm run typecheck` to check the project for TypeScript build issues, then `npm run test` to run the entire test suite. Errors or failed scripts stop the push.
+On each push, Husky runs `npm run validate`, which runs `npm run check` to check for linting issues, `npm run typecheck` to check the project for TypeScript build issues, then `npm run test` to run the entire test suite. Errors or failed scripts stop the push.
 
 ### GitHub Actions `test` workflow
 
@@ -390,7 +400,7 @@ src/
 ├── app/                 Expo Router screens and layouts
 │   ├── (auth)/          login and register, logged-out only
 │   └── (app)/(tabs)/    protected tabs: new-sighting, sightings, birds, account
-│       └── birds/       bird list and details, plus families/ list and details
+│       └── birds/       bird list and details, plus families/ and orders/ list and details
 ├── components/
 │   ├── details/         generic Details, DescriptionList
 │   ├── forms/           auth-form, sighting-form

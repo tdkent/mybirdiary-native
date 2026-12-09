@@ -4,6 +4,7 @@ import { getDetailsData } from "@/services/api/details";
 import {
 	BIRD_FAMILY_ARDEIDAE,
 	BIRD_GREEN_HERON,
+	BIRD_ORDER_ACCIPITRIFORMES,
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
@@ -99,6 +100,39 @@ describe("Details", () => {
 					BIRD_FAMILY_ARDEIDAE.$id,
 				]),
 			).toEqual(BIRD_FAMILY_ARDEIDAE);
+		});
+	});
+
+	describe("bird orders", () => {
+		test("displays description list component if valid data is returned", async () => {
+			mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
+
+			const { findByTestId } = await renderWithClient(
+				<Details table="birdOrders" rowId={BIRD_ORDER_ACCIPITRIFORMES.$id} />,
+			);
+
+			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			expect(mockGetDetailsData).toHaveBeenCalledWith({
+				table: "birdOrders",
+				rowId: BIRD_ORDER_ACCIPITRIFORMES.$id,
+			});
+		});
+
+		test("uses the correct cache keys", async () => {
+			mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
+
+			const { findByTestId, queryClient } = await renderWithClient(
+				<Details table="birdOrders" rowId={BIRD_ORDER_ACCIPITRIFORMES.$id} />,
+			);
+			await findByTestId(/description-list/i);
+
+			expect(
+				queryClient.getQueryData([
+					"birdOrders",
+					"detail",
+					BIRD_ORDER_ACCIPITRIFORMES.$id,
+				]),
+			).toEqual(BIRD_ORDER_ACCIPITRIFORMES);
 		});
 	});
 

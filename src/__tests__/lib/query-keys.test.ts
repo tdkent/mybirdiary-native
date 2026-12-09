@@ -61,10 +61,19 @@ describe("queryKeys factory", () => {
 		});
 	});
 
+	describe("birdOrders", () => {
+		test("omits a given userId from keys of a non-user-scoped table", () => {
+			expect(
+				queryKeys.all({ table: "birdOrders", userId: USER_ID }),
+			).toStrictEqual(["birdOrders"]);
+		});
+	});
+
 	describe("all", () => {
 		test.each([
 			{ table: "sightings" as const, userId: USER_ID },
 			{ table: "birds" as const, userId: undefined },
+			{ table: "birdOrders" as const, userId: USER_ID },
 		])("is a prefix of $table list and detail keys", ({ table, userId }) => {
 			const all = queryKeys.all({ table, userId });
 

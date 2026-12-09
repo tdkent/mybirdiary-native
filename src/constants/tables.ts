@@ -24,7 +24,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birds: {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
-		select: ["*", "birdFamily.*"],
+		select: ["*", "birdFamily.*", "birdFamily.birdOrder.*"],
 		label: "birds",
 		listHref: "/birds",
 		listItem: (row) => ({
@@ -54,13 +54,21 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 						params: { id: birdFamily.$id },
 					},
 				},
+				{
+					label: "Order",
+					details: birdFamily.birdOrder.commonName,
+					href: {
+						pathname: "/birds/orders/[id]",
+						params: { id: birdFamily.birdOrder.$id },
+					},
+				},
 			],
 		}),
 	},
 	birdFamilies: {
 		tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
 		userScoped: false,
-		select: ["*"],
+		select: ["*", "birdOrder.*"],
 		label: "families",
 		listHref: "/birds/families",
 		listItem: (row) => ({
@@ -70,8 +78,47 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 			},
 			label: row.commonName,
 		}),
-		details: ({ commonName, scientificName, description }) => ({
+		details: ({ commonName, scientificName, description, birdOrder }) => ({
 			headingText: `Bird Family Details: ${commonName}`,
+			descriptionList: [
+				{
+					label: "Common Name",
+					details: commonName,
+				},
+				{
+					label: "Scientific Name",
+					details: scientificName,
+				},
+				{
+					label: "Description",
+					details: description,
+				},
+				{
+					label: "Order",
+					details: birdOrder.commonName,
+					href: {
+						pathname: "/birds/orders/[id]",
+						params: { id: birdOrder.$id },
+					},
+				},
+			],
+		}),
+	},
+	birdOrders: {
+		tableId: CONFIG.BIRD_ORDERS_TABLE_ID,
+		userScoped: false,
+		select: ["*"],
+		label: "orders",
+		listHref: "/birds/orders",
+		listItem: (row) => ({
+			href: {
+				pathname: "/birds/orders/[id]",
+				params: { id: row.$id },
+			},
+			label: row.commonName,
+		}),
+		details: ({ commonName, scientificName, description }) => ({
+			headingText: `Bird Order Details: ${commonName}`,
 			descriptionList: [
 				{
 					label: "Common Name",
