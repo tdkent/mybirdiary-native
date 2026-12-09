@@ -16,6 +16,7 @@ on:
       - ".husky/**"
       - "assets/**"
       - "README.md"
+      - "CLAUDE.md"
       - ".gitignore"
 
   workflow_dispatch:

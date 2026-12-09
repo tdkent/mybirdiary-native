@@ -232,6 +232,13 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `$createdAt`: auto-generated when row is created (datetime)
 - `$updatedAt`: auto-generated when row is updated (datetime)
 
+#### Relationship columns are nullable
+
+Appwrite can't make a relationship column required. The console's Required option for a relationship column is accepted but not enforced, and a row with no relation stores `null`. There are no server-side validation hooks either: database events fire only after a write has happened.
+
+- `birds.birdFamily`, `bird_families.birdOrder` and `bird_images.bird` are required by convention. Every seeded row has been checked to have its relation, and clients can't write to these tables (see [Permissions](#permissions)), so the app treats these columns as never `null`.
+- `sightings.bird` is written by users and isn't enforced on the server. The sighting form will validate the bird before submitting (MVP 2), but a user could call the Appwrite API directly and create or update a sighting with no bird. That's accepted for now, because row-level security means such a row is only ever visible to the user who made it, and the app handles a `null` bird when rendering. If sightings ever become visible to other users or feed shared data like stats or leaderboards, enforce this on the server: remove client create and update permissions on `sightings` and route those writes through an Appwrite Function that validates the bird.
+
 #### Permissions
 
 - `birds`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
@@ -242,7 +249,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 
 - `bird_images`: Read permissions active for all authenticated users. Create, Update, and Delete are disallowed for all users.
 
-- `sightings`: Create permissions active for all authenticated users at the table level. Read, Update, and Delete must **not** be granted at table level. Turn on Row level security (RLS) so that the per-row permissions set in `mutate.ts` give access only to the user who created the row.
+- `sightings`: Create permissions active for all authenticated users at the table level. Read, Update, and Delete must **not** be granted at table level. Turn on Row level security (RLS) so that the per-row permissions set in `mutate.ts` give access only to the user who created the row. A user calling the Appwrite API directly can still grant roles they belong to, such as `Role.any()` or `Role.users()`, and make their own sightings readable by others; like a missing `bird`, this only affects their own data, and the Function-based write path described in [Relationship columns are nullable](#relationship-columns-are-nullable) would close it too.
 
 #### Seed data
 
@@ -255,7 +262,7 @@ The seed data lives in `data/` as CSV files, one per table. The folder is gitign
 | `birds.csv`         | `birds`         | `birdFamily`        |
 | `bird-images.csv`   | `bird_images`   | `bird`              |
 
-Import them in the order above with Appwrite's [CSV import](https://appwrite.io/docs/products/databases/tablesdb/csv-imports). Each relationship column holds the `$id` of a row in the table before it, so that row must already exist.
+Import them in the order above with Appwrite's [CSV import](https://appwrite.io/docs/products/databases/tablesdb/csv-imports). Each relationship column holds the `$id` of a row in the table before it, so that row must already exist. Every row must include its relationship column: Appwrite won't reject a row without one, and the app assumes these relations are never `null` (see [Relationship columns are nullable](#relationship-columns-are-nullable)).
 
 Things to know about CSV imports:
 
@@ -388,7 +395,7 @@ On each push, Husky runs `npm run validate`, which runs `npm run check` to check
 
 The `test` workflow (`.github/workflows/test.yml`) runs when a PR is opened or updated, and can also be run manually. It runs `npm run check`, `npm run typegen`, `npm run typecheck` and `npm run test`.
 
-It doesn't run on PRs that only change `.husky/`, `assets/`, `README.md` or `.gitignore`, so those PRs show no checks.
+It doesn't run on PRs that only change `.husky/`, `assets/`, `README.md`, `CLAUDE.md` or `.gitignore`, so those PRs show no checks.
 
 ## Project structure
 
