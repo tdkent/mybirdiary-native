@@ -68,7 +68,6 @@ export default function SightingForm({ userId }: Props) {
 						value={value}
 						disabled={isPending}
 						label={MESSAGES.common.fields.commonName}
-						testId="commonName-validation-alert"
 						validationError={errors.commonName?.message}
 					/>
 				)}
@@ -94,11 +93,7 @@ export default function SightingForm({ userId }: Props) {
 							testID="sighting-date"
 							value={value}
 						/>
-						{errors.date && (
-							<ThemedText testId="date-validation-alert">
-								{errors.date.message}
-							</ThemedText>
-						)}
+						{errors.date && <ThemedText>{errors.date.message}</ThemedText>}
 					</View>
 				)}
 				name="date"
@@ -113,7 +108,6 @@ export default function SightingForm({ userId }: Props) {
 						value={value ?? ""}
 						disabled={isPending}
 						label={MESSAGES.common.fields.notes}
-						testId="notes-validation-alert"
 						validationError={errors.notes?.message}
 					/>
 				)}

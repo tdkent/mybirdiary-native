@@ -9,7 +9,7 @@ interface Props {
 /** Renders a FlatList of key-value pairs for a details screen. */
 export default function DescriptionList({ descriptionList }: Props) {
 	return (
-		<View testID="description-list">
+		<View>
 			<FlatList
 				data={descriptionList}
 				keyExtractor={(item) => item.label}

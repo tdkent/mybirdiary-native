@@ -18,9 +18,7 @@ export default function AccountScreen() {
 					label={MESSAGES.account.actions.logout}
 					onPress={logout}
 				/>
-				{logoutError && (
-					<ThemedText testId="logout-error">{logoutError}</ThemedText>
-				)}
+				{logoutError && <ThemedText>{logoutError}</ThemedText>}
 			</View>
 		</ThemedSafeView>
 	);

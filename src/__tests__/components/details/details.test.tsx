@@ -45,11 +45,16 @@ describe("Details", () => {
 		test("displays description list component if valid data is returned", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
 
-			const { findByTestId } = await renderWithClient(
+			const { findByText, getByText } = await renderWithClient(
 				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
 
-			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			// "Common Name" label and bird name should be visible
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_GREEN_HERON.commonName));
+
 			expect(mockGetDetailsData).toHaveBeenCalledWith({
 				table: "birds",
 				rowId: BIRD_GREEN_HERON.$id,
@@ -59,10 +64,14 @@ describe("Details", () => {
 		test("uses the correct cache keys", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
 
-			const { findByTestId, queryClient } = await renderWithClient(
+			const { findByText, queryClient } = await renderWithClient(
 				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
 			);
-			await findByTestId(/description-list/i);
+
+			// Wait for description list to render
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
 
 			expect(
 				queryClient.getQueryData(["birds", "detail", BIRD_GREEN_HERON.$id]),
@@ -74,11 +83,16 @@ describe("Details", () => {
 		test("displays description list component if valid data is returned", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
 
-			const { findByTestId } = await renderWithClient(
+			const { findByText, getByText } = await renderWithClient(
 				<Details table="birdFamilies" rowId={BIRD_FAMILY_ARDEIDAE.$id} />,
 			);
 
-			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			// "Common Name" label and family name should be visible
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_FAMILY_ARDEIDAE.commonName));
+
 			expect(mockGetDetailsData).toHaveBeenCalledWith({
 				table: "birdFamilies",
 				rowId: BIRD_FAMILY_ARDEIDAE.$id,
@@ -88,10 +102,14 @@ describe("Details", () => {
 		test("uses the correct cache keys", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
 
-			const { findByTestId, queryClient } = await renderWithClient(
+			const { findByText, queryClient } = await renderWithClient(
 				<Details table="birdFamilies" rowId={BIRD_FAMILY_ARDEIDAE.$id} />,
 			);
-			await findByTestId(/description-list/i);
+
+			// Wait for description list to render
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
 
 			expect(
 				queryClient.getQueryData([
@@ -107,11 +125,16 @@ describe("Details", () => {
 		test("displays description list component if valid data is returned", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
 
-			const { findByTestId } = await renderWithClient(
+			const { findByText, getByText } = await renderWithClient(
 				<Details table="birdOrders" rowId={BIRD_ORDER_ACCIPITRIFORMES.$id} />,
 			);
 
-			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			// "Common Name" label and order name should be visible
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_ORDER_ACCIPITRIFORMES.commonName));
+
 			expect(mockGetDetailsData).toHaveBeenCalledWith({
 				table: "birdOrders",
 				rowId: BIRD_ORDER_ACCIPITRIFORMES.$id,
@@ -121,10 +144,14 @@ describe("Details", () => {
 		test("uses the correct cache keys", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
 
-			const { findByTestId, queryClient } = await renderWithClient(
+			const { findByText, queryClient } = await renderWithClient(
 				<Details table="birdOrders" rowId={BIRD_ORDER_ACCIPITRIFORMES.$id} />,
 			);
-			await findByTestId(/description-list/i);
+
+			// Wait for description list to render
+			expect(
+				await findByText(MESSAGES.common.fields.commonName),
+			).toBeOnTheScreen();
 
 			expect(
 				queryClient.getQueryData([
@@ -140,7 +167,7 @@ describe("Details", () => {
 		test("displays description list component if valid data is returned", async () => {
 			mockGetDetailsData.mockResolvedValue(SIGHTING_GREEN_HERON);
 
-			const { findByTestId } = await renderWithClient(
+			const { findByText, getByText } = await renderWithClient(
 				<Details
 					table="sightings"
 					userId={USER_ID}
@@ -148,20 +175,28 @@ describe("Details", () => {
 				/>,
 			);
 
-			expect(await findByTestId(/description-list/i)).toBeOnTheScreen();
+			// "Common Name" label and order name should be visible
+			expect(
+				await findByText(MESSAGES.common.fields.species),
+			).toBeOnTheScreen();
+			expect(getByText(BIRD_GREEN_HERON.commonName));
 		});
 
 		test("uses the correct cache keys", async () => {
 			mockGetDetailsData.mockResolvedValue(SIGHTING_GREEN_HERON);
 
-			const { findByTestId, queryClient } = await renderWithClient(
+			const { findByText, queryClient } = await renderWithClient(
 				<Details
 					table="sightings"
 					userId={USER_ID}
 					rowId={SIGHTING_GREEN_HERON.$id}
 				/>,
 			);
-			await findByTestId(/description-list/i);
+
+			// Wait for description list to render
+			expect(
+				await findByText(MESSAGES.common.fields.species),
+			).toBeOnTheScreen();
 
 			expect(
 				queryClient.getQueryData([
