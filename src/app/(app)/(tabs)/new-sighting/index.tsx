@@ -2,12 +2,10 @@ import SightingForm from "@/components/forms/sighting-form";
 import ThemedSafeView from "@/components/ui/themed-safe-view";
 import ThemedText from "@/components/ui/themed-text";
 import { MESSAGES } from "@/constants/messages";
-import { useAuth } from "@/hooks/use-auth";
+import { useUser } from "@/hooks/use-user";
 
 export default function NewSightingScreen() {
-	const { user } = useAuth();
-
-	if (!user) throw new Error(MESSAGES.auth.errors.authError);
+	const user = useUser();
 
 	return (
 		<ThemedSafeView>

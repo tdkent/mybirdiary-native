@@ -2,13 +2,11 @@ import { useLocalSearchParams } from "expo-router";
 import Details from "@/components/details/details";
 import ThemedSafeView from "@/components/ui/themed-safe-view";
 import { MESSAGES } from "@/constants/messages";
-import { useAuth } from "@/hooks/use-auth";
+import { useUser } from "@/hooks/use-user";
 
 export default function SightingDetailsScreen() {
 	const { id } = useLocalSearchParams();
-	const { user } = useAuth();
-
-	if (!user) throw new Error(MESSAGES.auth.errors.authError);
+	const user = useUser();
 
 	if (typeof id !== "string")
 		throw new Error(MESSAGES.common.errors.invalidRouteParam);
