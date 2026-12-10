@@ -63,7 +63,10 @@ describe("SightingForm", () => {
 		);
 
 		expect(getByLabelText(MESSAGES.common.fields.commonName)).toBeOnTheScreen();
+
+		// Note: test id is the only way to query the date picker component
 		expect(getByTestId(/sighting-date/i)).toBeOnTheScreen();
+
 		expect(getByLabelText(MESSAGES.common.fields.notes)).toBeOnTheScreen();
 		expect(
 			getByRole("button", { name: MESSAGES.common.actions.submit }),
@@ -71,7 +74,7 @@ describe("SightingForm", () => {
 	});
 
 	test("rejects empty common name input and displays correct error message", async () => {
-		const { findByTestId, getByRole } = await renderWithClient(
+		const { findByText, getByRole } = await renderWithClient(
 			<SightingForm userId={USER_ID} />,
 		);
 
@@ -80,13 +83,14 @@ describe("SightingForm", () => {
 		);
 
 		expect(
-			await findByTestId(/commonName-validation-alert/i),
-		).toHaveTextContent(MESSAGES.sightings.errors.nameRequired);
+			await findByText(MESSAGES.sightings.errors.nameRequired),
+		).toBeOnTheScreen();
+
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
 	test("rejects out of range date and displays correct error message", async () => {
-		const { findByTestId } = await renderWithClient(
+		const { findByText } = await renderWithClient(
 			<SightingForm userId={USER_ID} />,
 		);
 		const twoYearsAgo = DateTime.now().minus({ years: 2 }).toJSDate();
@@ -94,14 +98,14 @@ describe("SightingForm", () => {
 		await pickDate(twoYearsAgo);
 		await submitValidForm();
 
-		expect(await findByTestId(/date-validation-alert/i)).toHaveTextContent(
-			MESSAGES.sightings.errors.invalidDate,
-		);
+		expect(
+			await findByText(MESSAGES.sightings.errors.invalidDate),
+		).toBeOnTheScreen();
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
 	test("rejects notes over character limit and displays correct error message", async () => {
-		const { findByTestId, getByLabelText, getByRole } = await renderWithClient(
+		const { findByText, getByLabelText, getByRole } = await renderWithClient(
 			<SightingForm userId={USER_ID} />,
 		);
 
@@ -120,9 +124,9 @@ describe("SightingForm", () => {
 			getByRole("button", { name: MESSAGES.common.actions.submit }),
 		);
 
-		expect(await findByTestId(/notes-validation-alert/i)).toHaveTextContent(
-			MESSAGES.sightings.errors.notesTooLong,
-		);
+		expect(
+			await findByText(MESSAGES.sightings.errors.notesTooLong),
+		).toBeOnTheScreen();
 		expect(mockCreateSighting).not.toHaveBeenCalled();
 	});
 
@@ -157,6 +161,7 @@ describe("SightingForm", () => {
 		expect(
 			await findByText(MESSAGES.common.errors.appwriteUnexpected),
 		).toBeOnTheScreen();
+
 		expect(mockPush).not.toHaveBeenCalled();
 	});
 

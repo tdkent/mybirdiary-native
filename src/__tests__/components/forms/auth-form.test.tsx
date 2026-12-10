@@ -32,24 +32,24 @@ describe("AuthForm", () => {
 	});
 
 	test("rejects empty inputs and displays correct error message", async () => {
-		const { findByTestId, getByRole } = await render(<AuthForm isLogin />);
+		const { findByText, getByRole } = await render(<AuthForm isLogin />);
 
 		const button = getByRole("button", {
 			name: MESSAGES.common.actions.submit,
 		});
 		await fireEvent.press(button);
 
-		expect(await findByTestId("email-validation-alert")).toHaveTextContent(
-			MESSAGES.auth.errors.invalidEmail,
-		);
+		expect(
+			await findByText(MESSAGES.auth.errors.invalidEmail),
+		).toBeOnTheScreen();
 
-		expect(await findByTestId("password-validation-alert")).toHaveTextContent(
-			MESSAGES.auth.errors.passwordTooShort,
-		);
+		expect(
+			await findByText(MESSAGES.auth.errors.passwordTooShort),
+		).toBeOnTheScreen();
 	});
 
 	test("rejects invalid email input and displays correct error message", async () => {
-		const { findByTestId, getByRole, getByLabelText } = await render(
+		const { findByText, getByRole, getByLabelText } = await render(
 			<AuthForm isLogin />,
 		);
 
@@ -61,13 +61,13 @@ describe("AuthForm", () => {
 		});
 		await fireEvent.press(button);
 
-		expect(await findByTestId(/email-validation-alert/i)).toHaveTextContent(
-			MESSAGES.auth.errors.invalidEmail,
-		);
+		expect(
+			await findByText(MESSAGES.auth.errors.invalidEmail),
+		).toBeOnTheScreen();
 	});
 
 	test("rejects invalid password input and displays correct error message", async () => {
-		const { findByTestId, getByLabelText, getByRole } = await render(
+		const { findByText, getByLabelText, getByRole } = await render(
 			<AuthForm isLogin />,
 		);
 
@@ -79,9 +79,9 @@ describe("AuthForm", () => {
 		});
 		await fireEvent.press(button);
 
-		expect(await findByTestId("password-validation-alert")).toHaveTextContent(
-			MESSAGES.auth.errors.passwordTooShort,
-		);
+		expect(
+			await findByText(MESSAGES.auth.errors.passwordTooShort),
+		).toBeOnTheScreen();
 	});
 
 	test("pending state displays loader and disables button", async () => {

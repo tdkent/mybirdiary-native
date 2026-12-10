@@ -15,7 +15,6 @@ interface Props extends TextInputProps {
 	keyboardType?: KeyboardTypeOptions;
 	label: string;
 	secure?: boolean;
-	testId?: string;
 	validationError: string | undefined;
 }
 
@@ -27,7 +26,6 @@ export default function ThemedTextInput({
 	keyboardType,
 	label,
 	secure,
-	testId,
 	validationError,
 }: Props) {
 	return (
@@ -43,9 +41,7 @@ export default function ThemedTextInput({
 				secureTextEntry={secure}
 				value={value}
 			/>
-			{validationError && (
-				<ThemedText testId={testId}>{validationError}</ThemedText>
-			)}
+			{validationError && <ThemedText>{validationError}</ThemedText>}
 		</View>
 	);
 }

@@ -130,7 +130,7 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache when login fails", async () => {
-			const { findByTestId, getByRole, queryClient } = await renderWithClient(
+			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent isLogin />
 				</AuthProvider>,
@@ -146,7 +146,7 @@ describe("AuthContext", () => {
 			});
 			await fireEvent.press(button);
 
-			expect(await findByTestId("auth-error")).toBeOnTheScreen();
+			expect(await findByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 			expect(clear).not.toHaveBeenCalled();
 		});
 
@@ -272,7 +272,7 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache if registration fails", async () => {
-			const { findByTestId, getByRole, queryClient } = await renderWithClient(
+			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
 				</AuthProvider>,
@@ -288,7 +288,7 @@ describe("AuthContext", () => {
 			});
 			await fireEvent.press(button);
 
-			expect(await findByTestId("auth-error")).toBeOnTheScreen();
+			expect(await findByText(AUTH_STATUS.unauthenticated)).toBeOnTheScreen();
 			expect(clear).not.toHaveBeenCalled();
 		});
 
@@ -373,7 +373,7 @@ describe("AuthContext", () => {
 		});
 
 		test("displays an error if logout fails", async () => {
-			const { getByRole, findByTestId, findByText } = await renderWithClient(
+			const { getByRole, findByText } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
 				</AuthProvider>,
@@ -388,14 +388,13 @@ describe("AuthContext", () => {
 			});
 			await fireEvent.press(button);
 
-			expect(await findByTestId("logout-error")).toBeOnTheScreen();
 			expect(
 				await findByText(MESSAGES.common.errors.appwriteUnexpected),
 			).toBeOnTheScreen();
 		});
 
 		test("does not clear the query cache if logout fails", async () => {
-			const { findByTestId, getByRole, queryClient } = await renderWithClient(
+			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
 				</AuthProvider>,
@@ -411,7 +410,9 @@ describe("AuthContext", () => {
 			});
 			await fireEvent.press(button);
 
-			expect(await findByTestId("logout-error")).toBeOnTheScreen();
+			expect(
+				await findByText(MESSAGES.common.errors.appwriteUnexpected),
+			).toBeOnTheScreen();
 			expect(clear).not.toHaveBeenCalled();
 		});
 	});
@@ -471,8 +472,8 @@ function AuthTestComponent({ isLogin }: { isLogin?: boolean }) {
 
 	return (
 		<View>
-			{authError && <Text testID="auth-error">{authError}</Text>}
-			{logoutError && <Text testID="logout-error">{logoutError}</Text>}
+			{authError && <Text>{authError}</Text>}
+			{logoutError && <Text>{logoutError}</Text>}
 			<Text>
 				{isAuthChecked ? AUTH_STATUS.authChecked : AUTH_STATUS.authUnchecked}
 			</Text>

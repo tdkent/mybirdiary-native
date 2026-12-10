@@ -1,18 +1,8 @@
-import { render } from "@testing-library/react-native";
+import { screen } from "@testing-library/react-native";
+import { renderRouter } from "expo-router/build/testing-library/index.js";
 import Index from "@/app";
 import { useAuth } from "@/hooks/use-auth";
 import { MOCK_DEFAULT_AUTH_CONTEXT, MOCK_USER } from "@/test/mocks";
-
-jest.mock("expo-router", () => {
-	const React = require("react");
-	const { Text } = require("react-native");
-
-	return {
-		Redirect: jest.fn(({ href }) =>
-			React.createElement(Text, { testID: "redirect" }, href),
-		),
-	};
-});
 
 jest.mock("@/hooks/use-auth", () => ({
 	useAuth: jest.fn(),
@@ -20,17 +10,21 @@ jest.mock("@/hooks/use-auth", () => ({
 
 const mockUseAuth = jest.mocked(useAuth);
 
-describe("Index", () => {
-	beforeEach(() => {
-		jest.clearAllMocks();
+/** Render the index route with stub redirect targets. */
+const renderIndex = () =>
+	renderRouter({
+		index: Index,
+		login: () => null,
+		"new-sighting": () => null,
 	});
 
+describe("Index", () => {
 	it("does not redirect while authentication is being checked", async () => {
 		mockUseAuth.mockReturnValue(MOCK_DEFAULT_AUTH_CONTEXT);
 
-		const { queryByTestId } = await render(<Index />);
+		await renderIndex();
 
-		expect(queryByTestId("redirect")).toBeNull();
+		expect(screen).toHavePathname("/");
 	});
 
 	it("redirects authenticated users to the application", async () => {
@@ -40,9 +34,9 @@ describe("Index", () => {
 			user: MOCK_USER,
 		});
 
-		const { getByTestId } = await render(<Index />);
+		await renderIndex();
 
-		expect(getByTestId("redirect").props.children).toBe("/new-sighting");
+		expect(screen).toHavePathname("/new-sighting");
 	});
 
 	it("redirects unauthenticated users to login", async () => {
@@ -51,8 +45,8 @@ describe("Index", () => {
 			isAuthChecked: true,
 		});
 
-		const { getByTestId } = await render(<Index />);
+		await renderIndex();
 
-		expect(getByTestId("redirect").props.children).toBe("/login");
+		expect(screen).toHavePathname("/login");
 	});
 });

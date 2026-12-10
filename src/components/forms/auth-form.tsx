@@ -42,7 +42,7 @@ export default function AuthForm({ isLogin }: Props) {
 
 	return (
 		<View>
-			{authError && <ThemedText testId="auth-error">{authError}</ThemedText>}
+			{authError && <ThemedText>{authError}</ThemedText>}
 			<Controller
 				control={control}
 				render={({ field: { onChange, onBlur, value } }) => (
@@ -53,7 +53,6 @@ export default function AuthForm({ isLogin }: Props) {
 						disabled={isLoading}
 						keyboardType="email-address"
 						label={MESSAGES.auth.fields.email}
-						testId="email-validation-alert"
 						validationError={errors.email?.message}
 					/>
 				)}
@@ -70,7 +69,6 @@ export default function AuthForm({ isLogin }: Props) {
 						disabled={isLoading}
 						label={MESSAGES.auth.fields.password}
 						secure
-						testId="password-validation-alert"
 						validationError={errors.password?.message}
 					/>
 				)}
