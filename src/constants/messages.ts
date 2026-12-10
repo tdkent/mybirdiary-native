@@ -26,6 +26,8 @@ export const MESSAGES = {
 			species: "Species",
 		},
 		actions: {
+			back: "Go Back",
+			home: "Go Home",
 			submit: "Submit",
 			submitting: "Submitting...",
 		},
@@ -141,9 +143,13 @@ export const MESSAGES = {
 			index: "Not Found",
 		},
 		body: "Sorry, this page doesn't exist.",
+	},
+	errorBoundary: {
+		titles: {
+			index: "Something went wrong",
+		},
 		actions: {
-			back: "Go Back",
-			home: "Go Home",
+			retry: "Try again",
 		},
 	},
 } as const;

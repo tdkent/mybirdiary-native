@@ -29,6 +29,7 @@ Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so 
 - Build query keys with `lib/query-keys.ts`, never inline. User-scoped tables include `userId` in the key.
 - `services/api` functions catch and rethrow `new Error(getErrorMessage(e))`; the UI shows only `error.message`.
 - `[id].tsx` screens throw `MESSAGES.common.errors.invalidRouteParam` for a non-string `id`; user-scoped screens throw `MESSAGES.auth.errors.authError` with no user.
+- Render errors in any screen are caught by `ScreenErrorBoundary` (`components/ui/screen-error-boundary.tsx`), set once on the root Stack via `unstable_screenErrorBoundary` in `components/navigators/root-navigator.tsx`. Don't export a per-route `ErrorBoundary` unless a screen needs a different fallback. In dev, LogBox covers the fallback until dismissed; release builds show it directly.
 - Optional columns are typed `T | null`, never empty strings.
 
 ## Data layer
@@ -46,9 +47,10 @@ The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id,
 ## Testing
 
 - Suites live in `src/__tests__/` mirroring `src/`, except screen tests, which go in `src/__tests__/screens/` (not `app/`). Helpers go in `src/test/`, since every file under `__tests__/` runs as a suite.
-- `react-native-appwrite` is mocked globally in `src/test/setup.ts`. The real SDK can't be loaded with `requireActual` (ESM-only `mqtt`), so add a fake there when using a new SDK helper. The same file mocks `uniwind` and replaces `console.error` with `jest.fn()`, so React errors don't print; spy on it to debug.
+- `react-native-appwrite` is mocked globally in `src/test/setup.ts`. The real SDK can't be loaded with `requireActual` (ESM-only `mqtt`), so add a fake there when using a new SDK helper. The same file mocks `uniwind` and replaces `console.error` with `jest.fn()`, so React errors don't print; spy on it to debug. It also runs `jest.clearAllMocks()` before every test, so suites don't need their own.
 - Don't mock TanStack Query. Render with `renderWithClient` (or `createQueryWrapper` for `renderRouter`) and control data by mocking `services/api` modules. Mock `useAuth` for auth-dependent components.
 - RNTL v14: `await render(...)`.
+- Under `renderRouter`, `router.canGoBack()` returns `false` on a pushed screen's first render (it's `true` on device). Test back-navigation logic by mocking `useRouter` (see `go-back-button.test.tsx`). Typed routes also mean `renderRouter` links must use real app hrefs.
 - Assert UI text with `MESSAGES` values, not hardcoded copy (details headings: `MESSAGES.common.detailsHeading(title, fixture.commonName)`).
 - New row fixtures spread `DEFAULT_APPWRITE_ROW` (`src/test/fixtures.ts`); edge-case rows go in `src/test/mocks.ts`.
 
