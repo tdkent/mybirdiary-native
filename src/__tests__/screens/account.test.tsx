@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react-native";
 import AccountScreen from "@/app/(app)/(tabs)/account";
+import { MESSAGES } from "@/constants/messages";
 
 jest.mock("@/hooks/use-auth", () => ({
 	useAuth: jest.fn().mockReturnValue({
@@ -10,6 +11,6 @@ jest.mock("@/hooks/use-auth", () => ({
 describe("AccountScreen", () => {
 	test("displays the expected screen heading", async () => {
 		const { getByText } = await render(<AccountScreen />);
-		expect(getByText(/my account/i)).toBeOnTheScreen();
+		expect(getByText(MESSAGES.account.titles.index)).toBeOnTheScreen();
 	});
 });

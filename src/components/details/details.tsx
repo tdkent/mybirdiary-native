@@ -3,6 +3,7 @@ import { Link } from "expo-router";
 import React from "react";
 import DescriptionList from "@/components/details/description-list";
 import ThemedText from "@/components/ui/themed-text";
+import { MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
 import { queryKeys } from "@/lib/query-keys";
 import { getDetailsData } from "@/services/api/details";
@@ -28,22 +29,22 @@ export default function Details<T extends TableName>({
 	});
 
 	if (isPending) {
-		return <ThemedText>Loading...</ThemedText>;
+		return <ThemedText>{MESSAGES.common.loading}</ThemedText>;
 	}
 
 	if (isError) {
 		return <ThemedText>{error.message}</ThemedText>;
 	}
 
-	const { label, listHref, details } = TABLES[table];
+	const { viewAllHref, details } = TABLES[table];
 	const { headingText, descriptionList } = details(data);
 
 	return (
 		<React.Fragment>
 			<ThemedText variant="heading">{headingText}</ThemedText>
 
-			<Link dismissTo href={listHref}>
-				<ThemedText>View all {label}</ThemedText>
+			<Link dismissTo href={viewAllHref}>
+				<ThemedText>{MESSAGES[table].links.viewAll}</ThemedText>
 			</Link>
 
 			<DescriptionList descriptionList={descriptionList} />

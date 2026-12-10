@@ -2,6 +2,7 @@ import { screen, userEvent } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/build/testing-library/index.js";
 import SightingsScreen from "@/app/(app)/(tabs)/sightings";
 import SightingDetailsScreen from "@/app/(app)/(tabs)/sightings/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
@@ -37,7 +38,7 @@ describe("SightingsScreen", () => {
 
 		const { findByText } = await renderWithClient(<SightingsScreen />);
 
-		expect(await findByText(/my sightings/i)).toBeOnTheScreen();
+		expect(await findByText(MESSAGES.sightings.titles.index)).toBeOnTheScreen();
 	});
 
 	test("pressing an item navigates to correct sighting details screen", async () => {
@@ -57,6 +58,13 @@ describe("SightingsScreen", () => {
 		await user.press(listItem);
 
 		expect(screen).toHavePathname(`/sightings/${SIGHTING_GREEN_HERON.$id}`);
-		expect(screen.getByText(/sighting details/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.sightings.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 });

@@ -1,36 +1,160 @@
-/** Error messages displayed in the UI */
-export const ERROR_MESSAGES = {
-	APPWRITE_UNEXPECTED: "A server error occurred.",
-	AUTH_ERROR: "An authentication error occurred.",
-	FETCH_FAILED:
-		"Unable to reach the server. Please check your connection or try again in a moment.",
-	INCORRECT_CREDENTIALS: "Email or password are incorrect. Please try again.",
-	INVALID_CREDENTIALS: "Invalid email or password.",
-	INVALID_DATE: "Invalid date range.",
-	INVALID_EMAIL: "Please enter a valid email.",
-	INVALID_ROUTE_PARAM: "Invalid route param",
-	PASSWORD_LENGTH_SHORT: "Password must be at least 8 characters.",
-	PASSWORD_LENGTH_LONG: "Password must be less than 128 characters.",
-	REGISTERED_EMAIL: "Email already registered. Sign in?",
-	SIGHTING_NAME_REQUIRED: "Name is required.",
-	SIGHTING_NOTES_LENGTH: "Note must be less than 150 characters.",
-	UNAUTHORIZED: "Your session has expired. Please sign in again.",
-	UNKNOWN_ERROR: "An unknown exception occurred.",
+/**
+ * User-facing strings, grouped by feature. Table features use their
+ * `TableName` as the key, so generic components can read `MESSAGES[table]`.
+ *
+ * Each feature uses these sub-keys, in this order:
+ * - `tabs`: tab bar labels, keyed by screen.
+ * - `titles`: screen titles, keyed by screen. Used for the Stack header and the
+ *   on-screen heading.
+ * - `body`: a screen's intro text.
+ * - `fields`: input and description list labels.
+ * - `actions`: button text.
+ * - `links`: link text.
+ * - `empty`: fallbacks for missing data.
+ * - `errors`: error messages.
+ */
+export const MESSAGES = {
+	common: {
+		fields: {
+			commonName: "Common Name",
+			date: "Date",
+			description: "Description",
+			family: "Family",
+			notes: "Notes",
+			order: "Order",
+			scientificName: "Scientific Name",
+			species: "Species",
+		},
+		actions: {
+			submit: "Submit",
+			submitting: "Submitting...",
+		},
+		empty: {
+			list: "No data to show.",
+		},
+		errors: {
+			appwriteUnexpected: "A server error occurred.",
+			fetchFailed:
+				"Unable to reach the server. Please check your connection or try again in a moment.",
+			invalidRouteParam: "Invalid route param",
+			unknown: "An unknown exception occurred.",
+		},
+		loading: "Loading...",
+		/** Details screen heading, e.g. "Bird Details: Green Heron". */
+		detailsHeading: (title: string, name: string) => `${title}: ${name}`,
+	},
+	auth: {
+		titles: {
+			login: "Sign in",
+			register: "Create a new account",
+		},
+		fields: {
+			email: "email",
+			password: "password",
+		},
+		links: {
+			haveAccount: "Already a member?",
+			noAccount: "Don't have an account?",
+			signIn: "Sign in",
+			signUp: "Sign up",
+		},
+		errors: {
+			alreadyRegistered: "Email already registered. Sign in?",
+			authError: "An authentication error occurred.",
+			incorrectCredentials:
+				"Email or password are incorrect. Please try again.",
+			invalidCredentials: "Invalid email or password.",
+			invalidEmail: "Please enter a valid email.",
+			passwordTooShort: "Password must be at least 8 characters.",
+			passwordTooLong: "Password must be less than 128 characters.",
+			unauthorized: "Your session has expired. Please sign in again.",
+		},
+	},
+	sightings: {
+		tabs: {
+			index: "Sightings",
+			new: "New Sighting",
+		},
+		titles: {
+			index: "My Sightings",
+			details: "Sighting Details",
+			new: "Create a New Sighting",
+		},
+		links: {
+			viewAll: "View all sightings",
+		},
+		empty: {
+			bird: "Unknown bird",
+			list: "You have not created any sightings!",
+			notes: "No notes",
+		},
+		errors: {
+			invalidDate: "Invalid date range.",
+			nameRequired: "Name is required.",
+			notesTooLong: "Note must be less than 150 characters.",
+		},
+	},
+	birds: {
+		tabs: {
+			index: "Birds",
+		},
+		titles: {
+			index: "Birdpedia",
+			details: "Bird Details",
+		},
+		links: {
+			viewAll: "View all birds",
+		},
+	},
+	birdFamilies: {
+		titles: {
+			index: "Bird Families",
+			details: "Bird Family Details",
+		},
+		links: {
+			viewAll: "View all families",
+		},
+	},
+	birdOrders: {
+		titles: {
+			index: "Bird Orders",
+			details: "Bird Order Details",
+		},
+		links: {
+			viewAll: "View all orders",
+		},
+	},
+	account: {
+		tabs: {
+			index: "Account",
+		},
+		titles: {
+			index: "My Account",
+		},
+		body: "Show account and profile info. Session options.",
+		actions: {
+			logout: "Log out",
+		},
+	},
+	notFound: {
+		titles: {
+			index: "Not Found",
+		},
+		body: "Sorry, this page doesn't exist.",
+		actions: {
+			back: "Go Back",
+			home: "Go Home",
+		},
+	},
 } as const;
 
 /** Map Appwrite error types to UI messages. */
-export const appwriteErrorMessage = {
-	general_argument_invalid: ERROR_MESSAGES.INVALID_CREDENTIALS,
-	general_unauthorized_scope: ERROR_MESSAGES.UNAUTHORIZED,
-	user_already_exists: ERROR_MESSAGES.REGISTERED_EMAIL,
-	user_invalid_credentials: ERROR_MESSAGES.INCORRECT_CREDENTIALS,
+export const APPWRITE_ERROR_MESSAGES = {
+	general_argument_invalid: MESSAGES.auth.errors.invalidCredentials,
+	general_unauthorized_scope: MESSAGES.auth.errors.unauthorized,
+	user_already_exists: MESSAGES.auth.errors.alreadyRegistered,
+	user_invalid_credentials: MESSAGES.auth.errors.incorrectCredentials,
 } as const;
 
-// Create type matching `appwriteErrorMessage` object's keys.
-export type AppwriteErrorMessage = keyof typeof appwriteErrorMessage;
-
-/** Non-error UI messages and alerts. */
-export const DISPLAY_MESSAGES = {
-	UNKNOWN_BIRD: "Unknown bird",
-	NO_NOTE: "No notes",
-} as const;
+// Create type matching `APPWRITE_ERROR_MESSAGES` object's keys.
+export type AppwriteErrorMessage = keyof typeof APPWRITE_ERROR_MESSAGES;

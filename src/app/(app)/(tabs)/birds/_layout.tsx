@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { MESSAGES } from "@/constants/messages";
 import { DEFAULT_HEADER_OPTIONS } from "@/constants/navigation";
 
 export default function BirdsLayout() {
@@ -7,37 +8,37 @@ export default function BirdsLayout() {
 			<Stack.Screen
 				name="index"
 				options={{
-					title: "Birdpedia",
+					title: MESSAGES.birds.titles.index,
 				}}
 			/>
 			<Stack.Screen
 				name="[id]"
 				options={{
-					title: "Bird Details",
+					title: MESSAGES.birds.titles.details,
 				}}
 			/>
 			<Stack.Screen
 				name="families/index"
 				options={{
-					title: "Bird Families",
+					title: MESSAGES.birdFamilies.titles.index,
 				}}
 			/>
 			<Stack.Screen
 				name="families/[id]"
 				options={{
-					title: "Bird Family Details",
+					title: MESSAGES.birdFamilies.titles.details,
 				}}
 			/>
 			<Stack.Screen
 				name="orders/index"
 				options={{
-					title: "Bird Orders",
+					title: MESSAGES.birdOrders.titles.index,
 				}}
 			/>
 			<Stack.Screen
 				name="orders/[id]"
 				options={{
-					title: "Bird Order Details",
+					title: MESSAGES.birdOrders.titles.details,
 				}}
 			/>
 		</Stack>

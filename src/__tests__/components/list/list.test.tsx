@@ -1,5 +1,5 @@
 import List from "@/components/list/list";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { getListData } from "@/services/api/list";
 import {
 	BIRD_FAMILY_ACCIPITRIDAE,
@@ -30,18 +30,18 @@ describe("List", () => {
 
 			const { getByText } = await renderWithClient(<List table="birds" />);
 
-			expect(getByText(/loading.../i)).toBeOnTheScreen();
+			expect(getByText(MESSAGES.common.loading)).toBeOnTheScreen();
 		});
 
 		test("displays error message if an error occurs", async () => {
 			mockGetListData.mockRejectedValue(
-				new Error(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				new Error(MESSAGES.common.errors.appwriteUnexpected),
 			);
 
 			const { findByText } = await renderWithClient(<List table="birds" />);
 
 			expect(
-				await findByText(ERROR_MESSAGES.APPWRITE_UNEXPECTED),
+				await findByText(MESSAGES.common.errors.appwriteUnexpected),
 			).toBeOnTheScreen();
 		});
 
@@ -50,7 +50,7 @@ describe("List", () => {
 
 			const { findByText } = await renderWithClient(<List table="birds" />);
 
-			expect(await findByText(/no data to show/i)).toBeOnTheScreen();
+			expect(await findByText(MESSAGES.common.empty.list)).toBeOnTheScreen();
 		});
 	});
 

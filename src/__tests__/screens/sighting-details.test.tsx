@@ -2,9 +2,10 @@ import { screen, userEvent } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/build/testing-library/index.js";
 import SightingsScreen from "@/app/(app)/(tabs)/sightings";
 import SightingDetailsScreen from "@/app/(app)/(tabs)/sightings/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
-import { SIGHTING_GREEN_HERON } from "@/test/fixtures";
+import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
 import { MOCK_APPWRITE_LIST_SIGHTINGS } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
@@ -39,7 +40,10 @@ describe("SightingDetailsScreen", () => {
 
 		expect(
 			await screen.findByText(
-				`Sighting Details: ${SIGHTING_GREEN_HERON.bird?.commonName}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.sightings.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
 			),
 		).toBeOnTheScreen();
 	});
@@ -51,13 +55,13 @@ describe("SightingDetailsScreen", () => {
 		await renderSightingDetails();
 
 		const sightingsLink = await screen.findByRole("link", {
-			name: "View all sightings",
+			name: MESSAGES.sightings.links.viewAll,
 		});
 
 		const user = userEvent.setup();
 		await user.press(sightingsLink);
 
 		expect(screen).toHavePathname(`/sightings`);
-		expect(screen.getByText(/my sightings/i)).toBeOnTheScreen();
+		expect(screen.getByText(MESSAGES.sightings.titles.index)).toBeOnTheScreen();
 	});
 });

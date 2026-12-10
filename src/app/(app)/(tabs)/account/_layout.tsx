@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { MESSAGES } from "@/constants/messages";
 import { DEFAULT_HEADER_OPTIONS } from "@/constants/navigation";
 
 export default function AccountLayout() {
@@ -7,7 +8,7 @@ export default function AccountLayout() {
 			<Stack.Screen
 				name="index"
 				options={{
-					title: "Account",
+					title: MESSAGES.account.titles.index,
 				}}
 			/>
 		</Stack>

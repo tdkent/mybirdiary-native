@@ -1,4 +1,5 @@
 import NewSightingScreen from "@/app/(app)/(tabs)/new-sighting";
+import { MESSAGES } from "@/constants/messages";
 import { renderWithClient } from "@/test/query-client";
 
 jest.mock("@/hooks/use-auth", () => ({
@@ -10,6 +11,6 @@ jest.mock("@/hooks/use-auth", () => ({
 describe("NewSightingScreen", () => {
 	test("displays the expected screen heading", async () => {
 		const { getByText } = await renderWithClient(<NewSightingScreen />);
-		expect(getByText(/create a new sighting/i)).toBeOnTheScreen();
+		expect(getByText(MESSAGES.sightings.titles.new)).toBeOnTheScreen();
 	});
 });

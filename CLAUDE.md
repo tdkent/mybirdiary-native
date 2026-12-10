@@ -15,7 +15,7 @@ npm run check / check:fix    # Biome lint + format + import sort; CI runs `check
 npm run validate             # check + typecheck + test (what pre-push runs)
 ```
 
-Pre-commit runs Biome on staged files; pre-push runs `validate`. CI runs check, typegen, typecheck and tests on PRs (skipped when a PR only touches `README.md`, `CLAUDE.md`, `assets/`, `.husky/` or `.gitignore`).
+Pre-commit runs `biome check --write` on staged files (lint-staged), so it auto-fixes; pre-push runs `validate`. CI runs check, typegen, typecheck and tests on PRs (skipped when a PR only touches `README.md`, `CLAUDE.md`, `assets/`, `.husky/` or `.gitignore`).
 
 Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so don't merge PRs.
 
@@ -25,15 +25,15 @@ Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so 
 - Files outside `src/app/` are kebab-case; exported symbols keep PascalCase/camelCase.
 - Aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*`.
 - Read env vars only through `CONFIG` (`src/constants/config.ts`), never `process.env`.
-- User-facing strings live only in `constants/messages.ts` (`ERROR_MESSAGES`, `DISPLAY_MESSAGES`).
+- Every user-facing string (titles, tab labels, field labels, button and link text, fallbacks, errors) lives in `MESSAGES` in `constants/messages.ts`, grouped by feature. Table features are keyed by `TableName`, so generic components read `MESSAGES[table]`. Features use only the sub-keys documented at the top of that file, in that order; strings shared across features go under `common`. A screen has one `titles` entry, used for both its Stack header and its on-screen heading; details headings come from `common.detailsHeading`.
 - Build query keys with `lib/query-keys.ts`, never inline. User-scoped tables include `userId` in the key.
 - `services/api` functions catch and rethrow `new Error(getErrorMessage(e))`; the UI shows only `error.message`.
-- `[id].tsx` screens throw `ERROR_MESSAGES.INVALID_ROUTE_PARAM` for a non-string `id`; user-scoped screens throw `ERROR_MESSAGES.AUTH_ERROR` with no user.
+- `[id].tsx` screens throw `MESSAGES.common.errors.invalidRouteParam` for a non-string `id`; user-scoped screens throw `MESSAGES.auth.errors.authError` with no user.
 - Optional columns are typed `T | null`, never empty strings.
 
 ## Data layer
 
-The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id, `userScoped` flag, `listSelect` and `detailsSelect` fields, `label` and `listHref` (for the details screen's "View all" link) and row mappers (`listItem`, `details`). The generic `List` and `Details` components and the `services/api` read functions are generic over `TableName` and read everything table-specific from it.
+The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id, `userScoped` flag, `listSelect` and `detailsSelect` fields, `viewAllHref` (for the details screen's "View all" link, whose text is `MESSAGES[table].links.viewAll`) and row mappers (`listItem`, `details`). The generic `List` and `Details` components and the `services/api` read functions are generic over `TableName` and read everything table-specific from it.
 
 `birds`, `birdFamilies`, `birdOrders` and `sightings` are wired in. To add a table: env var in `CONFIG` (plus a test value in `src/test/env.ts` and `.env.example`) → row model and `RowFor` entry in `types/db.ts` → `TABLES` entry (tsc fails until every `TableName` has one).
 
@@ -45,10 +45,11 @@ The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id,
 
 ## Testing
 
-- Suites live in `src/__tests__/` mirroring `src/`. Helpers go in `src/test/`, since every file under `__tests__/` runs as a suite.
-- `react-native-appwrite` is mocked globally in `src/test/setup.ts`. The real SDK can't be loaded with `requireActual` (ESM-only `mqtt`), so add a fake there when using a new SDK helper.
+- Suites live in `src/__tests__/` mirroring `src/`, except screen tests, which go in `src/__tests__/screens/` (not `app/`). Helpers go in `src/test/`, since every file under `__tests__/` runs as a suite.
+- `react-native-appwrite` is mocked globally in `src/test/setup.ts`. The real SDK can't be loaded with `requireActual` (ESM-only `mqtt`), so add a fake there when using a new SDK helper. The same file mocks `uniwind` and replaces `console.error` with `jest.fn()`, so React errors don't print; spy on it to debug.
 - Don't mock TanStack Query. Render with `renderWithClient` (or `createQueryWrapper` for `renderRouter`) and control data by mocking `services/api` modules. Mock `useAuth` for auth-dependent components.
 - RNTL v14: `await render(...)`.
+- Assert UI text with `MESSAGES` values, not hardcoded copy (details headings: `MESSAGES.common.detailsHeading(title, fixture.commonName)`).
 - New row fixtures spread `DEFAULT_APPWRITE_ROW` (`src/test/fixtures.ts`); edge-case rows go in `src/test/mocks.ts`.
 
 ## Known issues

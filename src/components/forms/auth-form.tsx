@@ -6,6 +6,7 @@ import type z from "zod";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
+import { MESSAGES } from "@/constants/messages";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthSchema } from "@/services/validation/auth";
 import type { UserAuthInputs } from "@/types/forms";
@@ -51,7 +52,7 @@ export default function AuthForm({ isLogin }: Props) {
 						value={value}
 						disabled={isLoading}
 						keyboardType="email-address"
-						label="email"
+						label={MESSAGES.auth.fields.email}
 						testId="email-validation-alert"
 						validationError={errors.email?.message}
 					/>
@@ -67,7 +68,7 @@ export default function AuthForm({ isLogin }: Props) {
 						onChangeText={onChange}
 						value={value}
 						disabled={isLoading}
-						label="password"
+						label={MESSAGES.auth.fields.password}
 						secure
 						testId="password-validation-alert"
 						validationError={errors.password?.message}
@@ -78,7 +79,11 @@ export default function AuthForm({ isLogin }: Props) {
 
 			<ThemedButton
 				disabled={isLoading}
-				label={isLoading ? `Submitting...` : `Submit`}
+				label={
+					isLoading
+						? MESSAGES.common.actions.submitting
+						: MESSAGES.common.actions.submit
+				}
 				onPress={handleSubmit(onSubmit)}
 			/>
 		</View>

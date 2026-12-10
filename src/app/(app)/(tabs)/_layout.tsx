@@ -2,6 +2,7 @@ import FontAwesome from "@expo/vector-icons/FontAwesome";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Tabs } from "expo-router";
+import { MESSAGES } from "@/constants/messages";
 
 export default function TabsLayout() {
 	return (
@@ -19,7 +20,7 @@ export default function TabsLayout() {
 			<Tabs.Screen
 				name="new-sighting"
 				options={{
-					title: "New Sighting",
+					title: MESSAGES.sightings.tabs.new,
 					tabBarIcon: ({ color, size }) => (
 						<Ionicons color={String(color)} size={size} name="binoculars" />
 					),
@@ -32,7 +33,7 @@ export default function TabsLayout() {
 					tabBarIcon: ({ color, size }) => (
 						<FontAwesome color={String(color)} size={size} name="book" />
 					),
-					title: "Sightings",
+					title: MESSAGES.sightings.tabs.index,
 				}}
 			/>
 
@@ -46,7 +47,7 @@ export default function TabsLayout() {
 							name="bird"
 						/>
 					),
-					title: "Birds",
+					title: MESSAGES.birds.tabs.index,
 				}}
 			/>
 
@@ -60,7 +61,7 @@ export default function TabsLayout() {
 							name="account-circle"
 						/>
 					),
-					title: "Account",
+					title: MESSAGES.account.tabs.index,
 				}}
 			/>
 		</Tabs>

@@ -2,6 +2,7 @@ import { screen, userEvent } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/build/testing-library/index.js";
 import BirdOrdersScreen from "@/app/(app)/(tabs)/birds/orders";
 import BirdOrderDetailsScreen from "@/app/(app)/(tabs)/birds/orders/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_ORDER_ACCIPITRIFORMES } from "@/test/fixtures";
@@ -26,7 +27,9 @@ describe("BirdOrdersScreen", () => {
 
 		const { findByText } = await renderWithClient(<BirdOrdersScreen />);
 
-		expect(await findByText(/bird orders/i)).toBeOnTheScreen();
+		expect(
+			await findByText(MESSAGES.birdOrders.titles.index),
+		).toBeOnTheScreen();
 	});
 
 	test("pressing an item navigates to correct bird order details screen", async () => {
@@ -50,6 +53,13 @@ describe("BirdOrdersScreen", () => {
 		expect(screen).toHavePathname(
 			`/birds/orders/${BIRD_ORDER_ACCIPITRIFORMES.$id}`,
 		);
-		expect(screen.getByText(/bird order details/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdOrders.titles.details,
+					BIRD_ORDER_ACCIPITRIFORMES.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 });

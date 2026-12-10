@@ -1,6 +1,6 @@
 import { AppwriteException, Query } from "react-native-appwrite";
 import { CONFIG } from "@/constants/config";
-import { ERROR_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { tablesDB } from "@/lib/appwrite";
 import { getDetailsData } from "@/services/api/details";
 import {
@@ -90,19 +90,19 @@ describe("getDetailsData", () => {
 
 		await expect(
 			getDetailsData({ table: "birds", rowId: BIRD_GREEN_HERON.$id }),
-		).rejects.toThrow(ERROR_MESSAGES.FETCH_FAILED);
+		).rejects.toThrow(MESSAGES.common.errors.fetchFailed);
 	});
 
 	test.each([
 		{
 			type: "general_unauthorized_scope",
 			code: 401,
-			msg: ERROR_MESSAGES.UNAUTHORIZED,
+			msg: MESSAGES.auth.errors.unauthorized,
 		},
 		{
 			type: "some_other_type",
 			code: 400,
-			msg: ERROR_MESSAGES.APPWRITE_UNEXPECTED,
+			msg: MESSAGES.common.errors.appwriteUnexpected,
 		},
 	])("$type error throws with correct message", async ({ type, code, msg }) => {
 		mockGetRow.mockRejectedValueOnce(new AppwriteException("xxx", code, type));

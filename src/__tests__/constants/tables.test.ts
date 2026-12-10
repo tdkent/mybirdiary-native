@@ -1,4 +1,4 @@
-import { DISPLAY_MESSAGES } from "@/constants/messages";
+import { MESSAGES } from "@/constants/messages";
 import { TABLES } from "@/constants/tables";
 import {
 	BIRD_DESCRIPTION_LIST,
@@ -30,7 +30,10 @@ describe("Tables constant", () => {
 				TABLES.birds.details(BIRD_GREEN_HERON);
 
 			expect(headingText).toEqual(
-				`Bird Details: ${BIRD_GREEN_HERON.commonName}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birds.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
 			);
 			expect(descriptionList).toStrictEqual(BIRD_DESCRIPTION_LIST);
 		});
@@ -53,7 +56,10 @@ describe("Tables constant", () => {
 				TABLES.birdFamilies.details(BIRD_FAMILY_ARDEIDAE);
 
 			expect(headingText).toEqual(
-				`Bird Family Details: ${BIRD_FAMILY_ARDEIDAE.commonName}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdFamilies.titles.details,
+					BIRD_FAMILY_ARDEIDAE.commonName,
+				),
 			);
 			expect(descriptionList).toStrictEqual(BIRD_FAMILY_DESCRIPTION_LIST);
 		});
@@ -78,7 +84,10 @@ describe("Tables constant", () => {
 			);
 
 			expect(headingText).toEqual(
-				`Bird Order Details: ${BIRD_ORDER_PELECANIFORMES.commonName}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdOrders.titles.details,
+					BIRD_ORDER_PELECANIFORMES.commonName,
+				),
 			);
 			expect(descriptionList).toStrictEqual(BIRD_ORDER_DESCRIPTION_LIST);
 		});
@@ -100,11 +109,20 @@ describe("Tables constant", () => {
 				TABLES.sightings.details(SIGHTING_GREEN_HERON);
 
 			expect(headingText).toEqual(
-				`Sighting Details: ${SIGHTING_GREEN_HERON.bird?.commonName}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.sightings.titles.details,
+					BIRD_GREEN_HERON.commonName,
+				),
 			);
 			expect(descriptionList).toStrictEqual([
-				{ label: "Species", details: SIGHTING_GREEN_HERON.bird?.commonName },
-				{ label: "Notes", details: SIGHTING_GREEN_HERON.notes },
+				{
+					label: MESSAGES.common.fields.species,
+					details: SIGHTING_GREEN_HERON.bird?.commonName,
+				},
+				{
+					label: MESSAGES.common.fields.notes,
+					details: SIGHTING_GREEN_HERON.notes,
+				},
 			]);
 		});
 
@@ -113,7 +131,7 @@ describe("Tables constant", () => {
 				MOCK_SIGHTING_ROW_WITH_NULL_BIRD,
 			);
 
-			expect(label).toEqual(DISPLAY_MESSAGES.UNKNOWN_BIRD);
+			expect(label).toEqual(MESSAGES.sightings.empty.bird);
 		});
 
 		test("sighting details with null bird relation shows alternate text", () => {
@@ -122,12 +140,18 @@ describe("Tables constant", () => {
 			);
 
 			expect(headingText).toEqual(
-				`Sighting Details: ${DISPLAY_MESSAGES.UNKNOWN_BIRD}`,
+				MESSAGES.common.detailsHeading(
+					MESSAGES.sightings.titles.details,
+					MESSAGES.sightings.empty.bird,
+				),
 			);
 			expect(descriptionList).toStrictEqual([
-				{ label: "Species", details: DISPLAY_MESSAGES.UNKNOWN_BIRD },
 				{
-					label: "Notes",
+					label: MESSAGES.common.fields.species,
+					details: MESSAGES.sightings.empty.bird,
+				},
+				{
+					label: MESSAGES.common.fields.notes,
 					details: MOCK_SIGHTING_ROW_WITH_NULL_BIRD.notes,
 				},
 			]);
@@ -140,10 +164,13 @@ describe("Tables constant", () => {
 
 			expect(descriptionList).toStrictEqual([
 				{
-					label: "Species",
+					label: MESSAGES.common.fields.species,
 					details: BIRD_GREEN_HERON.commonName,
 				},
-				{ label: "Notes", details: DISPLAY_MESSAGES.NO_NOTE },
+				{
+					label: MESSAGES.common.fields.notes,
+					details: MESSAGES.sightings.empty.notes,
+				},
 			]);
 		});
 	});

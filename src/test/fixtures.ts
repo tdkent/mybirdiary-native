@@ -1,4 +1,5 @@
 import type { Models } from "react-native-appwrite";
+import { MESSAGES } from "@/constants/messages";
 import type { Bird, BirdFamily, BirdOrder, Sighting } from "@/types/db";
 import type { DescriptionListItem } from "@/types/ui";
 
@@ -104,19 +105,19 @@ export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 
 export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{
-		label: "Common Name",
+		label: MESSAGES.common.fields.commonName,
 		details: BIRD_GREEN_HERON.commonName,
 	},
 	{
-		label: "Scientific Name",
+		label: MESSAGES.common.fields.scientificName,
 		details: BIRD_GREEN_HERON.scientificName,
 	},
 	{
-		label: "Description",
+		label: MESSAGES.common.fields.description,
 		details: BIRD_GREEN_HERON.description,
 	},
 	{
-		label: "Family",
+		label: MESSAGES.common.fields.family,
 		details: BIRD_GREEN_HERON.birdFamily.commonName,
 		href: {
 			pathname: "/birds/families/[id]",
@@ -124,7 +125,7 @@ export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 		},
 	},
 	{
-		label: "Order",
+		label: MESSAGES.common.fields.order,
 		details: BIRD_GREEN_HERON.birdFamily.birdOrder.commonName,
 		href: {
 			pathname: "/birds/orders/[id]",
@@ -135,19 +136,19 @@ export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 
 export const BIRD_FAMILY_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{
-		label: "Common Name",
+		label: MESSAGES.common.fields.commonName,
 		details: BIRD_FAMILY_ARDEIDAE.commonName,
 	},
 	{
-		label: "Scientific Name",
+		label: MESSAGES.common.fields.scientificName,
 		details: BIRD_FAMILY_ARDEIDAE.scientificName,
 	},
 	{
-		label: "Description",
+		label: MESSAGES.common.fields.description,
 		details: BIRD_FAMILY_ARDEIDAE.description,
 	},
 	{
-		label: "Order",
+		label: MESSAGES.common.fields.order,
 		details: BIRD_FAMILY_ARDEIDAE.birdOrder.commonName,
 		href: {
 			pathname: "/birds/orders/[id]",
@@ -158,15 +159,15 @@ export const BIRD_FAMILY_DESCRIPTION_LIST: DescriptionListItem[] = [
 
 export const BIRD_ORDER_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{
-		label: "Common Name",
+		label: MESSAGES.common.fields.commonName,
 		details: BIRD_ORDER_PELECANIFORMES.commonName,
 	},
 	{
-		label: "Scientific Name",
+		label: MESSAGES.common.fields.scientificName,
 		details: BIRD_ORDER_PELECANIFORMES.scientificName,
 	},
 	{
-		label: "Description",
+		label: MESSAGES.common.fields.description,
 		details: BIRD_ORDER_PELECANIFORMES.description,
 	},
 ];

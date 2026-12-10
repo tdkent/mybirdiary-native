@@ -2,6 +2,7 @@ import { screen, userEvent } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/build/testing-library/index.js";
 import BirdFamiliesScreen from "@/app/(app)/(tabs)/birds/families";
 import BirdFamilyDetailsScreen from "@/app/(app)/(tabs)/birds/families/[id]";
+import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_FAMILY_ARDEIDAE } from "@/test/fixtures";
@@ -32,7 +33,14 @@ describe("BirdFamilyDetailsScreen", () => {
 
 		await renderBirdFamilyDetails();
 
-		expect(await screen.findByText(/bird family details/i)).toBeOnTheScreen();
+		expect(
+			await screen.findByText(
+				MESSAGES.common.detailsHeading(
+					MESSAGES.birdFamilies.titles.details,
+					BIRD_FAMILY_ARDEIDAE.commonName,
+				),
+			),
+		).toBeOnTheScreen();
 	});
 
 	test("pressing families link navigates to the families list page", async () => {
@@ -42,13 +50,15 @@ describe("BirdFamilyDetailsScreen", () => {
 		await renderBirdFamilyDetails();
 
 		const familiesLink = await screen.findByRole("link", {
-			name: "View all families",
+			name: MESSAGES.birdFamilies.links.viewAll,
 		});
 
 		const user = userEvent.setup();
 		await user.press(familiesLink);
 
 		expect(screen).toHavePathname(`/birds/families`);
-		expect(screen.getByText(/bird families/i)).toBeOnTheScreen();
+		expect(
+			screen.getByText(MESSAGES.birdFamilies.titles.index),
+		).toBeOnTheScreen();
 	});
 });
