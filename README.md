@@ -376,15 +376,15 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 
 ### Where tests live
 
-| Folder                      | What it covers                                                                                 |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`                                         |
-| `src/__tests__/constants/`  | `TABLES` row mappers                                                                           |
-| `src/__tests__/context/`    | Auth context                                                                                   |
-| `src/__tests__/lib/`        | Query key factory                                                                              |
-| `src/__tests__/screens/`    | Each route screen                                                                              |
-| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping  |
-| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks |
+| Folder                      | What it covers                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`, `GoBackButton`, root navigator error boundary |
+| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                  |
+| `src/__tests__/context/`    | Auth context                                                                                          |
+| `src/__tests__/lib/`        | Query key factory                                                                                     |
+| `src/__tests__/screens/`    | Each route screen                                                                                     |
+| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping         |
+| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks        |
 
 `src/test/` holds:
 
@@ -445,15 +445,18 @@ assets/
 data/                    seed CSVs for Appwrite import (gitignored)
 src/
 ├── app/                 Expo Router screens and layouts
+│   ├── index.tsx        redirects to login or the app by auth state
+│   ├── +not-found.tsx   unmatched routes
 │   ├── (auth)/          login and register, logged-out only
 │   └── (app)/(tabs)/    protected tabs: new-sighting, sightings, birds, account
 │       └── birds/       bird list and details, plus families/ and orders/ list and details
 ├── components/
+│   ├── common/          GoBackButton
 │   ├── details/         generic Details, DescriptionList
 │   ├── forms/           auth-form, sighting-form
 │   ├── list/            generic List and ListItem
-│   ├── navigators/      root-navigator with Stack.Protected
-│   └── ui/              themed primitives
+│   ├── navigators/      root-navigator with Stack.Protected and the screen error boundary
+│   └── ui/              themed primitives, splash, ScreenErrorBoundary
 ├── constants/           config, licenses, messages, navigation, tables, validation
 ├── context/             auth context
 ├── hooks/               use-auth
@@ -461,8 +464,9 @@ src/
 ├── services/
 │   ├── api/             Appwrite auth, list, details, mutate
 │   ├── errors/          Appwrite error to message
-│   └── validation/      Yup schemas
+│   └── validation/      Zod schemas
 ├── types/               db, forms, ui
+├── utils/               date helpers
 ├── __tests__/           Jest tests
 └── test/                Jest env and setup, test QueryClient, fixtures, mocks
 ```
