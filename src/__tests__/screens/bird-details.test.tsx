@@ -33,6 +33,17 @@ const renderBirdDetailsAndBirdList = () =>
 		},
 	);
 
+const renderBirdDetailsInvalidParam = () =>
+	renderRouter(
+		{
+			"birds/[id]": BirdDetailsScreen,
+		},
+		{
+			initialUrl: `/birds/abc`,
+			wrapper: createQueryWrapper(createTestQueryClient()),
+		},
+	);
+
 const renderBirdDetailAndFamilyDetails = () =>
 	renderRouter(
 		{
@@ -70,6 +81,14 @@ describe("BirdDetailsScreen", () => {
 					BIRD_GREEN_HERON.commonName,
 				),
 			),
+		).toBeOnTheScreen();
+	});
+
+	test("displays not found error if id is invalid", async () => {
+		await renderBirdDetailsInvalidParam();
+
+		expect(
+			await screen.findByText(MESSAGES.common.errors.rowNotFound),
 		).toBeOnTheScreen();
 	});
 

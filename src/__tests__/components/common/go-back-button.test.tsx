@@ -3,16 +3,20 @@ import GoBackButton from "@/components/common/go-back-button";
 import { MESSAGES } from "@/constants/messages";
 
 const mockBack = jest.fn();
-const mockCanGoBack = jest.fn<boolean, []>();
+const mockUseCanGoBack = jest.fn<boolean, []>();
 
-jest.mock("expo-router", () => ({
-	...jest.requireActual("expo-router"),
-	useRouter: () => ({ back: mockBack, canGoBack: mockCanGoBack }),
-}));
+jest.mock("expo-router", () => {
+	const actual = jest.requireActual("expo-router");
+	return {
+		...actual,
+		router: { ...actual.router, back: () => mockBack() },
+		useCanGoBack: () => mockUseCanGoBack(),
+	};
+});
 
-/** Render the button with `router.canGoBack()` returning `canGoBack`. */
+/** Render the button with `useCanGoBack()` returning `canGoBack`. */
 const renderGoBackButton = (canGoBack: boolean) => {
-	mockCanGoBack.mockReturnValue(canGoBack);
+	mockUseCanGoBack.mockReturnValue(canGoBack);
 	return render(<GoBackButton />);
 };
 
@@ -43,10 +47,10 @@ describe("GoBackButton", () => {
 	test("shows the go home link when the router cannot go back", async () => {
 		const { findByRole } = await renderGoBackButton(false);
 
-		const backButton = await findByRole("link", {
+		const homeLink = await findByRole("link", {
 			name: MESSAGES.common.actions.home,
 		});
 
-		expect(backButton).toBeOnTheScreen();
+		expect(homeLink).toBeOnTheScreen();
 	});
 });

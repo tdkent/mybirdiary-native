@@ -1,17 +1,24 @@
 import { useLocalSearchParams } from "expo-router";
 import Details from "@/components/details/details";
+import NotFound from "@/components/details/not-found";
 import ThemedSafeView from "@/components/ui/themed-safe-view";
-import { MESSAGES } from "@/constants/messages";
+import { validateRouteParams } from "@/lib/validate-route-param";
+import type { TableName } from "@/types/db";
 
 export default function BirdOrderDetailsScreen() {
 	const { id } = useLocalSearchParams();
 
-	if (typeof id !== "string")
-		throw new Error(MESSAGES.common.errors.invalidRouteParam);
+	const table: TableName = "birdOrders";
+
+	const validatedId = validateRouteParams({ id, table });
 
 	return (
 		<ThemedSafeView>
-			<Details table="birdOrders" rowId={id} />
+			{validatedId ? (
+				<Details table={table} rowId={validatedId} />
+			) : (
+				<NotFound />
+			)}
 		</ThemedSafeView>
 	);
 }

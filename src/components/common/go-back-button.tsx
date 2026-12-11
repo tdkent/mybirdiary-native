@@ -1,14 +1,14 @@
-import { useRouter } from "expo-router";
+import { router, useCanGoBack } from "expo-router";
 import { View } from "react-native";
 import ThemedButton from "@/components/ui/themed-button";
 import { MESSAGES } from "@/constants/messages";
 
 export default function GoBackButton() {
-	const router = useRouter();
+	const canGoBack = useCanGoBack();
 
 	return (
 		<View>
-			{router.canGoBack() ? (
+			{canGoBack ? (
 				<ThemedButton
 					label={MESSAGES.common.actions.back}
 					onPress={() => router.back()}

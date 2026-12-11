@@ -27,6 +27,17 @@ const renderBirdOrderDetails = () =>
 		},
 	);
 
+const renderBirdFamilyDetailsInvalidParam = () =>
+	renderRouter(
+		{
+			"birds/orders/[id]": BirdOrderDetailsScreen,
+		},
+		{
+			initialUrl: `/birds/orders/abc`,
+			wrapper: createQueryWrapper(createTestQueryClient()),
+		},
+	);
+
 describe("BirdOrderDetailsScreen", () => {
 	test("displays the expected screen heading", async () => {
 		mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
@@ -40,6 +51,14 @@ describe("BirdOrderDetailsScreen", () => {
 					BIRD_ORDER_ACCIPITRIFORMES.commonName,
 				),
 			),
+		).toBeOnTheScreen();
+	});
+
+	test("displays not found error if id is invalid", async () => {
+		await renderBirdFamilyDetailsInvalidParam();
+
+		expect(
+			await screen.findByText(MESSAGES.common.errors.rowNotFound),
 		).toBeOnTheScreen();
 	});
 

@@ -38,7 +38,7 @@ export const MESSAGES = {
 			appwriteUnexpected: "A server error occurred.",
 			fetchFailed:
 				"Unable to reach the server. Please check your connection or try again in a moment.",
-			invalidRouteParam: "Invalid route param",
+			rowNotFound: "That resource doesn't exist",
 			unknown: "An unknown exception occurred.",
 		},
 		loading: "Loading...",
@@ -158,6 +158,7 @@ export const MESSAGES = {
 export const APPWRITE_ERROR_MESSAGES = {
 	general_argument_invalid: MESSAGES.auth.errors.invalidCredentials,
 	general_unauthorized_scope: MESSAGES.auth.errors.unauthorized,
+	row_not_found: MESSAGES.common.errors.rowNotFound,
 	user_already_exists: MESSAGES.auth.errors.alreadyRegistered,
 	user_invalid_credentials: MESSAGES.auth.errors.incorrectCredentials,
 } as const;
