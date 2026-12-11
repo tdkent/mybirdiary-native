@@ -9,4 +9,5 @@ export const CONFIG = {
 		.EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID as string,
 	BIRD_ORDERS_TABLE_ID: process.env.EXPO_PUBLIC_BIRD_ORDERS_TABLE_ID as string,
 	SIGHTINGS_TABLE_ID: process.env.EXPO_PUBLIC_SIGHTINGS_TABLE_ID as string,
+	CDN_URL: process.env.EXPO_PUBLIC_CDN_URL as string,
 } as const;

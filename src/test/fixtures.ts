@@ -1,6 +1,12 @@
 import type { Models } from "react-native-appwrite";
 import { MESSAGES } from "@/constants/messages";
-import type { Bird, BirdFamily, BirdOrder, Sighting } from "@/types/db";
+import type {
+	Bird,
+	BirdFamily,
+	BirdImage,
+	BirdOrder,
+	Sighting,
+} from "@/types/db";
 import type { DescriptionListItem } from "@/types/ui";
 
 /* ── Auth ──────────────────────────────────────────── */
@@ -79,7 +85,7 @@ export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 	birdOrder: BIRD_ORDER_ACCIPITRIFORMES,
 });
 
-export const BIRD_GREEN_HERON: Bird = Object.freeze({
+const BIRD_GREEN_HERON_BASE: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
 	$id: "04fc526f-b3b0-4d45-a22a-c08eae3c63ff",
 	commonName: "Green Heron",
@@ -89,6 +95,23 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 		"A small heron with a glossy greenish-black cap and iridescent greenish back. It lives around wetlands, ponds, lakes, and canals in North and Central America.",
 	birdFamily: BIRD_FAMILY_ARDEIDAE,
 	birdImages: [],
+});
+
+export const BIRD_GREEN_HERON_IMG: BirdImage = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "b44bb8d8-ca2d-5423-818d-97b8bc8a302b",
+	author: "Peter Gabriel",
+	authorOriginal: "Peter Gabriel",
+	license: "cc-by-sa-4.0",
+	variant: "Adult",
+	imageKey: "",
+	isPrimary: true,
+	bird: BIRD_GREEN_HERON_BASE,
+});
+
+export const BIRD_GREEN_HERON: Bird = Object.freeze({
+	...BIRD_GREEN_HERON_BASE,
+	birdImages: [BIRD_GREEN_HERON_IMG],
 });
 
 export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({

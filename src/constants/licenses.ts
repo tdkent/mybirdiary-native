@@ -39,10 +39,6 @@ export const LICENSES = {
 		label: "CC BY 3.0 US",
 		href: "https://creativecommons.org/licenses/by/3.0/us/deed.en",
 	},
-	"gfdl-1.2": {
-		label: "GFDL 1.2",
-		href: "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-	},
 	cc0: {
 		label: "CC0",
 		href: "https://creativecommons.org/publicdomain/zero/1.0",
@@ -54,3 +50,8 @@ export const LICENSES = {
 } as const;
 
 export type ImageLicense = keyof typeof LICENSES;
+
+/** Check if `license` string is a key of LICENSES. */
+export function isImageLicense(value: string): value is ImageLicense {
+	return Object.hasOwn(LICENSES, value);
+}

@@ -26,7 +26,14 @@ describe("getDetailsData", () => {
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRDS_TABLE_ID,
 			rowId: BIRD_GREEN_HERON.$id,
-			queries: [Query.select(["*", "birdFamily.*", "birdFamily.birdOrder.*"])],
+			queries: [
+				Query.select([
+					"*",
+					"birdFamily.*",
+					"birdFamily.birdOrder.*",
+					"birdImages.*",
+				]),
+			],
 		});
 		expect(result).toEqual(BIRD_GREEN_HERON);
 	});

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "expo-router";
-import React from "react";
+import { View } from "react-native";
+import BirdImage from "@/components/common/bird-image";
 import DescriptionList from "@/components/details/description-list";
 import ThemedText from "@/components/ui/themed-text";
 import { MESSAGES } from "@/constants/messages";
@@ -37,17 +38,24 @@ export default function Details<T extends TableName>({
 	}
 
 	const { viewAllHref, details } = TABLES[table];
-	const { headingText, descriptionList } = details(data);
+	const { headingText, descriptionList, images } = details(data);
 
 	return (
-		<React.Fragment>
+		<View className="flex gap-4">
 			<ThemedText variant="heading">{headingText}</ThemedText>
+
+			{images?.primary && (
+				<BirdImage
+					birdImg={images.primary}
+					accessibilityLabel={images.accessibilityLabel}
+				/>
+			)}
 
 			<Link dismissTo href={viewAllHref}>
 				<ThemedText>{MESSAGES[table].links.viewAll}</ThemedText>
 			</Link>
 
 			<DescriptionList descriptionList={descriptionList} />
-		</React.Fragment>
+		</View>
 	);
 }
