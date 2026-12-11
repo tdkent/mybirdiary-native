@@ -37,11 +37,9 @@ export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 
 /* ── Birds ──────────────────────────────────────────── */
 
-const TEST_UUID = "a87f2a77-e065-4be1-9aea-7a20c2b8da6c";
-
 export const BIRD_ORDER_ACCIPITRIFORMES: BirdOrder = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "a456dfe5-9808-4dc6-827e-19f834dd1f0e",
 	commonName: "Hawks, Kites, Eagles, and Allies",
 	scientificName: "Accipitriformes",
 	description:
@@ -51,7 +49,7 @@ export const BIRD_ORDER_ACCIPITRIFORMES: BirdOrder = Object.freeze({
 
 export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "7f9c80b2-4992-46b3-9a63-4464cfcffd21",
 	commonName: "Pelicans, Herons, Ibises, and Allies",
 	scientificName: "Pelecaniformes",
 	description:
@@ -61,7 +59,7 @@ export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 
 export const BIRD_FAMILY_ARDEIDAE: BirdFamily = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "0727e282-0a51-459b-b253-3eee78145833",
 	commonName: "Herons, Egrets, and Bitterns",
 	scientificName: "Ardeidae",
 	description:
@@ -72,7 +70,7 @@ export const BIRD_FAMILY_ARDEIDAE: BirdFamily = Object.freeze({
 
 export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "99fdcbce-3d18-46f2-b072-b6bb1bc4233a",
 	commonName: "Hawks, Eagles, and Kites",
 	scientificName: "Accipitridae",
 	description:
@@ -83,7 +81,7 @@ export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 
 export const BIRD_GREEN_HERON: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "04fc526f-b3b0-4d45-a22a-c08eae3c63ff",
 	commonName: "Green Heron",
 	searchName: "green heron",
 	scientificName: "Butorides virescens",
@@ -95,7 +93,7 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 
 export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: TEST_UUID,
+	$id: "0176a2ea-645b-44eb-bb2d-2280e48814bf",
 	commonName: "Great Blue Heron",
 	searchName: "great blue heron",
 	scientificName: "Ardea herodias",
@@ -177,6 +175,7 @@ export const BIRD_ORDER_DESCRIPTION_LIST: DescriptionListItem[] = [
 /* ── Sightings ──────────────────────────────────────────── */
 export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
+	$id: "6b1ba839002251a74647",
 	date: "2026-11-01T00:00:00.000+00:00",
 	notes: "Fishing near a stream",
 	bird: BIRD_GREEN_HERON,
@@ -184,6 +183,7 @@ export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 
 export const SIGHTING_GREAT_BLUE_HERON: Sighting = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
+	$id: "6b1ba83a00225a14b63c",
 	date: "2026-11-02T00:00:00.000+00:00",
 	notes: "Wading in water looking for fish",
 	bird: BIRD_GREAT_BLUE_HERON,

@@ -28,7 +28,7 @@ Open PRs with the `open-pr` skill. The user watches CI and merges with `gh`, so 
 - Every user-facing string (titles, tab labels, field labels, button and link text, fallbacks, errors) lives in `MESSAGES` in `constants/messages.ts`, grouped by feature. Table features are keyed by `TableName`, so generic components read `MESSAGES[table]`. Features use only the sub-keys documented at the top of that file, in that order; strings shared across features go under `common`. A screen has one `titles` entry, used for both its Stack header and its on-screen heading; details headings come from `common.detailsHeading`.
 - Build query keys with `lib/query-keys.ts`, never inline. User-scoped tables include `userId` in the key.
 - `services/api` functions catch and rethrow `new Error(getErrorMessage(e))`; the UI shows only `error.message`.
-- `[id].tsx` screens throw `MESSAGES.common.errors.invalidRouteParam` for a non-string `id`; user-scoped screens throw `MESSAGES.auth.errors.authError` with no user.
+- `[id].tsx` screens check `id` with `validateRouteParams` (`lib/validate-route-param.ts`) and render `<NotFound />` instead of `Details` when it returns `null`. Seeded tables take v4 UUIDs, and `sightings` takes the 20-char lowercase hex IDs that `ID.unique()` makes. User-scoped screens get the user from `useUser()`, which throws `MESSAGES.auth.errors.authError` when there is none.
 - Render errors in any screen are caught by `ScreenErrorBoundary` (`components/ui/screen-error-boundary.tsx`), set once on the root Stack via `unstable_screenErrorBoundary` in `components/navigators/root-navigator.tsx`. Don't export a per-route `ErrorBoundary` unless a screen needs a different fallback. In dev, LogBox covers the fallback until dismissed; release builds show it directly.
 - Optional columns are typed `T | null`, never empty strings.
 
@@ -50,7 +50,7 @@ The app is table-driven: `TABLES` (`constants/tables.ts`) holds each table's id,
 - `react-native-appwrite` is mocked globally in `src/test/setup.ts`. The real SDK can't be loaded with `requireActual` (ESM-only `mqtt`), so add a fake there when using a new SDK helper. The same file mocks `uniwind` and replaces `console.error` with `jest.fn()`, so React errors don't print; spy on it to debug. It also runs `jest.clearAllMocks()` before every test, so suites don't need their own.
 - Don't mock TanStack Query. Render with `renderWithClient` (or `createQueryWrapper` for `renderRouter`) and control data by mocking `services/api` modules. Mock `useAuth` for auth-dependent components.
 - RNTL v14: `await render(...)`.
-- Under `renderRouter`, `router.canGoBack()` returns `false` on a pushed screen's first render (it's `true` on device). Test back-navigation logic by mocking `useRouter` (see `go-back-button.test.tsx`). Typed routes also mean `renderRouter` links must use real app hrefs.
+- Under `renderRouter`, `router.canGoBack()` returns `false` on a pushed screen's first render (it's `true` on device). Read back-navigation state with the `useCanGoBack()` hook, which is correct there. To unit test both branches, mock `useCanGoBack` (see `go-back-button.test.tsx`). Typed routes also mean `renderRouter` links must use real app hrefs.
 - Assert UI text with `MESSAGES` values, not hardcoded copy (details headings: `MESSAGES.common.detailsHeading(title, fixture.commonName)`).
 - New row fixtures spread `DEFAULT_APPWRITE_ROW` (`src/test/fixtures.ts`); edge-case rows go in `src/test/mocks.ts`.
 

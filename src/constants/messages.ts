@@ -38,7 +38,6 @@ export const MESSAGES = {
 			appwriteUnexpected: "A server error occurred.",
 			fetchFailed:
 				"Unable to reach the server. Please check your connection or try again in a moment.",
-			invalidRouteParam: "Invalid route param",
 			rowNotFound: "That resource doesn't exist",
 			unknown: "An unknown exception occurred.",
 		},
@@ -95,7 +94,6 @@ export const MESSAGES = {
 			invalidDate: "Invalid date range.",
 			nameRequired: "Name is required.",
 			notesTooLong: "Note must be less than 150 characters.",
-			notFound: "That sighting does not exist",
 		},
 	},
 	birds: {
@@ -109,9 +107,6 @@ export const MESSAGES = {
 		links: {
 			viewAll: "View all birds",
 		},
-		errors: {
-			notFound: "That family does not exist",
-		},
 	},
 	birdFamilies: {
 		titles: {
@@ -121,9 +116,6 @@ export const MESSAGES = {
 		links: {
 			viewAll: "View all families",
 		},
-		errors: {
-			notFound: "That family does not exist",
-		},
 	},
 	birdOrders: {
 		titles: {
@@ -132,9 +124,6 @@ export const MESSAGES = {
 		},
 		links: {
 			viewAll: "View all orders",
-		},
-		errors: {
-			notFound: "That family does not exist",
 		},
 	},
 	account: {
