@@ -32,6 +32,17 @@ const renderSightingDetails = () =>
 		},
 	);
 
+const renderSightingDetailsInvalidParam = () =>
+	renderRouter(
+		{
+			"sightings/[id]": SightingDetailsScreen,
+		},
+		{
+			initialUrl: `/sightings/abc`,
+			wrapper: createQueryWrapper(createTestQueryClient()),
+		},
+	);
+
 describe("SightingDetailsScreen", () => {
 	test("displays the expected screen heading", async () => {
 		jest.mocked(getDetailsData).mockResolvedValue(SIGHTING_GREEN_HERON);
@@ -45,6 +56,14 @@ describe("SightingDetailsScreen", () => {
 					BIRD_GREEN_HERON.commonName,
 				),
 			),
+		).toBeOnTheScreen();
+	});
+
+	test("displays not found error if id is invalid", async () => {
+		await renderSightingDetailsInvalidParam();
+
+		expect(
+			await screen.findByText(MESSAGES.common.errors.rowNotFound),
 		).toBeOnTheScreen();
 	});
 

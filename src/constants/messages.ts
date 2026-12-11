@@ -39,6 +39,7 @@ export const MESSAGES = {
 			fetchFailed:
 				"Unable to reach the server. Please check your connection or try again in a moment.",
 			invalidRouteParam: "Invalid route param",
+			rowNotFound: "That resource doesn't exist",
 			unknown: "An unknown exception occurred.",
 		},
 		loading: "Loading...",
@@ -94,6 +95,7 @@ export const MESSAGES = {
 			invalidDate: "Invalid date range.",
 			nameRequired: "Name is required.",
 			notesTooLong: "Note must be less than 150 characters.",
+			notFound: "That sighting does not exist",
 		},
 	},
 	birds: {
@@ -107,6 +109,9 @@ export const MESSAGES = {
 		links: {
 			viewAll: "View all birds",
 		},
+		errors: {
+			notFound: "That family does not exist",
+		},
 	},
 	birdFamilies: {
 		titles: {
@@ -116,6 +121,9 @@ export const MESSAGES = {
 		links: {
 			viewAll: "View all families",
 		},
+		errors: {
+			notFound: "That family does not exist",
+		},
 	},
 	birdOrders: {
 		titles: {
@@ -124,6 +132,9 @@ export const MESSAGES = {
 		},
 		links: {
 			viewAll: "View all orders",
+		},
+		errors: {
+			notFound: "That family does not exist",
 		},
 	},
 	account: {
@@ -158,6 +169,7 @@ export const MESSAGES = {
 export const APPWRITE_ERROR_MESSAGES = {
 	general_argument_invalid: MESSAGES.auth.errors.invalidCredentials,
 	general_unauthorized_scope: MESSAGES.auth.errors.unauthorized,
+	row_not_found: MESSAGES.common.errors.rowNotFound,
 	user_already_exists: MESSAGES.auth.errors.alreadyRegistered,
 	user_invalid_credentials: MESSAGES.auth.errors.incorrectCredentials,
 } as const;

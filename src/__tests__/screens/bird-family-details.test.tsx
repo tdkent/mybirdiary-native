@@ -27,6 +27,17 @@ const renderBirdFamilyDetails = () =>
 		},
 	);
 
+const renderBirdFamilyDetailsInvalidParam = () =>
+	renderRouter(
+		{
+			"birds/families/[id]": BirdFamilyDetailsScreen,
+		},
+		{
+			initialUrl: `/birds/families/abc`,
+			wrapper: createQueryWrapper(createTestQueryClient()),
+		},
+	);
+
 describe("BirdFamilyDetailsScreen", () => {
 	test("displays the expected screen heading", async () => {
 		mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
@@ -40,6 +51,14 @@ describe("BirdFamilyDetailsScreen", () => {
 					BIRD_FAMILY_ARDEIDAE.commonName,
 				),
 			),
+		).toBeOnTheScreen();
+	});
+
+	test("displays not found error if id is invalid", async () => {
+		await renderBirdFamilyDetailsInvalidParam();
+
+		expect(
+			await screen.findByText(MESSAGES.common.errors.rowNotFound),
 		).toBeOnTheScreen();
 	});
 

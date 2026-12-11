@@ -26,7 +26,7 @@ export const VALID_REGISTER = Object.freeze({
 /* ── Appwrite ──────────────────────────────────────────── */
 
 export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
-	$id: "",
+	$id: "6b1b8ba2002b4d8963ce",
 	$sequence: "",
 	$tableId: "",
 	$databaseId: "",
@@ -37,9 +37,11 @@ export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 
 /* ── Birds ──────────────────────────────────────────── */
 
+const TEST_UUID = "a87f2a77-e065-4be1-9aea-7a20c2b8da6c";
+
 export const BIRD_ORDER_ACCIPITRIFORMES: BirdOrder = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-order-1234",
+	$id: TEST_UUID,
 	commonName: "Hawks, Kites, Eagles, and Allies",
 	scientificName: "Accipitriformes",
 	description:
@@ -49,7 +51,7 @@ export const BIRD_ORDER_ACCIPITRIFORMES: BirdOrder = Object.freeze({
 
 export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-order-2345",
+	$id: TEST_UUID,
 	commonName: "Pelicans, Herons, Ibises, and Allies",
 	scientificName: "Pelecaniformes",
 	description:
@@ -59,7 +61,7 @@ export const BIRD_ORDER_PELECANIFORMES: BirdOrder = Object.freeze({
 
 export const BIRD_FAMILY_ARDEIDAE: BirdFamily = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-family-1234",
+	$id: TEST_UUID,
 	commonName: "Herons, Egrets, and Bitterns",
 	scientificName: "Ardeidae",
 	description:
@@ -70,7 +72,7 @@ export const BIRD_FAMILY_ARDEIDAE: BirdFamily = Object.freeze({
 
 export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-family-2345",
+	$id: TEST_UUID,
 	commonName: "Hawks, Eagles, and Kites",
 	scientificName: "Accipitridae",
 	description:
@@ -81,7 +83,7 @@ export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 
 export const BIRD_GREEN_HERON: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-1234",
+	$id: TEST_UUID,
 	commonName: "Green Heron",
 	searchName: "green heron",
 	scientificName: "Butorides virescens",
@@ -93,7 +95,7 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 
 export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "bird-2345",
+	$id: TEST_UUID,
 	commonName: "Great Blue Heron",
 	searchName: "great blue heron",
 	scientificName: "Ardea herodias",
@@ -175,7 +177,6 @@ export const BIRD_ORDER_DESCRIPTION_LIST: DescriptionListItem[] = [
 /* ── Sightings ──────────────────────────────────────────── */
 export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "sighting-1234",
 	date: "2026-11-01T00:00:00.000+00:00",
 	notes: "Fishing near a stream",
 	bird: BIRD_GREEN_HERON,
@@ -183,7 +184,6 @@ export const SIGHTING_GREEN_HERON: Sighting = Object.freeze({
 
 export const SIGHTING_GREAT_BLUE_HERON: Sighting = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "sighting-2345",
 	date: "2026-11-02T00:00:00.000+00:00",
 	notes: "Wading in water looking for fish",
 	bird: BIRD_GREAT_BLUE_HERON,

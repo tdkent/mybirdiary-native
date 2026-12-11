@@ -1,19 +1,26 @@
 import { useLocalSearchParams } from "expo-router";
 import Details from "@/components/details/details";
+import NotFound from "@/components/details/not-found";
 import ThemedSafeView from "@/components/ui/themed-safe-view";
-import { MESSAGES } from "@/constants/messages";
 import { useUser } from "@/hooks/use-user";
+import { validateRouteParams } from "@/lib/validate-route-param";
+import type { TableName } from "@/types/db";
 
 export default function SightingDetailsScreen() {
-	const { id } = useLocalSearchParams();
 	const user = useUser();
+	const { id } = useLocalSearchParams();
 
-	if (typeof id !== "string")
-		throw new Error(MESSAGES.common.errors.invalidRouteParam);
+	const table: TableName = "sightings";
+
+	const validatedId = validateRouteParams({ id, table });
 
 	return (
 		<ThemedSafeView>
-			<Details table="sightings" userId={user.$id} rowId={id} />
+			{validatedId ? (
+				<Details table={table} userId={user.$id} rowId={validatedId} />
+			) : (
+				<NotFound />
+			)}
 		</ThemedSafeView>
 	);
 }
