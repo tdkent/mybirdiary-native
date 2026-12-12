@@ -1,4 +1,4 @@
-import { Image } from "expo-image";
+import { Image, type ImageProps } from "expo-image";
 import { View } from "react-native";
 import { withUniwind } from "uniwind";
 import ImageAttribution from "@/components/common/image-attribution";
@@ -10,9 +10,13 @@ const StyledExpoImage = withUniwind(Image);
 export default function BirdImage({
 	birdImg,
 	accessibilityLabel,
+	showAttribution,
+	priority,
 }: {
 	birdImg: BirdImg;
 	accessibilityLabel: string;
+	showAttribution?: boolean;
+	priority?: ImageProps["priority"];
 }) {
 	// Each image has these fixed width variants
 	const IMAGE_WIDTHS = [320, 800, 1280];
@@ -38,9 +42,9 @@ export default function BirdImage({
 				accessibilityRole="image"
 				accessibilityLabel={accessibilityLabel}
 				cachePolicy="memory-disk"
-				priority="high"
+				priority={priority}
 			/>
-			<ImageAttribution birdImage={birdImg} />
+			{showAttribution && <ImageAttribution birdImage={birdImg} />}
 		</View>
 	);
 }

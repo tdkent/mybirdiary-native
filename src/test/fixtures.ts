@@ -114,7 +114,7 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 	birdImages: [BIRD_GREEN_HERON_IMG],
 });
 
-export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
+export const BIRD_GREAT_BLUE_HERON_BASE: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
 	$id: "0176a2ea-645b-44eb-bb2d-2280e48814bf",
 	commonName: "Great Blue Heron",
@@ -124,6 +124,23 @@ export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 		"A large wading bird common near shores and wetlands over most of North and Central America. An all-white population lives in South Florida and the Caribbean.",
 	birdFamily: BIRD_FAMILY_ARDEIDAE,
 	birdImages: [],
+});
+
+export const BIRD_GREAT_BLUE_HERON_IMG: BirdImage = Object.freeze({
+	...DEFAULT_APPWRITE_ROW,
+	$id: "5e0c1f2a-7b3d-5c4e-9f1a-2b3c4d5e6f70",
+	author: "Jane Doe",
+	authorOriginal: "Jane Doe",
+	license: "cc-by-2.0",
+	variant: "Adult",
+	imageKey: "",
+	isPrimary: true,
+	bird: BIRD_GREAT_BLUE_HERON_BASE,
+});
+
+export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
+	...BIRD_GREAT_BLUE_HERON_BASE,
+	birdImages: [BIRD_GREAT_BLUE_HERON_IMG],
 });
 
 export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [

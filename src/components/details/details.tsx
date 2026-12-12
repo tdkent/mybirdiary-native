@@ -48,6 +48,8 @@ export default function Details<T extends TableName>({
 				<BirdImage
 					birdImg={images.primary}
 					accessibilityLabel={images.accessibilityLabel}
+					showAttribution
+					priority="high"
 				/>
 			)}
 

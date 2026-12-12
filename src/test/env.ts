@@ -11,4 +11,5 @@ Object.assign(process.env, {
 	EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID: "test-bird-families-table-id",
 	EXPO_PUBLIC_BIRD_ORDERS_TABLE_ID: "test-bird-orders-table-id",
 	EXPO_PUBLIC_SIGHTINGS_TABLE_ID: "test-sightings-table-id",
+	EXPO_PUBLIC_CDN_URL: "https://example.cloudfront.net",
 });

@@ -15,6 +15,7 @@ interface TableConfig<K extends TableName> {
 	listItem: (row: RowFor[K]) => {
 		href: Href;
 		label: string;
+		image: BirdImage | null;
 	};
 	details: (row: RowFor[K]) => {
 		headingText: string;
@@ -31,7 +32,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birds: {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
-		listSelect: ["*"],
+		listSelect: ["*", "birdImages.*"],
 		detailsSelect: [
 			"*",
 			"birdFamily.*",
@@ -42,6 +43,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		listItem: (row) => ({
 			href: { pathname: "/birds/[id]", params: { id: row.$id } },
 			label: row.commonName,
+			image: primaryImageOrDefault(row.birdImages),
 		}),
 		details: ({
 			commonName,
@@ -103,6 +105,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: row.commonName,
+			image: null,
 		}),
 		details: ({ commonName, scientificName, description, birdOrder }) => ({
 			headingText: MESSAGES.common.detailsHeading(
@@ -146,6 +149,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: row.commonName,
+			image: null,
 		}),
 		details: ({ commonName, scientificName, description }) => ({
 			headingText: MESSAGES.common.detailsHeading(
@@ -181,6 +185,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: birdNameOrUnknown(row),
+			image: null,
 		}),
 		details: (row) => ({
 			headingText: MESSAGES.common.detailsHeading(
