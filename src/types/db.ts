@@ -1,5 +1,4 @@
 import type { Models } from "react-native-appwrite";
-import type { ImageLicense } from "@/constants/licenses";
 
 /** Bird db model. */
 export type Bird = Models.Row & {
@@ -30,10 +29,12 @@ export type BirdFamily = Models.Row & {
 
 /** Bird Image db model. */
 export type BirdImage = Models.Row & {
-	author: string | null;
-	license: ImageLicense | null;
+	author: string;
+	authorOriginal: string;
+	license: string;
 	variant: "Adult" | "Juvenile";
 	imageKey: string;
+	isPrimary: boolean;
 	bird: Bird;
 };
 

@@ -25,7 +25,7 @@ The application is still in early development, with the second milestone (MVP #2
 - [ ] Display production data on all screens
 - [x] Add new Bird Family list and details screens
 - [x] Add new Bird Order list and details screens
-- [ ] Display bird images
+- [x] Display bird images
 - [ ] Create sighting form uses production data
 - [ ] Name input searches bird data to show auto-fill options
 - [ ] Apply basic styling
@@ -97,6 +97,9 @@ EXPO_PUBLIC_BIRDS_TABLE_ID=
 EXPO_PUBLIC_BIRD_FAMILIES_TABLE_ID=
 EXPO_PUBLIC_BIRD_ORDERS_TABLE_ID=
 EXPO_PUBLIC_SIGHTINGS_TABLE_ID=
+
+# CDN
+EXPO_PUBLIC_CDN_URL=
 ```
 
 #### `EXPO_PUBLIC_APPWRITE_ENDPOINT`
@@ -142,6 +145,12 @@ Appwrite console -> Projects -> Databases -> Database tables
 > ID of the `sightings` table
 
 Appwrite console -> Projects -> Databases -> Database tables
+
+#### `EXPO_PUBLIC_CDN_URL`
+
+> Cloudfront CDN URL
+
+AWS Console > CloudFront distribution
 
 > [!CAUTION]
 > Variables in `.env` prefixed with `EXPO_PUBLIC` are included in the app bundle. Do NOT use `EXPO_PUBLIC_` for secrets!
@@ -206,11 +215,12 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 `bird_images`
 
 - `$id`: stable uuid
-- `author`: attributed author of the image (varchar (255), nullable)
-- `license`: usage license of the image (varchar (64), nullable)
-  - on import, must match key of `src/constants/licenses.ts` or be `null`
+- `author`: cleaned up author string for display (varchar (255), required)
+- `authorOriginal`: original author attribution copied from source (varchar (255), required)
+- `license`: usage license of the image (varchar (64), required)
 - `imageKey`: key used to fetch image from bucket (varchar (64), required)
 - `variant`: variation of depicted bird (enum: "Adult", "Juvenile")
+- `isPrimary`: if true, use image as header (boolean, default `false`)
 - `bird`: bird depicted in the image (relationship)
   - `relationship type`: two-way
   - `related table`: `birds`
@@ -239,6 +249,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 Appwrite can't make a relationship column required. The console's Required option for a relationship column is accepted but not enforced, and a row with no relation stores `null`. There are no server-side validation hooks either: database events fire only after a write has happened.
 
 - `birds.birdFamily`, `bird_families.birdOrder` and `bird_images.bird` are required by convention. Every seeded row has been checked to have its relation, and clients can't write to these tables (see [Permissions](#permissions)), so the app treats these columns as never `null`.
+- Every `birds` row has at least one `bird_images` row, so the app treats `birds.birdImages` as never empty and picks the primary image (or the first one) without a fallback. Check this when adding birds or removing images.
 - `sightings.bird` is written by users and isn't enforced on the server. The sighting form will validate the bird before submitting (MVP 2), but a user could call the Appwrite API directly and create or update a sighting with no bird. That's accepted for now, because row-level security means such a row is only ever visible to the user who made it, and the app handles a `null` bird when rendering. If sightings ever become visible to other users or feed shared data like stats or leaderboards, enforce this on the server: remove client create and update permissions on `sightings` and route those writes through an Appwrite Function that validates the bird.
 
 #### Permissions
@@ -280,11 +291,11 @@ The source image files are in `assets/bird-images/` (gitignored; the current set
 
 ### Images
 
-All bird images are downloaded from Wikimedia Commons (mostly `.jpg`, plus some `.jpeg` and one `.png`) with attribution and licensing information. Each image is processed with `sharp` to `.webp` format in three sizes (300, 800, and 1280 width).
+All bird images are downloaded from Wikimedia Commons (mostly `.jpg`, plus some `.jpeg` and one `.png`) with attribution and licensing information. Each image is processed with `sharp` to `.webp` format in three sizes (320, 800, and 1280 width).
 
 Bird images are stored and fetched from S3 via CloudFront CDN.
 
-Each image is credited as `{author}, {license label}, via Wikimedia Commons`, with the license label linked to its `href` from `LICENSES` in `src/constants/licenses.ts`. Public domain images have no link (`href` is `null`). A row's `author` and `license` can both be `null`, so the credit has to handle either one missing.
+Each image is credited as `{author}, {license label}, via Wikimedia Commons`, with the license label linked to its `href` from `LICENSES` in `src/constants/licenses.ts`. Public domain images have no link (`href` is `null`).
 
 ## Scripts
 
@@ -376,22 +387,23 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 
 ### Where tests live
 
-| Folder                      | What it covers                                                                                        |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`, `GoBackButton`, root navigator error boundary |
-| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                  |
-| `src/__tests__/context/`    | Auth context                                                                                          |
-| `src/__tests__/lib/`        | Query key factory                                                                                     |
-| `src/__tests__/screens/`    | Each route screen                                                                                     |
-| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping         |
-| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks        |
+| Folder                      | What it covers                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`, `GoBackButton`, `ImageAttribution`, root navigator error boundary |
+| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                                      |
+| `src/__tests__/context/`    | Auth context                                                                                                              |
+| `src/__tests__/hooks/`      | `useUser`                                                                                                                 |
+| `src/__tests__/lib/`        | Query key factory, route param validation                                                                                 |
+| `src/__tests__/screens/`    | Each route screen                                                                                                         |
+| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping                             |
+| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks                            |
 
 `src/test/` holds:
 
 - `env.ts`: fixed `EXPO_PUBLIC_*` values, set before any module loads, so tests don't need a `.env`
 - `setup.ts`: the global mocks below
 - `query-client.tsx`: `renderWithClient`, `createTestQueryClient` and `createQueryWrapper`
-- `fixtures.ts`: static test data, including a default Appwrite row and full bird, family, order and sighting rows built on it
+- `fixtures.ts`: static test data, including a default Appwrite row and full bird, bird image, family, order and sighting rows built on it. Every full bird row has at least one image, like the production data. The `_BASE` bird rows have no images and exist only so image rows can point back to their bird.
 - `mocks.ts`: Appwrite lists, edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
 
 ### Global mocks
@@ -451,16 +463,16 @@ src/
 │   └── (app)/(tabs)/    protected tabs: new-sighting, sightings, birds, account
 │       └── birds/       bird list and details, plus families/ and orders/ list and details
 ├── components/
-│   ├── common/          GoBackButton
-│   ├── details/         generic Details, DescriptionList
+│   ├── common/          GoBackButton, BirdImage, ImageAttribution
+│   ├── details/         generic Details, DescriptionList, NotFound
 │   ├── forms/           auth-form, sighting-form
 │   ├── list/            generic List and ListItem
 │   ├── navigators/      root-navigator with Stack.Protected and the screen error boundary
 │   └── ui/              themed primitives, splash, ScreenErrorBoundary
 ├── constants/           config, licenses, messages, navigation, tables, validation
 ├── context/             auth context
-├── hooks/               use-auth
-├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle
+├── hooks/               use-auth, use-user
+├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle, route param validation
 ├── services/
 │   ├── api/             Appwrite auth, list, details, mutate
 │   ├── errors/          Appwrite error to message

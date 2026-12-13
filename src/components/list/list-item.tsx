@@ -1,5 +1,6 @@
 import { Link } from "expo-router";
 import { View } from "react-native";
+import BirdImage from "@/components/common/bird-image";
 import ThemedText from "@/components/ui/themed-text";
 import { TABLES } from "@/constants/tables";
 import type { RowFor, TableName } from "@/types/db";
@@ -12,9 +13,10 @@ export default function ListItem<T extends TableName>({
 	row: RowFor[T];
 	table: T;
 }) {
-	const { href, label } = TABLES[table].listItem(row);
+	const { href, label, image } = TABLES[table].listItem(row);
 	return (
 		<View>
+			{image && <BirdImage birdImg={image} accessibilityLabel={label} />}
 			<Link href={href}>
 				<ThemedText>{label}</ThemedText>
 			</Link>

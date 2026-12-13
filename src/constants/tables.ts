@@ -1,7 +1,7 @@
 import type { Href } from "expo-router";
 import { CONFIG } from "@/constants/config";
 import { MESSAGES } from "@/constants/messages";
-import type { RowFor, Sighting, TableName } from "@/types/db";
+import type { BirdImage, RowFor, Sighting, TableName } from "@/types/db";
 import type { DescriptionListItem } from "@/types/ui";
 
 interface TableConfig<K extends TableName> {
@@ -15,10 +15,16 @@ interface TableConfig<K extends TableName> {
 	listItem: (row: RowFor[K]) => {
 		href: Href;
 		label: string;
+		image: BirdImage | null;
 	};
 	details: (row: RowFor[K]) => {
 		headingText: string;
 		descriptionList: DescriptionListItem[];
+		images: {
+			all: BirdImage[];
+			primary: BirdImage;
+			accessibilityLabel: string;
+		} | null;
 	};
 }
 
@@ -26,14 +32,26 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 	birds: {
 		tableId: CONFIG.BIRDS_TABLE_ID,
 		userScoped: false,
-		listSelect: ["*"],
-		detailsSelect: ["*", "birdFamily.*", "birdFamily.birdOrder.*"],
+		listSelect: ["*", "birdImages.*"],
+		detailsSelect: [
+			"*",
+			"birdFamily.*",
+			"birdFamily.birdOrder.*",
+			"birdImages.*",
+		],
 		viewAllHref: "/birds",
 		listItem: (row) => ({
 			href: { pathname: "/birds/[id]", params: { id: row.$id } },
 			label: row.commonName,
+			image: primaryImageOrDefault(row.birdImages),
 		}),
-		details: ({ commonName, scientificName, description, birdFamily }) => ({
+		details: ({
+			commonName,
+			scientificName,
+			description,
+			birdFamily,
+			birdImages,
+		}) => ({
 			headingText: MESSAGES.common.detailsHeading(
 				MESSAGES.birds.titles.details,
 				commonName,
@@ -68,6 +86,11 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					},
 				},
 			],
+			images: {
+				all: birdImages,
+				primary: primaryImageOrDefault(birdImages),
+				accessibilityLabel: commonName,
+			},
 		}),
 	},
 	birdFamilies: {
@@ -82,6 +105,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: row.commonName,
+			image: null,
 		}),
 		details: ({ commonName, scientificName, description, birdOrder }) => ({
 			headingText: MESSAGES.common.detailsHeading(
@@ -110,6 +134,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					},
 				},
 			],
+			images: null,
 		}),
 	},
 	birdOrders: {
@@ -124,6 +149,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: row.commonName,
+			image: null,
 		}),
 		details: ({ commonName, scientificName, description }) => ({
 			headingText: MESSAGES.common.detailsHeading(
@@ -144,6 +170,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					details: description,
 				},
 			],
+			images: null,
 		}),
 	},
 	sightings: {
@@ -158,6 +185,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 				params: { id: row.$id },
 			},
 			label: birdNameOrUnknown(row),
+			image: null,
 		}),
 		details: (row) => ({
 			headingText: MESSAGES.common.detailsHeading(
@@ -174,6 +202,7 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 					details: row.notes || MESSAGES.sightings.empty.notes,
 				},
 			],
+			images: null,
 		}),
 	},
 };
@@ -182,4 +211,10 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 function birdNameOrUnknown(row: Sighting) {
 	if (!row.bird) return MESSAGES.sightings.empty.bird;
 	return row.bird.commonName;
+}
+
+function primaryImageOrDefault(images: BirdImage[]) {
+	const primary = images.find((img) => img.isPrimary);
+	if (!primary) return images[0];
+	return primary;
 }

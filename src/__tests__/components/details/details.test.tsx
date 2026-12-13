@@ -61,6 +61,23 @@ describe("Details", () => {
 			});
 		});
 
+		test("displays bird image with attribution", async () => {
+			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
+
+			const { findByRole, getByText } = await renderWithClient(
+				<Details table="birds" rowId={BIRD_GREEN_HERON.$id} />,
+			);
+
+			expect(
+				await findByRole("image", {
+					name: BIRD_GREEN_HERON.commonName,
+				}),
+			).toBeOnTheScreen();
+
+			// Check for partial attribution text
+			expect(getByText(/via wikimedia commons/i)).toBeOnTheScreen();
+		});
+
 		test("uses the correct cache keys", async () => {
 			mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
 

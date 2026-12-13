@@ -44,6 +44,8 @@ export const MESSAGES = {
 		loading: "Loading...",
 		/** Details screen heading, e.g. "Bird Details: Green Heron". */
 		detailsHeading: (title: string, name: string) => `${title}: ${name}`,
+		/** Source suffix of an image credit, after the author and license. */
+		imageSource: "via Wikimedia Commons",
 	},
 	auth: {
 		titles: {
