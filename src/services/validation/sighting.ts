@@ -1,6 +1,6 @@
 import * as z from "zod";
 import { MESSAGES } from "@/constants/messages";
-import { VALIDATION } from "@/constants/validation";
+import { UI } from "@/constants/ui";
 import { getEndOfToday, getOneYearAgoStartOfDay } from "@/utils/dates";
 
 export const SightingDate = z
@@ -17,5 +17,5 @@ export const SightingSchema = z.object({
 	date: SightingDate,
 	notes: z
 		.string()
-		.max(VALIDATION.NOTES_CHAR_LIMIT, MESSAGES.sightings.errors.notesTooLong),
+		.max(UI.validation.notesCharLimit, MESSAGES.sightings.errors.notesTooLong),
 });

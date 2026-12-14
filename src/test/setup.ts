@@ -30,6 +30,10 @@ jest.mock("react-native-appwrite", () => ({
 	Query: {
 		select: (attributes: string[]) =>
 			JSON.stringify({ method: "select", values: attributes }),
+		limit: (limit: number) =>
+			JSON.stringify({ method: "limit", values: [limit] }),
+		cursorAfter: (rowId: string) =>
+			JSON.stringify({ method: "cursorAfter", values: [rowId] }),
 	},
 
 	Permission: {

@@ -81,12 +81,39 @@ export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
 	total: 2,
 });
 
+/** Appwrite list with 2 bird families */
 export const MOCK_APPWRITE_LIST_BIRD_FAMILIES = Object.freeze({
 	rows: [BIRD_FAMILY_ARDEIDAE, BIRD_FAMILY_ACCIPITRIDAE],
 	total: 2,
 });
 
+/** Appwrite list with 2 bird orders */
 export const MOCK_APPWRITE_LIST_BIRD_ORDERS = Object.freeze({
 	rows: [BIRD_ORDER_ACCIPITRIFORMES, BIRD_ORDER_PELECANIFORMES],
 	total: 2,
 });
+
+/* ── List pages (getListData results) ──────────────────── */
+
+/** One `getListData` page; `lastId: null` means it's the last page. */
+const listPage = <T>(result: T, lastId: string | null = null) =>
+	Object.freeze({ result, lastId });
+
+/** List page with no rows */
+export const MOCK_EMPTY_LIST_PAGE = listPage(MOCK_EMPTY_APPWRITE_LIST);
+
+/** List page with 2 birds */
+export const MOCK_LIST_PAGE_BIRDS = listPage(MOCK_APPWRITE_LIST_BIRDS);
+
+/** List page with 2 bird families */
+export const MOCK_LIST_PAGE_BIRD_FAMILIES = listPage(
+	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
+);
+
+/** List page with 2 bird orders */
+export const MOCK_LIST_PAGE_BIRD_ORDERS = listPage(
+	MOCK_APPWRITE_LIST_BIRD_ORDERS,
+);
+
+/** List page with 2 sightings */
+export const MOCK_LIST_PAGE_SIGHTINGS = listPage(MOCK_APPWRITE_LIST_SIGHTINGS);

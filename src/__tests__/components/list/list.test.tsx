@@ -11,11 +11,11 @@ import {
 	USER_ID,
 } from "@/test/fixtures";
 import {
-	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
-	MOCK_APPWRITE_LIST_BIRD_ORDERS,
-	MOCK_APPWRITE_LIST_BIRDS,
-	MOCK_APPWRITE_LIST_SIGHTINGS,
-	MOCK_EMPTY_APPWRITE_LIST,
+	MOCK_EMPTY_LIST_PAGE,
+	MOCK_LIST_PAGE_BIRD_FAMILIES,
+	MOCK_LIST_PAGE_BIRD_ORDERS,
+	MOCK_LIST_PAGE_BIRDS,
+	MOCK_LIST_PAGE_SIGHTINGS,
 } from "@/test/mocks";
 import { renderWithClient } from "@/test/query-client";
 
@@ -46,7 +46,7 @@ describe("List", () => {
 		});
 
 		test("displays alternate text if list contains no items", async () => {
-			mockGetListData.mockResolvedValue(MOCK_EMPTY_APPWRITE_LIST as never);
+			mockGetListData.mockResolvedValue(MOCK_EMPTY_LIST_PAGE);
 
 			const { findByText } = await renderWithClient(<List table="birds" />);
 
@@ -56,7 +56,7 @@ describe("List", () => {
 
 	describe("birds", () => {
 		test("displays list items", async () => {
-			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS as never);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRDS);
 
 			const { findByText, getByText } = await renderWithClient(
 				<List table="birds" />,
@@ -64,28 +64,30 @@ describe("List", () => {
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
 			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
-			expect(mockGetListData).toHaveBeenCalledWith("birds");
+			expect(mockGetListData).toHaveBeenCalledWith({
+				table: "birds",
+				pageParam: null,
+			});
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS as never);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRDS);
 
 			const { findByText, queryClient } = await renderWithClient(
 				<List table="birds" />,
 			);
 			await findByText(BIRD_GREEN_HERON.commonName);
 
-			expect(queryClient.getQueryData(["birds", "list"])).toEqual(
-				MOCK_APPWRITE_LIST_BIRDS,
-			);
+			expect(queryClient.getQueryData(["birds", "list"])).toEqual({
+				pages: [MOCK_LIST_PAGE_BIRDS],
+				pageParams: [null],
+			});
 		});
 	});
 
 	describe("birdFamilies", () => {
 		test("displays list items", async () => {
-			mockGetListData.mockResolvedValue(
-				MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
-			);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_FAMILIES);
 
 			const { findByText, getByText } = await renderWithClient(
 				<List table="birdFamilies" />,
@@ -95,30 +97,30 @@ describe("List", () => {
 				await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName),
 			).toBeOnTheScreen();
 			expect(getByText(BIRD_FAMILY_ARDEIDAE.commonName)).toBeOnTheScreen();
-			expect(mockGetListData).toHaveBeenCalledWith("birdFamilies");
+			expect(mockGetListData).toHaveBeenCalledWith({
+				table: "birdFamilies",
+				pageParam: null,
+			});
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetListData.mockResolvedValue(
-				MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
-			);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_FAMILIES);
 
 			const { findByText, queryClient } = await renderWithClient(
 				<List table="birdFamilies" />,
 			);
 			await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName);
 
-			expect(queryClient.getQueryData(["birdFamilies", "list"])).toEqual(
-				MOCK_APPWRITE_LIST_BIRD_FAMILIES,
-			);
+			expect(queryClient.getQueryData(["birdFamilies", "list"])).toEqual({
+				pages: [MOCK_LIST_PAGE_BIRD_FAMILIES],
+				pageParams: [null],
+			});
 		});
 	});
 
 	describe("birdOrders", () => {
 		test("displays list items", async () => {
-			mockGetListData.mockResolvedValue(
-				MOCK_APPWRITE_LIST_BIRD_ORDERS as never,
-			);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_ORDERS);
 
 			const { findByText, getByText } = await renderWithClient(
 				<List table="birdOrders" />,
@@ -128,28 +130,30 @@ describe("List", () => {
 				await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName),
 			).toBeOnTheScreen();
 			expect(getByText(BIRD_ORDER_PELECANIFORMES.commonName)).toBeOnTheScreen();
-			expect(mockGetListData).toHaveBeenCalledWith("birdOrders");
+			expect(mockGetListData).toHaveBeenCalledWith({
+				table: "birdOrders",
+				pageParam: null,
+			});
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetListData.mockResolvedValue(
-				MOCK_APPWRITE_LIST_BIRD_ORDERS as never,
-			);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_ORDERS);
 
 			const { findByText, queryClient } = await renderWithClient(
 				<List table="birdOrders" />,
 			);
 			await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName);
 
-			expect(queryClient.getQueryData(["birdOrders", "list"])).toEqual(
-				MOCK_APPWRITE_LIST_BIRD_ORDERS,
-			);
+			expect(queryClient.getQueryData(["birdOrders", "list"])).toEqual({
+				pages: [MOCK_LIST_PAGE_BIRD_ORDERS],
+				pageParams: [null],
+			});
 		});
 	});
 
 	describe("sightings", () => {
 		test("displays list items", async () => {
-			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_SIGHTINGS as never);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_SIGHTINGS);
 
 			const { findByText, getByText } = await renderWithClient(
 				<List table="sightings" userId={USER_ID} />,
@@ -157,21 +161,28 @@ describe("List", () => {
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
 			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
-			expect(mockGetListData).toHaveBeenCalledWith("sightings");
+			expect(mockGetListData).toHaveBeenCalledWith({
+				table: "sightings",
+				pageParam: null,
+			});
 		});
 
 		test("uses the correct cache keys", async () => {
-			mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_SIGHTINGS as never);
+			mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_SIGHTINGS);
 
 			const { findByText, queryClient } = await renderWithClient(
 				<List table="sightings" userId={USER_ID} />,
 			);
 			await findByText(BIRD_GREEN_HERON.commonName);
 
-			expect(mockGetListData).toHaveBeenCalledWith("sightings");
-			expect(queryClient.getQueryData(["sightings", USER_ID, "list"])).toEqual(
-				MOCK_APPWRITE_LIST_SIGHTINGS,
-			);
+			expect(mockGetListData).toHaveBeenCalledWith({
+				table: "sightings",
+				pageParam: null,
+			});
+			expect(queryClient.getQueryData(["sightings", USER_ID, "list"])).toEqual({
+				pages: [MOCK_LIST_PAGE_SIGHTINGS],
+				pageParams: [null],
+			});
 		});
 	});
 });

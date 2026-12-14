@@ -64,7 +64,7 @@ describe("RootNavigator screen error boundary", () => {
 		const user = userEvent.setup();
 		await user.press(
 			screen.getByRole("button", {
-				name: MESSAGES.errorBoundary.actions.retry,
+				name: MESSAGES.common.actions.retry,
 			}),
 		);
 

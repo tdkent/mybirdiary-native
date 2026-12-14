@@ -4,7 +4,7 @@ import { View } from "react-native";
 import SightingForm from "@/components/forms/sighting-form";
 import List from "@/components/list/list";
 import { MESSAGES } from "@/constants/messages";
-import { VALIDATION } from "@/constants/validation";
+import { UI } from "@/constants/ui";
 import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
 import {
@@ -12,10 +12,7 @@ import {
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
-import {
-	MOCK_APPWRITE_LIST_SIGHTINGS,
-	MOCK_EMPTY_APPWRITE_LIST,
-} from "@/test/mocks";
+import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
 import { createTestQueryClient, renderWithClient } from "@/test/query-client";
 
 const mockPush = jest.fn();
@@ -110,7 +107,7 @@ describe("SightingForm", () => {
 		);
 
 		// Create 151-character string
-		const invalidNote = new Array(VALIDATION.NOTES_CHAR_LIMIT + 2).join("x");
+		const invalidNote = new Array(UI.validation.notesCharLimit + 2).join("x");
 
 		await fireEvent.changeText(
 			getByLabelText(MESSAGES.common.fields.commonName),
@@ -201,8 +198,8 @@ describe("SightingForm", () => {
 			defaultOptions: { queries: { staleTime: Number.POSITIVE_INFINITY } },
 		});
 		mockGetListData
-			.mockResolvedValueOnce(MOCK_EMPTY_APPWRITE_LIST as never)
-			.mockResolvedValueOnce(MOCK_APPWRITE_LIST_SIGHTINGS as never);
+			.mockResolvedValueOnce(MOCK_EMPTY_LIST_PAGE)
+			.mockResolvedValueOnce(MOCK_LIST_PAGE_SIGHTINGS);
 
 		const { findByText } = await renderWithClient(
 			<View>

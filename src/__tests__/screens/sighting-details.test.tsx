@@ -6,7 +6,7 @@ import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_GREEN_HERON, SIGHTING_GREEN_HERON } from "@/test/fixtures";
-import { MOCK_APPWRITE_LIST_SIGHTINGS } from "@/test/mocks";
+import { MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
 // Mock useAuth, return user object
@@ -69,7 +69,7 @@ describe("SightingDetailsScreen", () => {
 
 	test("pressing sightings link navigates to the sightings list page", async () => {
 		mockGetDetailsData.mockResolvedValue(SIGHTING_GREEN_HERON);
-		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_SIGHTINGS);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_SIGHTINGS);
 
 		await renderSightingDetails();
 

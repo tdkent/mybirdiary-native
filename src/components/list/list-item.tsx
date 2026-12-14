@@ -16,7 +16,13 @@ export default function ListItem<T extends TableName>({
 	const { href, label, image } = TABLES[table].listItem(row);
 	return (
 		<View>
-			{image && <BirdImage birdImg={image} accessibilityLabel={label} />}
+			{image && (
+				<BirdImage
+					birdImg={image}
+					accessibilityLabel={label}
+					recyclingKey={row.$id}
+				/>
+			)}
 			<Link href={href}>
 				<ThemedText>{label}</ThemedText>
 			</Link>

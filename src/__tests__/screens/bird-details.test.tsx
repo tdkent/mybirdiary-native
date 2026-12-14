@@ -12,7 +12,7 @@ import {
 	BIRD_GREEN_HERON,
 	BIRD_ORDER_PELECANIFORMES,
 } from "@/test/fixtures";
-import { MOCK_APPWRITE_LIST_BIRDS } from "@/test/mocks";
+import { MOCK_LIST_PAGE_BIRDS } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
 jest.mock("@/services/api/details");
@@ -94,7 +94,7 @@ describe("BirdDetailsScreen", () => {
 
 	test("pressing birds link navigates to the birds list page", async () => {
 		mockGetDetailsData.mockResolvedValue(BIRD_GREEN_HERON);
-		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRDS);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRDS);
 
 		await renderBirdDetailsAndBirdList();
 

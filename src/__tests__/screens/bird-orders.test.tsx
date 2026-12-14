@@ -6,10 +6,7 @@ import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_ORDER_ACCIPITRIFORMES } from "@/test/fixtures";
-import {
-	MOCK_APPWRITE_LIST_BIRD_ORDERS,
-	MOCK_EMPTY_APPWRITE_LIST,
-} from "@/test/mocks";
+import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_BIRD_ORDERS } from "@/test/mocks";
 import {
 	createQueryWrapper,
 	createTestQueryClient,
@@ -23,7 +20,7 @@ const mockGetListData = jest.mocked(getListData);
 
 describe("BirdOrdersScreen", () => {
 	test("displays the expected screen heading", async () => {
-		mockGetListData.mockResolvedValue(MOCK_EMPTY_APPWRITE_LIST as never);
+		mockGetListData.mockResolvedValue(MOCK_EMPTY_LIST_PAGE);
 
 		const { findByText } = await renderWithClient(<BirdOrdersScreen />);
 
@@ -33,7 +30,7 @@ describe("BirdOrdersScreen", () => {
 	});
 
 	test("pressing an item navigates to correct bird order details screen", async () => {
-		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRD_ORDERS as never);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_ORDERS);
 		jest.mocked(getDetailsData).mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
 
 		await renderRouter(
