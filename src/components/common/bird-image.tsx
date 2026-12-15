@@ -12,11 +12,13 @@ export default function BirdImage({
 	accessibilityLabel,
 	showAttribution,
 	priority,
+	recyclingKey,
 }: {
 	birdImg: BirdImg;
 	accessibilityLabel: string;
 	showAttribution?: boolean;
 	priority?: ImageProps["priority"];
+	recyclingKey?: string;
 }) {
 	// Each image has these fixed width variants
 	const IMAGE_WIDTHS = [320, 800, 1280];
@@ -43,6 +45,7 @@ export default function BirdImage({
 				accessibilityLabel={accessibilityLabel}
 				cachePolicy="memory-disk"
 				priority={priority}
+				recyclingKey={recyclingKey}
 			/>
 			{showAttribution && <ImageAttribution birdImage={birdImg} />}
 		</View>

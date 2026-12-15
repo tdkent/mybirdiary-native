@@ -1,6 +1,9 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FlatList } from "react-native";
+import { FlashList } from "@shopify/flash-list";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef } from "react";
+import { View } from "react-native";
 import ListItem from "@/components/list/list-item";
+import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
@@ -17,23 +20,55 @@ export default function List<T extends TableName>({
 	table: T;
 	userId?: string;
 }) {
-	const { data, error, isError, isPending } = useQuery({
+	const {
+		data,
+		error,
+		fetchNextPage,
+		hasNextPage,
+		isError,
+		isFetchNextPageError,
+		isFetchingNextPage,
+		isPending,
+	} = useInfiniteQuery({
 		queryKey: queryKeys.list({ table, userId }),
-		queryFn: () => getListData(table),
-		placeholderData: keepPreviousData,
+		queryFn: ({ pageParam }) => getListData({ table, pageParam }),
+		initialPageParam: null as string | null,
+		getNextPageParam: ({ lastId }) => lastId,
 	});
+
+	const rows = useMemo(() => {
+		return data?.pages.flatMap(({ result }) => result.rows);
+	}, [data]);
+
+	// FlashList doesn't fire onEndReached again for an end it already reported,
+	// so an end reached during a fetch is queued and fetched once it settles.
+	const endReachedWhileFetching = useRef(false);
+
+	useEffect(() => {
+		if (isFetchingNextPage || !endReachedWhileFetching.current) return;
+		endReachedWhileFetching.current = false;
+		if (hasNextPage && !isFetchNextPageError) fetchNextPage();
+	}, [isFetchingNextPage, hasNextPage, isFetchNextPageError, fetchNextPage]);
+
+	const handleEndReached = () => {
+		if (!hasNextPage) return;
+		if (isFetchingNextPage) {
+			endReachedWhileFetching.current = true;
+			return;
+		}
+		fetchNextPage();
+	};
 
 	if (isPending) {
 		return <ThemedText>{MESSAGES.common.loading}</ThemedText>;
 	}
 
-	if (isError) {
+	// A failed next page keeps the loaded rows; the footer shows that error.
+	if (isError && !data) {
 		return <ThemedText>{error.message}</ThemedText>;
 	}
 
-	const { rows } = data;
-
-	if (!rows.length) {
+	if (rows && !rows.length) {
 		return (
 			<ThemedText>
 				{table === "sightings"
@@ -44,11 +79,27 @@ export default function List<T extends TableName>({
 	}
 
 	return (
-		<FlatList
-			data={rows}
-			initialNumToRender={10}
-			keyExtractor={(row) => row.$id}
-			renderItem={({ item }) => <ListItem row={item} table={table} />}
-		/>
+		<View style={{ flex: 1, alignSelf: "stretch" }}>
+			<FlashList
+				data={rows}
+				keyExtractor={(row) => row.$id}
+				renderItem={({ item }) => <ListItem row={item} table={table} />}
+				onEndReachedThreshold={0.2}
+				onEndReached={handleEndReached}
+				ListFooterComponent={
+					isFetchingNextPage ? (
+						<ThemedText>{MESSAGES.common.loading}</ThemedText>
+					) : isFetchNextPageError ? (
+						<View>
+							<ThemedText>{error?.message}</ThemedText>
+							<ThemedButton
+								label={MESSAGES.common.actions.retry}
+								onPress={() => fetchNextPage()}
+							/>
+						</View>
+					) : null
+				}
+			/>
+		</View>
 	);
 }

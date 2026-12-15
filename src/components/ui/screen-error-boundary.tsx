@@ -19,10 +19,7 @@ export default function ScreenErrorBoundary({
 			<ThemedText>{errorMsg}</ThemedText>
 			<View className="flex flex-row gap-4 my-4">
 				<GoBackButton />
-				<ThemedButton
-					onPress={retry}
-					label={MESSAGES.errorBoundary.actions.retry}
-				/>
+				<ThemedButton onPress={retry} label={MESSAGES.common.actions.retry} />
 			</View>
 		</ThemedSafeView>
 	);

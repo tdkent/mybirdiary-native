@@ -7,8 +7,8 @@ import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_FAMILY_ARDEIDAE } from "@/test/fixtures";
 import {
-	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
-	MOCK_EMPTY_APPWRITE_LIST,
+	MOCK_EMPTY_LIST_PAGE,
+	MOCK_LIST_PAGE_BIRD_FAMILIES,
 } from "@/test/mocks";
 import {
 	createQueryWrapper,
@@ -23,7 +23,7 @@ const mockGetListData = jest.mocked(getListData);
 
 describe("BirdFamiliesScreen", () => {
 	test("displays the expected screen heading", async () => {
-		mockGetListData.mockResolvedValue(MOCK_EMPTY_APPWRITE_LIST as never);
+		mockGetListData.mockResolvedValue(MOCK_EMPTY_LIST_PAGE);
 
 		const { findByText } = await renderWithClient(<BirdFamiliesScreen />);
 
@@ -33,9 +33,7 @@ describe("BirdFamiliesScreen", () => {
 	});
 
 	test("pressing an item navigates to correct bird family details screen", async () => {
-		mockGetListData.mockResolvedValue(
-			MOCK_APPWRITE_LIST_BIRD_FAMILIES as never,
-		);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_FAMILIES);
 		jest.mocked(getDetailsData).mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
 
 		await renderRouter(

@@ -1,8 +1,14 @@
 import { AppwriteException, Query } from "react-native-appwrite";
 import { CONFIG } from "@/constants/config";
 import { MESSAGES } from "@/constants/messages";
+import { UI } from "@/constants/ui";
 import { tablesDB } from "@/lib/appwrite";
 import { getListData } from "@/services/api/list";
+import {
+	BIRD_GREAT_BLUE_HERON,
+	BIRD_GREEN_HERON,
+	SIGHTING_GREAT_BLUE_HERON,
+} from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
 	MOCK_APPWRITE_LIST_BIRD_ORDERS,
@@ -16,65 +22,80 @@ describe("getListData", () => {
 	test("requests birds and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_BIRDS);
 
-		const result = await getListData("birds");
+		const result = await getListData({ table: "birds", pageParam: null });
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRDS_TABLE_ID,
-			queries: [Query.select(["*", "birdImages.*"])],
+			queries: [
+				Query.select(["*", "birdImages.*"]),
+				Query.limit(UI.list.limit),
+			],
 		});
-		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRDS);
+		expect(result).toEqual({ result: MOCK_APPWRITE_LIST_BIRDS, lastId: null });
 	});
 
 	test("requests bird families and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_BIRD_FAMILIES);
 
-		const result = await getListData("birdFamilies");
+		const result = await getListData({
+			table: "birdFamilies",
+			pageParam: null,
+		});
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
-			queries: [Query.select(["*"])],
+			queries: [Query.select(["*"]), Query.limit(UI.list.limit)],
 		});
-		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRD_FAMILIES);
+		expect(result).toEqual({
+			result: MOCK_APPWRITE_LIST_BIRD_FAMILIES,
+			lastId: null,
+		});
 	});
 
 	test("requests bird orders and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_BIRD_ORDERS);
 
-		const result = await getListData("birdOrders");
+		const result = await getListData({ table: "birdOrders", pageParam: null });
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRD_ORDERS_TABLE_ID,
-			queries: [Query.select(["*"])],
+			queries: [Query.select(["*"]), Query.limit(UI.list.limit)],
 		});
-		expect(result).toEqual(MOCK_APPWRITE_LIST_BIRD_ORDERS);
+		expect(result).toEqual({
+			result: MOCK_APPWRITE_LIST_BIRD_ORDERS,
+			lastId: null,
+		});
 	});
 
 	test("requests sightings and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_SIGHTINGS);
 
-		const result = await getListData("sightings");
+		const result = await getListData({ table: "sightings", pageParam: null });
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.SIGHTINGS_TABLE_ID,
-			queries: [Query.select(["*", "bird.*"])],
+			queries: [Query.select(["*", "bird.*"]), Query.limit(UI.list.limit)],
 		});
-		expect(result).toEqual(MOCK_APPWRITE_LIST_SIGHTINGS);
+		expect(result).toEqual({
+			result: MOCK_APPWRITE_LIST_SIGHTINGS,
+			lastId: null,
+		});
 	});
 
 	test("fetch failed error throws with correct message", async () => {
 		mockListRows.mockRejectedValueOnce(new Error("fetch failed"));
 
-		await expect(getListData("birds")).rejects.toThrow(
-			MESSAGES.common.errors.fetchFailed,
-		);
+		await expect(
+			getListData({ table: "birds", pageParam: null }),
+		).rejects.toThrow(MESSAGES.common.errors.fetchFailed);
 	});
 
 	test.each([
@@ -93,6 +114,63 @@ describe("getListData", () => {
 			new AppwriteException("xxx", code, type),
 		);
 
-		await expect(getListData("sightings")).rejects.toThrow(msg);
+		await expect(
+			getListData({ table: "sightings", pageParam: null }),
+		).rejects.toThrow(msg);
+	});
+
+	describe("InfiniteQuery", () => {
+		test("pageParam is null if end of list is reached", async () => {
+			mockListRows.mockResolvedValueOnce({
+				rows: new Array(UI.list.limit - 1).fill(BIRD_GREEN_HERON),
+				total: UI.list.limit - 1,
+			});
+
+			const { lastId } = await getListData({
+				table: "birds",
+				pageParam: BIRD_GREEN_HERON.$id,
+			});
+
+			expect(lastId).toBeNull();
+		});
+
+		test("returns the last row's $id as lastId when the page is full", async () => {
+			const birds = [
+				...new Array(UI.list.limit - 1).fill(BIRD_GREEN_HERON),
+				// make sure last element has a different id
+				BIRD_GREAT_BLUE_HERON,
+			];
+
+			mockListRows.mockResolvedValueOnce({
+				rows: birds,
+				total: UI.list.limit,
+			});
+
+			const { lastId } = await getListData({
+				table: "birds",
+				pageParam: null,
+			});
+
+			expect(lastId).toBe(BIRD_GREAT_BLUE_HERON.$id);
+		});
+
+		test("adds a cursorAfter query when pageParam is a row id", async () => {
+			mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_SIGHTINGS);
+
+			await getListData({
+				table: "sightings",
+				pageParam: SIGHTING_GREAT_BLUE_HERON.$id,
+			});
+
+			expect(mockListRows).toHaveBeenCalledWith({
+				databaseId: CONFIG.DATABASE_ID,
+				tableId: CONFIG.SIGHTINGS_TABLE_ID,
+				queries: [
+					Query.select(["*", "bird.*"]),
+					Query.limit(UI.list.limit),
+					Query.cursorAfter(SIGHTING_GREAT_BLUE_HERON.$id),
+				],
+			});
+		});
 	});
 });

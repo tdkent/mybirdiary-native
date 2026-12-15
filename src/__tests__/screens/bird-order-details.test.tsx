@@ -6,7 +6,7 @@ import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_ORDER_ACCIPITRIFORMES } from "@/test/fixtures";
-import { MOCK_APPWRITE_LIST_BIRD_ORDERS } from "@/test/mocks";
+import { MOCK_LIST_PAGE_BIRD_ORDERS } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
 jest.mock("@/services/api/details");
@@ -64,7 +64,7 @@ describe("BirdOrderDetailsScreen", () => {
 
 	test("pressing orders link navigates to the orders list page", async () => {
 		mockGetDetailsData.mockResolvedValue(BIRD_ORDER_ACCIPITRIFORMES);
-		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRD_ORDERS);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_ORDERS);
 
 		await renderBirdOrderDetails();
 

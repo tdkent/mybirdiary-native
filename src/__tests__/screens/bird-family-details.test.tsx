@@ -6,7 +6,7 @@ import { MESSAGES } from "@/constants/messages";
 import { getDetailsData } from "@/services/api/details";
 import { getListData } from "@/services/api/list";
 import { BIRD_FAMILY_ARDEIDAE } from "@/test/fixtures";
-import { MOCK_APPWRITE_LIST_BIRD_FAMILIES } from "@/test/mocks";
+import { MOCK_LIST_PAGE_BIRD_FAMILIES } from "@/test/mocks";
 import { createQueryWrapper, createTestQueryClient } from "@/test/query-client";
 
 jest.mock("@/services/api/details");
@@ -64,7 +64,7 @@ describe("BirdFamilyDetailsScreen", () => {
 
 	test("pressing families link navigates to the families list page", async () => {
 		mockGetDetailsData.mockResolvedValue(BIRD_FAMILY_ARDEIDAE);
-		mockGetListData.mockResolvedValue(MOCK_APPWRITE_LIST_BIRD_FAMILIES);
+		mockGetListData.mockResolvedValue(MOCK_LIST_PAGE_BIRD_FAMILIES);
 
 		await renderBirdFamilyDetails();
 

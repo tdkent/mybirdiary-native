@@ -28,6 +28,7 @@ export const MESSAGES = {
 		actions: {
 			back: "Go Back",
 			home: "Go Home",
+			retry: "Try again",
 			submit: "Submit",
 			submitting: "Submitting...",
 		},
@@ -149,9 +150,6 @@ export const MESSAGES = {
 	errorBoundary: {
 		titles: {
 			index: "Something went wrong",
-		},
-		actions: {
-			retry: "Try again",
 		},
 	},
 } as const;

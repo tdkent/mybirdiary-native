@@ -30,7 +30,7 @@ The application is still in early development, with the second milestone (MVP #2
 - [ ] Name input searches bird data to show auto-fill options
 - [ ] Apply basic styling
 - [ ] Add manual light/dark mode switcher
-- [ ] Paginate lists
+- [x] Paginate lists (infinite scroll)
 - [ ] Sort lists
 
 ### Limitations and stubs
