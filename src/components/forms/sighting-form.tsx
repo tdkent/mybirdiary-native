@@ -2,9 +2,11 @@ import DateTimePicker from "@expo/ui/community/datetime-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { z } from "zod";
+import BirdInput from "@/components/forms/inputs/bird";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
@@ -29,10 +31,20 @@ export default function SightingForm({ userId }: Props) {
 		handleSubmit,
 		formState: { errors },
 		reset,
+		watch,
+		setValue,
 	} = useForm<z.infer<typeof SightingSchema>>({
 		resolver: zodResolver(SightingSchema),
 		defaultValues: { commonName: "", date: getToday(), notes: "" },
 	});
+
+	const currBirdName = watch("commonName");
+
+	function setBirdValue(birdName: string) {
+		setValue("commonName", birdName);
+	}
+	// check bird valid input
+	const [selected, setSelected] = useState(false);
 
 	// use mutation
 	const { error, isError, isPending, mutate } = useMutation({
@@ -48,6 +60,7 @@ export default function SightingForm({ userId }: Props) {
 
 	// submit form
 	function onSubmit(values: SightingFormInputs) {
+		console.log("form values", values);
 		mutate({
 			userId,
 			formValues: {
@@ -59,19 +72,26 @@ export default function SightingForm({ userId }: Props) {
 	}
 
 	return (
-		<View>
+		<ScrollView
+			automaticallyAdjustKeyboardInsets
+			className="grow-0"
+			keyboardShouldPersistTaps="handled"
+		>
 			{isError && <ThemedText>{error.message}</ThemedText>}
 
 			<Controller
 				control={control}
 				render={({ field: { onChange, onBlur, value } }) => (
-					<ThemedTextInput
+					<BirdInput
 						onBlur={onBlur}
-						onChangeText={onChange}
+						onChange={onChange}
+						currBirdName={currBirdName}
 						value={value}
 						disabled={isPending}
-						label={MESSAGES.common.fields.commonName}
-						validationError={errors.commonName?.message}
+						errors={errors.commonName?.message}
+						setBirdValue={setBirdValue}
+						selected={selected}
+						setSelected={setSelected}
 					/>
 				)}
 				name="commonName"
@@ -118,7 +138,7 @@ export default function SightingForm({ userId }: Props) {
 			/>
 
 			<ThemedButton
-				disabled={isPending}
+				disabled={isPending || !selected}
 				label={
 					isPending
 						? MESSAGES.common.actions.submitting
@@ -126,6 +146,6 @@ export default function SightingForm({ userId }: Props) {
 				}
 				onPress={handleSubmit(onSubmit)}
 			/>
-		</View>
+		</ScrollView>
 	);
 }

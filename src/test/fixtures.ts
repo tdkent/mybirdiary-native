@@ -143,7 +143,8 @@ export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 	birdImages: [BIRD_GREAT_BLUE_HERON_IMG],
 });
 
-export const INVALID_BIRD_NAME = "Blu Jay";
+export const BLUE_JAY_INVALID = "Blu Jay";
+export const BLUE_JAY_VALID = "Blue Jay";
 
 export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{

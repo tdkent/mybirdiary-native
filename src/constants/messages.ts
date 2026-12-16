@@ -98,6 +98,9 @@ export const MESSAGES = {
 			invalidDate: "Invalid date range.",
 			notesTooLong: "Note must be less than 150 characters.",
 		},
+		form: {
+			select: "Select a bird:",
+		},
 	},
 	birds: {
 		tabs: {

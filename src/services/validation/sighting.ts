@@ -4,7 +4,7 @@ import { MESSAGES } from "@/constants/messages";
 import { UI } from "@/constants/ui";
 import { getEndOfToday, getOneYearAgoStartOfDay } from "@/utils/dates";
 
-const SightingBird = z.preprocess(
+export const SightingBird = z.preprocess(
 	(val: string) => val.trim(),
 	z.enum(BIRD_COMMON_NAMES, MESSAGES.sightings.errors.invalidBird),
 );
