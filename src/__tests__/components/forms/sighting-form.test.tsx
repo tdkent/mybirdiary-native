@@ -9,6 +9,7 @@ import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
 import {
 	BIRD_GREEN_HERON,
+	INVALID_BIRD_NAME,
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
@@ -70,7 +71,7 @@ describe("SightingForm", () => {
 		).toBeOnTheScreen();
 	});
 
-	test("rejects empty common name input and displays correct error message", async () => {
+	test("rejects empty bird input and displays correct error message", async () => {
 		const { findByText, getByRole } = await renderWithClient(
 			<SightingForm userId={USER_ID} />,
 		);
@@ -80,7 +81,28 @@ describe("SightingForm", () => {
 		);
 
 		expect(
-			await findByText(MESSAGES.sightings.errors.nameRequired),
+			await findByText(MESSAGES.sightings.errors.invalidBird),
+		).toBeOnTheScreen();
+
+		expect(mockCreateSighting).not.toHaveBeenCalled();
+	});
+
+	test("rejects bird input with invalid string and displays correct error message", async () => {
+		const { findByText, getByRole } = await renderWithClient(
+			<SightingForm userId={USER_ID} />,
+		);
+
+		await fireEvent.changeText(
+			screen.getByLabelText(MESSAGES.common.fields.commonName),
+			INVALID_BIRD_NAME,
+		);
+
+		await fireEvent.press(
+			getByRole("button", { name: MESSAGES.common.actions.submit }),
+		);
+
+		expect(
+			await findByText(MESSAGES.sightings.errors.invalidBird),
 		).toBeOnTheScreen();
 
 		expect(mockCreateSighting).not.toHaveBeenCalled();

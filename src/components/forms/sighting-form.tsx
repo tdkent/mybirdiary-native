@@ -23,6 +23,18 @@ export default function SightingForm({ userId }: Props) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
+	// use form
+	const {
+		control,
+		handleSubmit,
+		formState: { errors },
+		reset,
+	} = useForm<z.infer<typeof SightingSchema>>({
+		resolver: zodResolver(SightingSchema),
+		defaultValues: { commonName: "", date: getToday(), notes: "" },
+	});
+
+	// use mutation
 	const { error, isError, isPending, mutate } = useMutation({
 		mutationFn: ({ userId, formValues }: SightingMutation) =>
 			createSighting({ userId, formValues }),
@@ -34,16 +46,7 @@ export default function SightingForm({ userId }: Props) {
 		},
 	});
 
-	const {
-		control,
-		handleSubmit,
-		formState: { errors },
-		reset,
-	} = useForm<z.infer<typeof SightingSchema>>({
-		resolver: zodResolver(SightingSchema),
-		defaultValues: { commonName: "", date: getToday(), notes: "" },
-	});
-
+	// submit form
 	function onSubmit(values: SightingFormInputs) {
 		mutate({
 			userId,

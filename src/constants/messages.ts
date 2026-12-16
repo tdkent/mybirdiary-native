@@ -94,8 +94,8 @@ export const MESSAGES = {
 			notes: "No notes",
 		},
 		errors: {
+			invalidBird: "Please select a valid bird.",
 			invalidDate: "Invalid date range.",
-			nameRequired: "Name is required.",
 			notesTooLong: "Note must be less than 150 characters.",
 		},
 	},
