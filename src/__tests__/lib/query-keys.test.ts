@@ -1,16 +1,27 @@
 import { queryKeys } from "@/lib/query-keys";
 import {
 	BIRD_GREEN_HERON,
+	BIRD_SORT_COLUMN,
 	SIGHTING_GREEN_HERON,
+	SIGHTING_SORT_COLUMN,
 	USER_ID,
 } from "@/test/fixtures";
 
 describe("queryKeys factory", () => {
 	describe("sightings", () => {
 		test("returns correct sightings list query key", () => {
-			const key = queryKeys.list({ table: "sightings", userId: USER_ID });
+			const key = queryKeys.list({
+				table: "sightings",
+				userId: USER_ID,
+				sort: SIGHTING_SORT_COLUMN,
+			});
 
-			expect(key).toStrictEqual(["sightings", USER_ID, "list"]);
+			expect(key).toStrictEqual([
+				"sightings",
+				USER_ID,
+				"list",
+				{ sort: SIGHTING_SORT_COLUMN.id },
+			]);
 		});
 		test("returns correct sighting details query key", () => {
 			const key = queryKeys.detail({
@@ -30,9 +41,17 @@ describe("queryKeys factory", () => {
 
 	describe("birds", () => {
 		test("returns correct birds list query key", () => {
-			const key = queryKeys.list({ table: "birds", userId: USER_ID });
+			const key = queryKeys.list({
+				table: "birds",
+				userId: USER_ID,
+				sort: BIRD_SORT_COLUMN,
+			});
 
-			expect(key).toStrictEqual(["birds", "list"]);
+			expect(key).toStrictEqual([
+				"birds",
+				"list",
+				{ sort: BIRD_SORT_COLUMN.id },
+			]);
 		});
 
 		test("returns correct bird details query key", () => {
@@ -46,9 +65,16 @@ describe("queryKeys factory", () => {
 		});
 
 		test("returns correct birds list query key without a user", () => {
-			const key = queryKeys.list({ table: "birds" });
+			const key = queryKeys.list({
+				table: "birds",
+				sort: BIRD_SORT_COLUMN,
+			});
 
-			expect(key).toStrictEqual(["birds", "list"]);
+			expect(key).toStrictEqual([
+				"birds",
+				"list",
+				{ sort: BIRD_SORT_COLUMN.id },
+			]);
 		});
 
 		test("returns correct bird details query key without a user", () => {
@@ -77,9 +103,11 @@ describe("queryKeys factory", () => {
 		])("is a prefix of $table list and detail keys", ({ table, userId }) => {
 			const all = queryKeys.all({ table, userId });
 
-			expect(queryKeys.list({ table, userId }).slice(0, all.length)).toEqual(
-				all,
-			);
+			expect(
+				queryKeys
+					.list({ table, userId, sort: BIRD_SORT_COLUMN })
+					.slice(0, all.length),
+			).toEqual(all);
 			expect(
 				queryKeys
 					.detail({ table, userId, rowId: SIGHTING_GREEN_HERON.$id })

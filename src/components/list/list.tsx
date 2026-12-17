@@ -5,6 +5,7 @@ import { View } from "react-native";
 import ListItem from "@/components/list/list-item";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
+import type { SortableTableColumn } from "@/constants/db";
 import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { getListData } from "@/services/api/list";
@@ -16,10 +17,13 @@ import type { TableName } from "@/types/db";
 export default function List<T extends TableName>({
 	table,
 	userId,
+	sort,
 }: {
 	table: T;
 	userId?: string;
+	sort: SortableTableColumn;
 }) {
+	// useQuery
 	const {
 		data,
 		error,
@@ -30,12 +34,13 @@ export default function List<T extends TableName>({
 		isFetchingNextPage,
 		isPending,
 	} = useInfiniteQuery({
-		queryKey: queryKeys.list({ table, userId }),
-		queryFn: ({ pageParam }) => getListData({ table, pageParam }),
+		queryKey: queryKeys.list({ table, userId, sort }),
+		queryFn: ({ pageParam }) => getListData({ table, pageParam, sort }),
 		initialPageParam: null as string | null,
 		getNextPageParam: ({ lastId }) => lastId,
 	});
 
+	// FlashList
 	const rows = useMemo(() => {
 		return data?.pages.flatMap(({ result }) => result.rows);
 	}, [data]);

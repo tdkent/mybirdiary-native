@@ -1,5 +1,6 @@
 import { Query } from "react-native-appwrite";
 import { CONFIG } from "@/constants/config";
+import type { SortableTableColumn } from "@/constants/db";
 import { TABLES } from "@/constants/tables";
 import { UI } from "@/constants/ui";
 import { tablesDB } from "@/lib/appwrite";
@@ -10,22 +11,28 @@ import type { RowFor, TableName } from "@/types/db";
 export async function getListData<T extends TableName>({
 	table,
 	pageParam,
+	sort,
 }: {
 	table: T;
 	pageParam: string | null;
+	sort: SortableTableColumn;
 }) {
 	const { tableId, listSelect } = TABLES[table];
+
+	const sortOrder =
+		sort.order === "asc" ? Query.orderAsc(sort.col) : Query.orderDesc(sort.col);
+
+	const queries = [
+		Query.select(listSelect),
+		Query.limit(UI.list.limit),
+		sortOrder,
+	];
+
 	try {
 		const result = await tablesDB.listRows<RowFor[T]>({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId,
-			queries: pageParam
-				? [
-						Query.select(listSelect),
-						Query.limit(UI.list.limit),
-						Query.cursorAfter(pageParam),
-					]
-				: [Query.select(listSelect), Query.limit(UI.list.limit)],
+			queries: pageParam ? [...queries, Query.cursorAfter(pageParam)] : queries,
 		});
 
 		// A short page means there's nothing after it; null stops paging.

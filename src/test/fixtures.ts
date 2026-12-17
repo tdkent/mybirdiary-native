@@ -1,4 +1,5 @@
 import type { Models } from "react-native-appwrite";
+import type { SortableTableColumn } from "@/constants/db";
 import { MESSAGES } from "@/constants/messages";
 import type {
 	Bird,
@@ -29,7 +30,7 @@ export const VALID_REGISTER = Object.freeze({
 	userId: USER_ID,
 });
 
-/* ── Appwrite ──────────────────────────────────────────── */
+/* ── Database ──────────────────────────────────────────── */
 
 export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 	$id: "6b1b8ba2002b4d8963ce",
@@ -40,6 +41,27 @@ export const DEFAULT_APPWRITE_ROW: Models.Row = Object.freeze({
 	$updatedAt: "",
 	$permissions: [],
 });
+
+export const BIRD_SORT_COLUMN: SortableTableColumn = {
+	id: 123,
+	label: MESSAGES.common.sort.commonNameAsc,
+	col: "searchName",
+	order: "asc",
+};
+
+export const BIRD_FAMILY_OR_ORDER_SORT_COLUMN: SortableTableColumn = {
+	id: 234,
+	label: MESSAGES.common.sort.commonNameAsc,
+	col: "commonName",
+	order: "asc",
+};
+
+export const SIGHTING_SORT_COLUMN: SortableTableColumn = {
+	id: 345,
+	label: MESSAGES.common.sort.sightingDateDesc,
+	col: "date",
+	order: "desc",
+};
 
 /* ── Birds ──────────────────────────────────────────── */
 

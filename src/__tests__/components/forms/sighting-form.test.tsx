@@ -13,6 +13,7 @@ import {
 	BLUE_JAY_VALID,
 	NO_RESULTS_INPUT,
 	SIGHTING_GREEN_HERON,
+	SIGHTING_SORT_COLUMN,
 	USER_ID,
 } from "@/test/fixtures";
 import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
@@ -289,7 +290,11 @@ describe("SightingForm", () => {
 			const { findByText } = await renderWithClient(
 				<View>
 					<SightingForm userId={USER_ID} />
-					<List table="sightings" userId={USER_ID} />
+					<List
+						table="sightings"
+						userId={USER_ID}
+						sort={SIGHTING_SORT_COLUMN}
+					/>
 				</View>,
 				queryClient,
 			);

@@ -1,3 +1,4 @@
+import type { SortableTableColumn } from "@/constants/db";
 import { TABLES } from "@/constants/tables";
 import type { TableName } from "@/types/db";
 
@@ -9,9 +10,17 @@ export const queryKeys = {
 
 		return [table] as const;
 	},
-	list: ({ table, userId }: { table: TableName; userId?: string }) => {
+	list: ({
+		table,
+		userId,
+		sort,
+	}: {
+		table: TableName;
+		userId?: string;
+		sort: SortableTableColumn;
+	}) => {
 		const key = queryKeys.all({ table, userId });
-		return [...key, "list"] as const;
+		return [...key, "list", { sort: sort.id }] as const;
 	},
 	detail: ({
 		table,

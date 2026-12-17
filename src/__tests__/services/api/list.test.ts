@@ -5,9 +5,12 @@ import { UI } from "@/constants/ui";
 import { tablesDB } from "@/lib/appwrite";
 import { getListData } from "@/services/api/list";
 import {
+	BIRD_FAMILY_OR_ORDER_SORT_COLUMN,
 	BIRD_GREAT_BLUE_HERON,
 	BIRD_GREEN_HERON,
+	BIRD_SORT_COLUMN,
 	SIGHTING_GREAT_BLUE_HERON,
+	SIGHTING_SORT_COLUMN,
 } from "@/test/fixtures";
 import {
 	MOCK_APPWRITE_LIST_BIRD_FAMILIES,
@@ -22,7 +25,11 @@ describe("getListData", () => {
 	test("requests birds and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_BIRDS);
 
-		const result = await getListData({ table: "birds", pageParam: null });
+		const result = await getListData({
+			table: "birds",
+			pageParam: null,
+			sort: BIRD_SORT_COLUMN,
+		});
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
@@ -31,6 +38,7 @@ describe("getListData", () => {
 			queries: [
 				Query.select(["*", "birdImages.*"]),
 				Query.limit(UI.list.limit),
+				Query.orderAsc(BIRD_SORT_COLUMN.col),
 			],
 		});
 		expect(result).toEqual({ result: MOCK_APPWRITE_LIST_BIRDS, lastId: null });
@@ -42,13 +50,18 @@ describe("getListData", () => {
 		const result = await getListData({
 			table: "birdFamilies",
 			pageParam: null,
+			sort: BIRD_FAMILY_OR_ORDER_SORT_COLUMN,
 		});
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRD_FAMILIES_TABLE_ID,
-			queries: [Query.select(["*"]), Query.limit(UI.list.limit)],
+			queries: [
+				Query.select(["*"]),
+				Query.limit(UI.list.limit),
+				Query.orderAsc(BIRD_FAMILY_OR_ORDER_SORT_COLUMN.col),
+			],
 		});
 		expect(result).toEqual({
 			result: MOCK_APPWRITE_LIST_BIRD_FAMILIES,
@@ -59,13 +72,21 @@ describe("getListData", () => {
 	test("requests bird orders and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_BIRD_ORDERS);
 
-		const result = await getListData({ table: "birdOrders", pageParam: null });
+		const result = await getListData({
+			table: "birdOrders",
+			pageParam: null,
+			sort: BIRD_FAMILY_OR_ORDER_SORT_COLUMN,
+		});
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.BIRD_ORDERS_TABLE_ID,
-			queries: [Query.select(["*"]), Query.limit(UI.list.limit)],
+			queries: [
+				Query.select(["*"]),
+				Query.limit(UI.list.limit),
+				Query.orderAsc(BIRD_FAMILY_OR_ORDER_SORT_COLUMN.col),
+			],
 		});
 		expect(result).toEqual({
 			result: MOCK_APPWRITE_LIST_BIRD_ORDERS,
@@ -76,13 +97,21 @@ describe("getListData", () => {
 	test("requests sightings and receives expected data", async () => {
 		mockListRows.mockResolvedValueOnce(MOCK_APPWRITE_LIST_SIGHTINGS);
 
-		const result = await getListData({ table: "sightings", pageParam: null });
+		const result = await getListData({
+			table: "sightings",
+			pageParam: null,
+			sort: SIGHTING_SORT_COLUMN,
+		});
 
 		expect(mockListRows).toHaveBeenCalledTimes(1);
 		expect(mockListRows).toHaveBeenCalledWith({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: CONFIG.SIGHTINGS_TABLE_ID,
-			queries: [Query.select(["*", "bird.*"]), Query.limit(UI.list.limit)],
+			queries: [
+				Query.select(["*", "bird.*"]),
+				Query.limit(UI.list.limit),
+				Query.orderDesc(SIGHTING_SORT_COLUMN.col),
+			],
 		});
 		expect(result).toEqual({
 			result: MOCK_APPWRITE_LIST_SIGHTINGS,
@@ -94,7 +123,11 @@ describe("getListData", () => {
 		mockListRows.mockRejectedValueOnce(new Error("fetch failed"));
 
 		await expect(
-			getListData({ table: "birds", pageParam: null }),
+			getListData({
+				table: "birds",
+				pageParam: null,
+				sort: BIRD_SORT_COLUMN,
+			}),
 		).rejects.toThrow(MESSAGES.common.errors.fetchFailed);
 	});
 
@@ -115,7 +148,11 @@ describe("getListData", () => {
 		);
 
 		await expect(
-			getListData({ table: "sightings", pageParam: null }),
+			getListData({
+				table: "sightings",
+				pageParam: null,
+				sort: SIGHTING_SORT_COLUMN,
+			}),
 		).rejects.toThrow(msg);
 	});
 
@@ -129,6 +166,7 @@ describe("getListData", () => {
 			const { lastId } = await getListData({
 				table: "birds",
 				pageParam: BIRD_GREEN_HERON.$id,
+				sort: BIRD_SORT_COLUMN,
 			});
 
 			expect(lastId).toBeNull();
@@ -149,6 +187,7 @@ describe("getListData", () => {
 			const { lastId } = await getListData({
 				table: "birds",
 				pageParam: null,
+				sort: BIRD_SORT_COLUMN,
 			});
 
 			expect(lastId).toBe(BIRD_GREAT_BLUE_HERON.$id);
@@ -160,6 +199,7 @@ describe("getListData", () => {
 			await getListData({
 				table: "sightings",
 				pageParam: SIGHTING_GREAT_BLUE_HERON.$id,
+				sort: SIGHTING_SORT_COLUMN,
 			});
 
 			expect(mockListRows).toHaveBeenCalledWith({
@@ -168,6 +208,7 @@ describe("getListData", () => {
 				queries: [
 					Query.select(["*", "bird.*"]),
 					Query.limit(UI.list.limit),
+					Query.orderDesc(SIGHTING_SORT_COLUMN.col),
 					Query.cursorAfter(SIGHTING_GREAT_BLUE_HERON.$id),
 				],
 			});
