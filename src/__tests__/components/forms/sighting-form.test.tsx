@@ -243,7 +243,7 @@ describe("SightingForm", () => {
 			expect(mockCreateSighting).toHaveBeenCalledWith({
 				userId: USER_ID,
 				formValues: expect.objectContaining({
-					commonName: BIRD_GREEN_HERON.commonName,
+					bird: BIRD_GREEN_HERON.$id,
 					date: sightingDate,
 					notes: SIGHTING_GREEN_HERON.notes,
 				}),
@@ -252,9 +252,7 @@ describe("SightingForm", () => {
 
 		test("navigates to the sightings list after a successful submit", async () => {
 			await renderWithClient(<SightingForm userId={USER_ID} />);
-
 			await submitValidForm();
-
 			expect(mockPush).toHaveBeenCalledWith("/sightings");
 		});
 

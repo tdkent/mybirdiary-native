@@ -87,7 +87,7 @@ export const BIRD_FAMILY_ACCIPITRIDAE: BirdFamily = Object.freeze({
 
 const BIRD_GREEN_HERON_BASE: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "04fc526f-b3b0-4d45-a22a-c08eae3c63ff",
+	$id: "d3da2a00-01ca-4167-aef7-3c3115e81cd4",
 	commonName: "Green Heron",
 	searchName: "green heron",
 	scientificName: "Butorides virescens",

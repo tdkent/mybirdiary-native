@@ -9,7 +9,7 @@ import BirdInput from "@/components/forms/inputs/bird";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
-import { BIRD_COMMON_NAMES } from "@/constants/data";
+import birds from "@/constants/bird-search.json";
 import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
@@ -44,14 +44,19 @@ export default function SightingForm({ userId }: Props) {
 		setValue("commonName", birdName);
 	}
 
-	const isValidBird = BIRD_COMMON_NAMES.find(
-		(commonName) => commonName === currBirdName.trim(),
+	const isValidBird = birds.find(
+		({ commonName }) => commonName === currBirdName.trim(),
 	);
 
 	// use mutation
 	const { error, isError, isPending, mutate } = useMutation({
-		mutationFn: ({ userId, formValues }: SightingMutation) =>
-			createSighting({ userId, formValues }),
+		mutationFn: ({
+			userId,
+			formValues,
+		}: {
+			userId: string;
+			formValues: SightingMutation;
+		}) => createSighting({ userId, formValues }),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
 				queryKey: queryKeys.list({ table: "sightings", userId }),
@@ -61,14 +66,18 @@ export default function SightingForm({ userId }: Props) {
 	});
 
 	// submit form
-	function onSubmit(values: SightingFormInputs) {
+	function onSubmit(formValues: SightingFormInputs) {
+		if (!isValidBird) throw new Error(MESSAGES.sightings.errors.invalidBird);
+
 		mutate({
 			userId,
 			formValues: {
-				...values,
-				notes: values.notes.trim() || null,
+				bird: isValidBird.id,
+				date: formValues.date,
+				notes: formValues.notes,
 			},
 		});
+
 		reset();
 	}
 
