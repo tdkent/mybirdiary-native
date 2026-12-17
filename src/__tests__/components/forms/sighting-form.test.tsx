@@ -73,44 +73,7 @@ describe("SightingForm", () => {
 	});
 
 	describe("Bird input", () => {
-		test("rejects empty bird input and displays correct error message", async () => {
-			const { findByText, getByRole } = await renderWithClient(
-				<SightingForm userId={USER_ID} />,
-			);
-
-			await fireEvent.press(
-				getByRole("button", { name: MESSAGES.common.actions.submit }),
-			);
-
-			expect(
-				await findByText(MESSAGES.sightings.errors.invalidBird),
-			).toBeOnTheScreen();
-
-			expect(mockCreateSighting).not.toHaveBeenCalled();
-		});
-
-		test("rejects bird input with invalid string and displays correct error message", async () => {
-			const { findByText, getByRole } = await renderWithClient(
-				<SightingForm userId={USER_ID} />,
-			);
-
-			await fireEvent.changeText(
-				screen.getByLabelText(MESSAGES.common.fields.commonName),
-				BLUE_JAY_INVALID,
-			);
-
-			await fireEvent.press(
-				getByRole("button", { name: MESSAGES.common.actions.submit }),
-			);
-
-			expect(
-				await findByText(MESSAGES.sightings.errors.invalidBird),
-			).toBeOnTheScreen();
-
-			expect(mockCreateSighting).not.toHaveBeenCalled();
-		});
-
-		test("Displays expected search results if text entered", async () => {
+		test("Displays search results if text entered", async () => {
 			const { findByText, queryByText, getByText } = await renderWithClient(
 				<SightingForm userId={USER_ID} />,
 			);
@@ -118,13 +81,12 @@ describe("SightingForm", () => {
 			// Check that search results do not appear if input is empty
 			expect(queryByText(MESSAGES.sightings.form.select)).not.toBeOnTheScreen();
 
-			// Add invalid bird name ('Blu Jay') to display results
+			// Search results display if invalid bird name is entered
 			await fireEvent.changeText(
 				screen.getByLabelText(MESSAGES.common.fields.commonName),
 				BLUE_JAY_INVALID,
 			);
 
-			// Check that search results component has entered screen
 			expect(
 				await findByText(MESSAGES.sightings.form.select),
 			).toBeOnTheScreen();
@@ -140,20 +102,48 @@ describe("SightingForm", () => {
 				<SightingForm userId={USER_ID} />,
 			);
 
-			// Enter 'Green Heron' into input, then press pressable list item
+			// Enter invalid bird into input, then press pressable list item
 			await fireEvent.changeText(
 				screen.getByLabelText(MESSAGES.common.fields.commonName),
-				BIRD_GREEN_HERON.commonName,
+				BLUE_JAY_INVALID,
 			);
 
-			const pressable = await findByRole("button", {
-				name: BIRD_GREEN_HERON.commonName,
-			});
-
-			await fireEvent.press(pressable);
+			await fireEvent.press(
+				await findByRole("button", {
+					name: BLUE_JAY_VALID,
+				}),
+			);
 
 			// Check that search results component has left the screen
 			expect(queryByText(MESSAGES.sightings.form.select)).not.toBeOnTheScreen();
+		});
+
+		test("Submit button is disabled until user selects a valid bird", async () => {
+			const { getByRole } = await renderWithClient(
+				<SightingForm userId={USER_ID} />,
+			);
+
+			const submitBtn = getByRole("button", {
+				name: MESSAGES.common.actions.submit,
+			});
+			// Submit button is disabled by default
+			expect(submitBtn).toBeDisabled();
+
+			// Enter invalid bird and test submit button is still disabled
+			await fireEvent.changeText(
+				screen.getByLabelText(MESSAGES.common.fields.commonName),
+				BLUE_JAY_INVALID,
+			);
+
+			expect(submitBtn).toBeDisabled();
+
+			// Enter valid bird and test submit button is enabled
+			await fireEvent.changeText(
+				screen.getByLabelText(MESSAGES.common.fields.commonName),
+				BLUE_JAY_VALID,
+			);
+
+			expect(submitBtn).not.toBeDisabled();
 		});
 	});
 

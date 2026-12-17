@@ -1,4 +1,3 @@
-import type { Dispatch, SetStateAction } from "react";
 import { Pressable, View } from "react-native";
 import ThemedText from "@/components/ui/themed-text";
 import { MESSAGES } from "@/constants/messages";
@@ -9,14 +8,9 @@ interface Props {
 		commonName: string;
 	}[];
 	setBirdValue: (birdName: string) => void;
-	setSelected: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function SearchResults({
-	displayItems,
-	setBirdValue,
-	setSelected,
-}: Props) {
+export default function SearchResults({ displayItems, setBirdValue }: Props) {
 	return (
 		<View className="my-2">
 			<ThemedText>{MESSAGES.sightings.form.select}</ThemedText>
@@ -26,7 +20,6 @@ export default function SearchResults({
 						key={id}
 						onPress={() => {
 							setBirdValue(commonName);
-							setSelected(true);
 						}}
 						role="button"
 					>

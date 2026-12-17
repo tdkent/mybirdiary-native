@@ -1,5 +1,4 @@
 import Fuse from "fuse.js";
-import type { Dispatch, SetStateAction } from "react";
 import type { Noop } from "react-hook-form";
 import { View } from "react-native";
 import SearchResults from "@/components/forms/inputs/search-results";
@@ -15,8 +14,7 @@ interface Props {
 	disabled: boolean;
 	errors: string | undefined;
 	setBirdValue: (birdName: string) => void;
-	selected: boolean;
-	setSelected: Dispatch<SetStateAction<boolean>>;
+	isValidBird: boolean;
 }
 
 // fuse.js
@@ -34,15 +32,14 @@ export default function BirdInput({
 	disabled,
 	errors,
 	setBirdValue,
-	selected,
-	setSelected,
+	isValidBird,
 }: Props) {
 	const results = currBirdName ? fuse.search(currBirdName) : [];
 
 	// do not display if input contains a valid bird
 	// limit to 6 search results
 	const displayItems =
-		!selected && results.length > 0
+		!isValidBird && results.length > 0
 			? results.map(({ item }) => item).slice(0, 6)
 			: null;
 
@@ -61,7 +58,6 @@ export default function BirdInput({
 				<SearchResults
 					displayItems={displayItems}
 					setBirdValue={setBirdValue}
-					setSelected={setSelected}
 				/>
 			)}
 		</View>

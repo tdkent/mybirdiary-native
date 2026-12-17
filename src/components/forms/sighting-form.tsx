@@ -2,7 +2,6 @@ import DateTimePicker from "@expo/ui/community/datetime-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import type { z } from "zod";
@@ -10,6 +9,7 @@ import BirdInput from "@/components/forms/inputs/bird";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
+import { BIRD_COMMON_NAMES } from "@/constants/data";
 import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
@@ -43,8 +43,10 @@ export default function SightingForm({ userId }: Props) {
 	function setBirdValue(birdName: string) {
 		setValue("commonName", birdName);
 	}
-	// check bird valid input
-	const [selected, setSelected] = useState(false);
+
+	const isValidBird = BIRD_COMMON_NAMES.find(
+		(commonName) => commonName === currBirdName.trim(),
+	);
 
 	// use mutation
 	const { error, isError, isPending, mutate } = useMutation({
@@ -60,7 +62,6 @@ export default function SightingForm({ userId }: Props) {
 
 	// submit form
 	function onSubmit(values: SightingFormInputs) {
-		console.log("form values", values);
 		mutate({
 			userId,
 			formValues: {
@@ -90,8 +91,7 @@ export default function SightingForm({ userId }: Props) {
 						disabled={isPending}
 						errors={errors.commonName?.message}
 						setBirdValue={setBirdValue}
-						selected={selected}
-						setSelected={setSelected}
+						isValidBird={!!isValidBird}
 					/>
 				)}
 				name="commonName"
@@ -138,7 +138,7 @@ export default function SightingForm({ userId }: Props) {
 			/>
 
 			<ThemedButton
-				disabled={isPending || !selected}
+				disabled={isPending || !isValidBird}
 				label={
 					isPending
 						? MESSAGES.common.actions.submitting
