@@ -3,6 +3,7 @@ import ThemedText from "@/components/ui/themed-text";
 import { MESSAGES } from "@/constants/messages";
 
 interface Props {
+	currBirdName: string;
 	displayItems: {
 		id: string;
 		commonName: string;
@@ -10,23 +11,35 @@ interface Props {
 	setBirdValue: (birdName: string) => void;
 }
 
-export default function SearchResults({ displayItems, setBirdValue }: Props) {
+export default function SearchResults({
+	currBirdName,
+	displayItems,
+	setBirdValue,
+}: Props) {
 	return (
 		<View className="my-2">
-			<ThemedText>{MESSAGES.sightings.form.select}</ThemedText>
-			<View>
-				{displayItems.map(({ id, commonName }) => (
-					<Pressable
-						key={id}
-						onPress={() => {
-							setBirdValue(commonName);
-						}}
-						role="button"
-					>
-						<ThemedText>{commonName}</ThemedText>
-					</Pressable>
-				))}
-			</View>
+			{currBirdName ? (
+				<View>
+					<ThemedText>{MESSAGES.sightings.fields.selectBird}</ThemedText>
+					<View>
+						{displayItems.length ? (
+							displayItems.map(({ id, commonName }) => (
+								<Pressable
+									key={id}
+									onPress={() => {
+										setBirdValue(commonName);
+									}}
+									role="button"
+								>
+									<ThemedText>{commonName}</ThemedText>
+								</Pressable>
+							))
+						) : (
+							<ThemedText>{MESSAGES.sightings.empty.search}</ThemedText>
+						)}
+					</View>
+				</View>
+			) : null}
 		</View>
 	);
 }

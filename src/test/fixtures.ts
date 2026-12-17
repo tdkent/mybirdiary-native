@@ -116,7 +116,7 @@ export const BIRD_GREEN_HERON: Bird = Object.freeze({
 
 export const BIRD_GREAT_BLUE_HERON_BASE: Bird = Object.freeze({
 	...DEFAULT_APPWRITE_ROW,
-	$id: "0176a2ea-645b-44eb-bb2d-2280e48814bf",
+	$id: "38af0b2c-441e-4c4c-9a5c-a810edd0e7f7",
 	commonName: "Great Blue Heron",
 	searchName: "great blue heron",
 	scientificName: "Ardea herodias",
@@ -145,6 +145,7 @@ export const BIRD_GREAT_BLUE_HERON: Bird = Object.freeze({
 
 export const BLUE_JAY_INVALID = "Blu Jay";
 export const BLUE_JAY_VALID = "Blue Jay";
+export const NO_RESULTS_INPUT = "zzz";
 
 export const BIRD_DESCRIPTION_LIST: DescriptionListItem[] = [
 	{

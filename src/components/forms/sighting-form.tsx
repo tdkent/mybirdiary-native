@@ -38,14 +38,14 @@ export default function SightingForm({ userId }: Props) {
 		defaultValues: { commonName: "", date: getToday(), notes: "" },
 	});
 
-	const currBirdName = watch("commonName");
+	const currBirdName = watch("commonName").trim();
 
 	function setBirdValue(birdName: string) {
 		setValue("commonName", birdName);
 	}
 
 	const isValidBird = birds.find(
-		({ commonName }) => commonName === currBirdName.trim(),
+		({ commonName }) => commonName === currBirdName,
 	);
 
 	// use mutation

@@ -1,3 +1,5 @@
+import { UI } from "@/constants/ui";
+
 /**
  * User-facing strings, grouped by feature. Table features use their
  * `TableName` as the key, so generic components can read `MESSAGES[table]`.
@@ -12,6 +14,9 @@
  * - `links`: link text.
  * - `empty`: fallbacks for missing data.
  * - `errors`: error messages.
+ *
+ * `common` holds strings shared across features. It uses the same sub-keys, and
+ * can also hold one-off strings that don't fit any of them at its top level.
  */
 export const MESSAGES = {
 	common: {
@@ -54,8 +59,8 @@ export const MESSAGES = {
 			register: "Create a new account",
 		},
 		fields: {
-			email: "email",
-			password: "password",
+			email: "Email",
+			password: "Password",
 		},
 		links: {
 			haveAccount: "Already a member?",
@@ -71,7 +76,7 @@ export const MESSAGES = {
 			invalidCredentials: "Invalid email or password.",
 			invalidEmail: "Please enter a valid email.",
 			passwordTooShort: "Password must be at least 8 characters.",
-			passwordTooLong: "Password must be less than 128 characters.",
+			passwordTooLong: "Password must be 128 characters or fewer.",
 			unauthorized: "Your session has expired. Please sign in again.",
 		},
 	},
@@ -85,6 +90,9 @@ export const MESSAGES = {
 			details: "Sighting Details",
 			new: "Create a New Sighting",
 		},
+		fields: {
+			selectBird: "Select a bird:",
+		},
 		links: {
 			viewAll: "View all sightings",
 		},
@@ -92,14 +100,12 @@ export const MESSAGES = {
 			bird: "Unknown bird",
 			list: "You have not created any sightings!",
 			notes: "No notes",
+			search: "No birds found.",
 		},
 		errors: {
 			invalidBird: "Please select a valid bird.",
 			invalidDate: "Invalid date range.",
-			notesTooLong: "Note must be less than 150 characters.",
-		},
-		form: {
-			select: "Select a bird:",
+			notesTooLong: `Note must be ${UI.validation.notesCharLimit} characters or fewer.`,
 		},
 	},
 	birds: {

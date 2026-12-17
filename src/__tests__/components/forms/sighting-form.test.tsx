@@ -11,6 +11,7 @@ import {
 	BIRD_GREEN_HERON,
 	BLUE_JAY_INVALID,
 	BLUE_JAY_VALID,
+	NO_RESULTS_INPUT,
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
@@ -79,7 +80,9 @@ describe("SightingForm", () => {
 			);
 
 			// Check that search results do not appear if input is empty
-			expect(queryByText(MESSAGES.sightings.form.select)).not.toBeOnTheScreen();
+			expect(
+				queryByText(MESSAGES.sightings.fields.selectBird),
+			).not.toBeOnTheScreen();
 
 			// Search results display if invalid bird name is entered
 			await fireEvent.changeText(
@@ -88,13 +91,29 @@ describe("SightingForm", () => {
 			);
 
 			expect(
-				await findByText(MESSAGES.sightings.form.select),
+				await findByText(MESSAGES.sightings.fields.selectBird),
 			).toBeOnTheScreen();
 
 			// Expected: 'Blue Jay'
 			expect(getByText(BLUE_JAY_VALID)).toBeOnTheScreen();
 			// Not expected: 'Green Heron'
 			expect(queryByText(BIRD_GREEN_HERON.commonName)).not.toBeOnTheScreen();
+		});
+
+		test("Displays 'not found' text if no search results found", async () => {
+			const { findByText } = await renderWithClient(
+				<SightingForm userId={USER_ID} />,
+			);
+
+			// Search results display if invalid bird name is entered
+			await fireEvent.changeText(
+				screen.getByLabelText(MESSAGES.common.fields.commonName),
+				NO_RESULTS_INPUT,
+			);
+
+			expect(
+				await findByText(MESSAGES.sightings.empty.search),
+			).toBeOnTheScreen();
 		});
 
 		test("Search results leave screen after user selects a bird", async () => {
@@ -115,7 +134,9 @@ describe("SightingForm", () => {
 			);
 
 			// Check that search results component has left the screen
-			expect(queryByText(MESSAGES.sightings.form.select)).not.toBeOnTheScreen();
+			expect(
+				queryByText(MESSAGES.sightings.fields.selectBird),
+			).not.toBeOnTheScreen();
 		});
 
 		test("Submit button is disabled until user selects a valid bird", async () => {

@@ -22,6 +22,7 @@ const fuse = new Fuse(birds, {
 	keys: ["commonName"],
 	threshold: 0.3,
 	includeScore: true,
+	ignoreDiacritics: true,
 });
 
 export default function BirdInput({
@@ -38,10 +39,9 @@ export default function BirdInput({
 
 	// do not display if input contains a valid bird
 	// limit to 6 search results
-	const displayItems =
-		!isValidBird && results.length > 0
-			? results.map(({ item }) => item).slice(0, 6)
-			: null;
+	const displayItems = !isValidBird
+		? results.map(({ item }) => item).slice(0, 6)
+		: null;
 
 	return (
 		<View>
@@ -56,6 +56,7 @@ export default function BirdInput({
 
 			{displayItems && (
 				<SearchResults
+					currBirdName={currBirdName}
 					displayItems={displayItems}
 					setBirdValue={setBirdValue}
 				/>

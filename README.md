@@ -26,17 +26,15 @@ The application is still in early development, with the second milestone (MVP #2
 - [x] Add new Bird Family list and details screens
 - [x] Add new Bird Order list and details screens
 - [x] Display bird images
-- [ ] Create sighting form uses production data
-- [ ] Name input searches bird data to show auto-fill options
+- [x] Create sighting form uses production data
+- [x] Name input searches bird data to show auto-fill options
 - [ ] Apply basic styling
 - [ ] Add manual light/dark mode switcher
 - [x] Paginate lists (infinite scroll)
-- [ ] Sort lists
 
 ### Limitations and stubs
 
 - New sighting form incomplete
-  - sends hardcoded bird id to db only
   - no location data
 - Authentication is incomplete
   - verify email
@@ -61,6 +59,7 @@ See the [Roadmap section](#roadmap) for more info
 - Jest
 - Biome
 - Luxon
+- Fuse.js
 
 ## Prerequisites
 
@@ -250,7 +249,7 @@ Appwrite can't make a relationship column required. The console's Required optio
 
 - `birds.birdFamily`, `bird_families.birdOrder` and `bird_images.bird` are required by convention. Every seeded row has been checked to have its relation, and clients can't write to these tables (see [Permissions](#permissions)), so the app treats these columns as never `null`.
 - Every `birds` row has at least one `bird_images` row, so the app treats `birds.birdImages` as never empty and picks the primary image (or the first one) without a fallback. Check this when adding birds or removing images.
-- `sightings.bird` is written by users and isn't enforced on the server. The sighting form will validate the bird before submitting (MVP 2), but a user could call the Appwrite API directly and create or update a sighting with no bird. That's accepted for now, because row-level security means such a row is only ever visible to the user who made it, and the app handles a `null` bird when rendering. If sightings ever become visible to other users or feed shared data like stats or leaderboards, enforce this on the server: remove client create and update permissions on `sightings` and route those writes through an Appwrite Function that validates the bird.
+- `sightings.bird` is written by users and isn't enforced on the server. The sighting form validates the bird before submitting, but a user could call the Appwrite API directly and create or update a sighting with no bird. That's accepted for now, because row-level security means such a row is only ever visible to the user who made it, and the app handles a `null` bird when rendering. If sightings ever become visible to other users or feed shared data like stats or leaderboards, enforce this on the server: remove client create and update permissions on `sightings` and route those writes through an Appwrite Function that validates the bird.
 
 #### Permissions
 
@@ -287,7 +286,9 @@ Each `bird_images` row's `imageKey` is the base name (ex. `blue-jay-adult-1-v1` 
 
 The source image files are in `assets/bird-images/` (gitignored; the current set is in `raw-updated-12032026/`), named `{imageKey}.{ext}`. See [Images](#images) for how they're processed and served.
 
-`birdId` is currently hardcoded when creating a new sighting. Set it in `mutate.ts` to the `$id` of a row in `birds.csv`, or creating a new sighting will fail.
+#### bird-search.json
+
+`bird-search.json` is a data store used to display search results in response to user input. It is generated from `birds.csv` and needs to be regenerated when that file changes.
 
 ### Images
 
@@ -313,7 +314,7 @@ Opens the app in iOS Simulator. Includes `WITH_ROZENITE=true` in script to open 
 
 Runs `expo start` to start up application with options to run in Expo Go or a simulator.
 
-#### `npm start clear`
+#### `npm run start:clear`
 
 Runs `expo start` with `--clear` flag to refresh stale code after Metro or package updates, or updating config files.
 
@@ -404,18 +405,20 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 - `setup.ts`: the global mocks below
 - `query-client.tsx`: `renderWithClient`, `createTestQueryClient` and `createQueryWrapper`
 - `fixtures.ts`: static test data, including a default Appwrite row and full bird, bird image, family, order and sighting rows built on it. Every full bird row has at least one image, like the production data. The `_BASE` bird rows have no images and exist only so image rows can point back to their bird.
-- `mocks.ts`: Appwrite lists, edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
+- `mocks.ts`: Appwrite lists, the list pages built from them (`MOCK_LIST_PAGE_*`), edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
 
 ### Global mocks
 
 `src/test/setup.ts` mocks these modules for every test:
 
-- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query.select`, `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
+- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query` (`select`, `limit` and `cursorAfter`), `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
 - `uniwind`
 
 Before each test it also clears all mocks and silences `console.error`.
 
 TanStack Query is **not** mocked. Components that use it are rendered inside a real test `QueryClient` with `renderWithClient`, and tests control the data by mocking the `services/api` modules.
+
+The bird search data (`src/constants/bird-search.json`) isn't mocked either. The sighting form looks up bird IDs in it, so a bird fixture used in a form test needs the same `$id` and `commonName` as its row in that file.
 
 ### Testing scripts
 
@@ -466,10 +469,11 @@ src/
 │   ├── common/          GoBackButton, BirdImage, ImageAttribution
 │   ├── details/         generic Details, DescriptionList, NotFound
 │   ├── forms/           auth-form, sighting-form
+│   │   └── inputs/      bird name input with fuzzy search, search results
 │   ├── list/            generic List and ListItem
 │   ├── navigators/      root-navigator with Stack.Protected and the screen error boundary
 │   └── ui/              themed primitives, splash, ScreenErrorBoundary
-├── constants/           config, licenses, messages, navigation, tables, validation
+├── constants/           bird search data, config, licenses, messages, navigation, tables, ui
 ├── context/             auth context
 ├── hooks/               use-auth, use-user
 ├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle, route param validation
