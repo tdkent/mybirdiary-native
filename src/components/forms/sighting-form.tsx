@@ -3,11 +3,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { z } from "zod";
+import BirdInput from "@/components/forms/inputs/bird";
 import ThemedButton from "@/components/ui/themed-button";
 import ThemedText from "@/components/ui/themed-text";
 import ThemedTextInput from "@/components/ui/themed-text-input";
+import birds from "@/constants/bird-search.json";
 import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
@@ -23,9 +25,38 @@ export default function SightingForm({ userId }: Props) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
+	// use form
+	const {
+		control,
+		handleSubmit,
+		formState: { errors },
+		reset,
+		watch,
+		setValue,
+	} = useForm<z.infer<typeof SightingSchema>>({
+		resolver: zodResolver(SightingSchema),
+		defaultValues: { commonName: "", date: getToday(), notes: "" },
+	});
+
+	const currBirdName = watch("commonName").trim();
+
+	function setBirdValue(birdName: string) {
+		setValue("commonName", birdName);
+	}
+
+	const isValidBird = birds.find(
+		({ commonName }) => commonName === currBirdName,
+	);
+
+	// use mutation
 	const { error, isError, isPending, mutate } = useMutation({
-		mutationFn: ({ userId, formValues }: SightingMutation) =>
-			createSighting({ userId, formValues }),
+		mutationFn: ({
+			userId,
+			formValues,
+		}: {
+			userId: string;
+			formValues: SightingMutation;
+		}) => createSighting({ userId, formValues }),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
 				queryKey: queryKeys.list({ table: "sightings", userId }),
@@ -34,41 +65,42 @@ export default function SightingForm({ userId }: Props) {
 		},
 	});
 
-	const {
-		control,
-		handleSubmit,
-		formState: { errors },
-		reset,
-	} = useForm<z.infer<typeof SightingSchema>>({
-		resolver: zodResolver(SightingSchema),
-		defaultValues: { commonName: "", date: getToday(), notes: "" },
-	});
+	// submit form
+	function onSubmit(formValues: SightingFormInputs) {
+		if (!isValidBird) throw new Error(MESSAGES.sightings.errors.invalidBird);
 
-	function onSubmit(values: SightingFormInputs) {
 		mutate({
 			userId,
 			formValues: {
-				...values,
-				notes: values.notes.trim() || null,
+				bird: isValidBird.id,
+				date: formValues.date,
+				notes: formValues.notes,
 			},
 		});
+
 		reset();
 	}
 
 	return (
-		<View>
+		<ScrollView
+			automaticallyAdjustKeyboardInsets
+			className="grow-0"
+			keyboardShouldPersistTaps="handled"
+		>
 			{isError && <ThemedText>{error.message}</ThemedText>}
 
 			<Controller
 				control={control}
 				render={({ field: { onChange, onBlur, value } }) => (
-					<ThemedTextInput
+					<BirdInput
 						onBlur={onBlur}
-						onChangeText={onChange}
+						onChange={onChange}
+						currBirdName={currBirdName}
 						value={value}
 						disabled={isPending}
-						label={MESSAGES.common.fields.commonName}
-						validationError={errors.commonName?.message}
+						errors={errors.commonName?.message}
+						setBirdValue={setBirdValue}
+						isValidBird={!!isValidBird}
 					/>
 				)}
 				name="commonName"
@@ -115,7 +147,7 @@ export default function SightingForm({ userId }: Props) {
 			/>
 
 			<ThemedButton
-				disabled={isPending}
+				disabled={isPending || !isValidBird}
 				label={
 					isPending
 						? MESSAGES.common.actions.submitting
@@ -123,6 +155,6 @@ export default function SightingForm({ userId }: Props) {
 				}
 				onPress={handleSubmit(onSubmit)}
 			/>
-		</View>
+		</ScrollView>
 	);
 }

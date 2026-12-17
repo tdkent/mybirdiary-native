@@ -2,18 +2,18 @@ import { AppwriteException, Permission, Role } from "react-native-appwrite";
 import { CONFIG } from "@/constants/config";
 import { MESSAGES } from "@/constants/messages";
 import { tablesDB } from "@/lib/appwrite";
-import { birdId, createSighting } from "@/services/api/mutate";
+import { createSighting } from "@/services/api/mutate";
 import {
 	BIRD_GREEN_HERON,
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
-import type { SightingFormInputs } from "@/types/forms";
+import type { SightingMutation } from "@/types/forms";
 
 const mockCreateRow = jest.mocked(tablesDB.createRow);
 
-const CREATE_SIGHTING_INPUTS: SightingFormInputs = {
-	commonName: BIRD_GREEN_HERON.commonName,
+const CREATE_MUTATION_VALUES: SightingMutation = {
+	bird: BIRD_GREEN_HERON.$id,
 	date: new Date("2026-11-27T12:00:00.000Z"),
 	notes: SIGHTING_GREEN_HERON.notes as string,
 };
@@ -24,7 +24,7 @@ describe("createSighting", () => {
 
 		const result = await createSighting({
 			userId: USER_ID,
-			formValues: CREATE_SIGHTING_INPUTS,
+			formValues: CREATE_MUTATION_VALUES,
 		});
 
 		expect(mockCreateRow).toHaveBeenCalledTimes(1);
@@ -33,8 +33,8 @@ describe("createSighting", () => {
 			tableId: CONFIG.SIGHTINGS_TABLE_ID,
 			rowId: "unique-id",
 			data: {
-				bird: birdId,
-				date: CREATE_SIGHTING_INPUTS.date,
+				bird: CREATE_MUTATION_VALUES.bird,
+				date: CREATE_MUTATION_VALUES.date,
 				notes: SIGHTING_GREEN_HERON.notes,
 			},
 			permissions: [
@@ -52,7 +52,7 @@ describe("createSighting", () => {
 		await expect(
 			createSighting({
 				userId: USER_ID,
-				formValues: CREATE_SIGHTING_INPUTS,
+				formValues: CREATE_MUTATION_VALUES,
 			}),
 		).rejects.toThrow(MESSAGES.common.errors.fetchFailed);
 	});
@@ -76,7 +76,7 @@ describe("createSighting", () => {
 		await expect(
 			createSighting({
 				userId: USER_ID,
-				formValues: CREATE_SIGHTING_INPUTS,
+				formValues: CREATE_MUTATION_VALUES,
 			}),
 		).rejects.toThrow(msg);
 	});

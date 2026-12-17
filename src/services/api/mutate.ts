@@ -5,19 +5,23 @@ import { tablesDB } from "@/lib/appwrite";
 import { getErrorMessage } from "@/services/errors/get-error-message";
 import type { SightingMutation } from "@/types/forms";
 
-export const birdId = "6af3a497003101bcab37"; // TODO(MVP2)
-
 /** Add a new sighting in Appwrite db. */
-export async function createSighting({ userId, formValues }: SightingMutation) {
+export async function createSighting({
+	userId,
+	formValues,
+}: {
+	userId: string;
+	formValues: SightingMutation;
+}) {
 	try {
 		await tablesDB.createRow({
 			databaseId: CONFIG.DATABASE_ID,
 			tableId: TABLES.sightings.tableId,
 			rowId: ID.unique(),
 			data: {
-				bird: birdId,
+				bird: formValues.bird,
 				date: formValues.date,
-				notes: formValues.notes,
+				notes: formValues.notes.trim() || null,
 			},
 			permissions: [
 				Permission.read(Role.user(userId)),
