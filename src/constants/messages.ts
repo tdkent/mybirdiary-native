@@ -31,6 +31,7 @@ export const MESSAGES = {
 			species: "Species",
 		},
 		sort: {
+			title: "Sort By",
 			commonNameAsc: "Common Name (A-Z)",
 			commonNameDesc: "Common Name (Z-A)",
 			scientificNameAsc: "Scientific Name (A-Z)",
