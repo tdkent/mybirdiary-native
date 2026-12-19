@@ -144,6 +144,11 @@ describe("getListData", () => {
 			msg: MESSAGES.common.errors.appwriteUnexpected,
 		},
 	])("$type error throws with correct message", async ({ type, code, msg }) => {
+		global.console = {
+			...console,
+			error: jest.fn(),
+		};
+
 		mockListRows.mockRejectedValueOnce(
 			new AppwriteException("xxx", code, type),
 		);

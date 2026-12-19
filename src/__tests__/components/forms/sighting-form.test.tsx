@@ -16,6 +16,7 @@ import {
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
+import { flushFlashList } from "@/test/flash-list";
 import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
 import { createTestQueryClient, renderWithClient } from "@/test/query-client";
 
@@ -304,6 +305,7 @@ describe("SightingForm", () => {
 			await submitValidForm();
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			await flushFlashList();
 			expect(mockGetListData).toHaveBeenCalledTimes(2);
 		});
 	});

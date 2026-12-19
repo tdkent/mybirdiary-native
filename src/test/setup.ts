@@ -75,12 +75,6 @@ jest.mock("@/components/list/toolbar", () => ({
 	default: () => null,
 }));
 
-// Console
-// global.console = {
-// 	...console,
-// 	error: jest.fn(),
-// };
-
 beforeEach(() => {
 	jest.clearAllMocks();
 });

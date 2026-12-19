@@ -25,11 +25,13 @@ describe("BirdFamiliesScreen", () => {
 	test("displays the expected screen heading", async () => {
 		mockGetListData.mockResolvedValue(MOCK_EMPTY_LIST_PAGE);
 
-		const { findByText } = await renderWithClient(<BirdFamiliesScreen />);
+		const { getByText, findByText } = await renderWithClient(
+			<BirdFamiliesScreen />,
+		);
 
-		expect(
-			await findByText(MESSAGES.birdFamilies.titles.index),
-		).toBeOnTheScreen();
+		// Wait for data to finish loading
+		expect(await findByText(MESSAGES.common.empty.list)).toBeOnTheScreen();
+		expect(getByText(MESSAGES.birdFamilies.titles.index)).toBeOnTheScreen();
 	});
 
 	test("pressing an item navigates to correct bird family details screen", async () => {

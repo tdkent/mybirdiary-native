@@ -13,6 +13,7 @@ import {
 	SIGHTING_SORT_COLUMN,
 	USER_ID,
 } from "@/test/fixtures";
+import { flushFlashList } from "@/test/flash-list";
 import {
 	MOCK_EMPTY_LIST_PAGE,
 	MOCK_LIST_PAGE_BIRD_FAMILIES,
@@ -72,6 +73,7 @@ describe("List", () => {
 			);
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			await flushFlashList();
 			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith({
 				table: "birds",
@@ -87,6 +89,7 @@ describe("List", () => {
 				<List table="birds" sort={BIRD_SORT_COLUMN} />,
 			);
 			await findByText(BIRD_GREEN_HERON.commonName);
+			await flushFlashList();
 
 			expect(
 				queryClient.getQueryData([
@@ -112,6 +115,7 @@ describe("List", () => {
 			expect(
 				await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName),
 			).toBeOnTheScreen();
+			await flushFlashList();
 			expect(getByText(BIRD_FAMILY_ARDEIDAE.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith({
 				table: "birdFamilies",
@@ -127,6 +131,7 @@ describe("List", () => {
 				<List table="birdFamilies" sort={BIRD_FAMILY_OR_ORDER_SORT_COLUMN} />,
 			);
 			await findByText(BIRD_FAMILY_ACCIPITRIDAE.commonName);
+			await flushFlashList();
 
 			expect(
 				queryClient.getQueryData([
@@ -152,6 +157,7 @@ describe("List", () => {
 			expect(
 				await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName),
 			).toBeOnTheScreen();
+			await flushFlashList();
 			expect(getByText(BIRD_ORDER_PELECANIFORMES.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith({
 				table: "birdOrders",
@@ -167,6 +173,7 @@ describe("List", () => {
 				<List table="birdOrders" sort={BIRD_FAMILY_OR_ORDER_SORT_COLUMN} />,
 			);
 			await findByText(BIRD_ORDER_ACCIPITRIFORMES.commonName);
+			await flushFlashList();
 
 			expect(
 				queryClient.getQueryData([
@@ -190,6 +197,7 @@ describe("List", () => {
 			);
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			await flushFlashList();
 			expect(getByText(BIRD_GREAT_BLUE_HERON.commonName)).toBeOnTheScreen();
 			expect(mockGetListData).toHaveBeenCalledWith({
 				table: "sightings",
@@ -205,6 +213,7 @@ describe("List", () => {
 				<List table="sightings" userId={USER_ID} sort={SIGHTING_SORT_COLUMN} />,
 			);
 			await findByText(BIRD_GREEN_HERON.commonName);
+			await flushFlashList();
 
 			expect(mockGetListData).toHaveBeenCalledWith({
 				table: "sightings",

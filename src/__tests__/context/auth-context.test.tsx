@@ -130,6 +130,10 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache when login fails", async () => {
+			global.console = {
+				...console,
+				error: jest.fn(),
+			};
 			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent isLogin />
@@ -373,6 +377,10 @@ describe("AuthContext", () => {
 		});
 
 		test("displays an error if logout fails", async () => {
+			global.console = {
+				...console,
+				error: jest.fn(),
+			};
 			const { getByRole, findByText } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
@@ -394,6 +402,10 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache if logout fails", async () => {
+			global.console = {
+				...console,
+				error: jest.fn(),
+			};
 			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
