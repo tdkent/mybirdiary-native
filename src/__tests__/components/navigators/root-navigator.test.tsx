@@ -25,13 +25,9 @@ const renderWithIndex = (index: () => ReactElement | null) =>
 	renderRouter({ _layout: RootNavigator, index });
 
 describe("RootNavigator screen error boundary", () => {
-	global.console = {
-		...console,
-		warn: jest.fn(),
-		error: jest.fn(),
-	};
-
 	beforeEach(() => {
+		jest.spyOn(console, "warn").mockImplementation(() => {});
+		jest.spyOn(console, "error").mockImplementation(() => {});
 		mockUseAuth.mockReturnValue(MOCK_DEFAULT_AUTH_CONTEXT);
 	});
 

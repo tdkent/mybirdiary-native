@@ -79,8 +79,11 @@ beforeEach(() => {
 	jest.clearAllMocks();
 });
 
-// renderRouter turns on fake timers and never turns them off, so later tests in
-// the same file would run with timers that never fire unless advanced.
 afterEach(() => {
+	// renderRouter turns on fake timers and never turns them off, so later tests
+	// in the same file would run with timers that never fire unless advanced.
 	jest.useRealTimers();
+	// Undo jest.spyOn mocks, such as silencing console.error, so they don't leak
+	// into later tests. In Jest 30 this doesn't reset plain jest.fn() mocks.
+	jest.restoreAllMocks();
 });
