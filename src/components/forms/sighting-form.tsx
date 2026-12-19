@@ -59,7 +59,7 @@ export default function SightingForm({ userId }: Props) {
 		}) => createSighting({ userId, formValues }),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
-				queryKey: queryKeys.list({ table: "sightings", userId }),
+				queryKey: queryKeys.lists({ table: "sightings", userId }),
 			});
 			router.push("/sightings");
 		},

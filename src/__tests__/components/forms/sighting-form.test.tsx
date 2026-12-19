@@ -4,6 +4,7 @@ import { View } from "react-native";
 import SightingForm from "@/components/forms/sighting-form";
 import List from "@/components/list/list";
 import { MESSAGES } from "@/constants/messages";
+import { TABLES } from "@/constants/tables";
 import { UI } from "@/constants/ui";
 import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
@@ -15,6 +16,7 @@ import {
 	SIGHTING_GREEN_HERON,
 	USER_ID,
 } from "@/test/fixtures";
+import { flushFlashList } from "@/test/flash-list";
 import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
 import { createTestQueryClient, renderWithClient } from "@/test/query-client";
 
@@ -289,7 +291,11 @@ describe("SightingForm", () => {
 			const { findByText } = await renderWithClient(
 				<View>
 					<SightingForm userId={USER_ID} />
-					<List table="sightings" userId={USER_ID} />
+					<List
+						table="sightings"
+						userId={USER_ID}
+						sort={TABLES.sightings.sortColumns[0]}
+					/>
 				</View>,
 				queryClient,
 			);
@@ -299,6 +305,7 @@ describe("SightingForm", () => {
 			await submitValidForm();
 
 			expect(await findByText(BIRD_GREEN_HERON.commonName)).toBeOnTheScreen();
+			await flushFlashList();
 			expect(mockGetListData).toHaveBeenCalledTimes(2);
 		});
 	});

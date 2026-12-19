@@ -11,11 +11,6 @@ jest.mock("@/hooks/use-auth", () => ({
 	useAuth: jest.fn(),
 }));
 
-global.console = {
-	...console,
-	warn: jest.fn(),
-};
-
 const mockUseAuth = jest.mocked(useAuth);
 
 const TEST_ERROR = "test render error";
@@ -30,6 +25,12 @@ const renderWithIndex = (index: () => ReactElement | null) =>
 	renderRouter({ _layout: RootNavigator, index });
 
 describe("RootNavigator screen error boundary", () => {
+	global.console = {
+		...console,
+		warn: jest.fn(),
+		error: jest.fn(),
+	};
+
 	beforeEach(() => {
 		mockUseAuth.mockReturnValue(MOCK_DEFAULT_AUTH_CONTEXT);
 	});

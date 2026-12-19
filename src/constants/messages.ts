@@ -30,6 +30,14 @@ export const MESSAGES = {
 			scientificName: "Scientific Name",
 			species: "Species",
 		},
+		sort: {
+			commonNameAsc: "Common Name (A-Z)",
+			commonNameDesc: "Common Name (Z-A)",
+			scientificNameAsc: "Scientific Name (A-Z)",
+			scientificNameDesc: "Scientific Name (Z-A)",
+			sightingDateAsc: "Sighting Date (Old-New)",
+			sightingDateDesc: "Sighting Date (New-Old)",
+		},
 		actions: {
 			back: "Go Back",
 			home: "Go Home",

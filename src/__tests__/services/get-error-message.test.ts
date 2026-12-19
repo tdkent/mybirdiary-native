@@ -31,6 +31,11 @@ describe("getErrorMessage", () => {
 	test.each(appwriteErrors)(
 		"match appwrite type to error message: %s",
 		({ type, msg }) => {
+			global.console = {
+				...console,
+				error: jest.fn(),
+			};
+
 			const errorMsg = getErrorMessage(new AppwriteException("xxx", 400, type));
 			expect(errorMsg).toBe(msg);
 		},

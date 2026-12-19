@@ -1,5 +1,9 @@
 import type { Href } from "expo-router";
 import { CONFIG } from "@/constants/config";
+import {
+	SORTABLE_TABLE_COLUMNS,
+	type SortableTableColumn,
+} from "@/constants/db";
 import { MESSAGES } from "@/constants/messages";
 import type { BirdImage, RowFor, Sighting, TableName } from "@/types/db";
 import type { DescriptionListItem } from "@/types/ui";
@@ -11,6 +15,8 @@ interface TableConfig<K extends TableName> {
 	listSelect: string[];
 	/** Queries used to fetch details data. */
 	detailsSelect: string[];
+	/** Queries used to sort list data. */
+	sortColumns: SortableTableColumn[];
 	viewAllHref: Href;
 	listItem: (row: RowFor[K]) => {
 		href: Href;
@@ -38,6 +44,12 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 			"birdFamily.*",
 			"birdFamily.birdOrder.*",
 			"birdImages.*",
+		],
+		sortColumns: [
+			SORTABLE_TABLE_COLUMNS.searchName.asc,
+			SORTABLE_TABLE_COLUMNS.searchName.desc,
+			SORTABLE_TABLE_COLUMNS.scientificName.asc,
+			SORTABLE_TABLE_COLUMNS.scientificName.desc,
 		],
 		viewAllHref: "/birds",
 		listItem: (row) => ({
@@ -98,6 +110,12 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: false,
 		listSelect: ["*"],
 		detailsSelect: ["*", "birdOrder.*"],
+		sortColumns: [
+			SORTABLE_TABLE_COLUMNS.commonName.asc,
+			SORTABLE_TABLE_COLUMNS.commonName.desc,
+			SORTABLE_TABLE_COLUMNS.scientificName.asc,
+			SORTABLE_TABLE_COLUMNS.scientificName.desc,
+		],
 		viewAllHref: "/birds/families",
 		listItem: (row) => ({
 			href: {
@@ -142,6 +160,12 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: false,
 		listSelect: ["*"],
 		detailsSelect: ["*"],
+		sortColumns: [
+			SORTABLE_TABLE_COLUMNS.commonName.asc,
+			SORTABLE_TABLE_COLUMNS.commonName.desc,
+			SORTABLE_TABLE_COLUMNS.scientificName.asc,
+			SORTABLE_TABLE_COLUMNS.scientificName.desc,
+		],
 		viewAllHref: "/birds/orders",
 		listItem: (row) => ({
 			href: {
@@ -178,6 +202,10 @@ export const TABLES: { [K in TableName]: TableConfig<K> } = {
 		userScoped: true,
 		listSelect: ["*", "bird.*"],
 		detailsSelect: ["*", "bird.*"],
+		sortColumns: [
+			SORTABLE_TABLE_COLUMNS.date.desc,
+			SORTABLE_TABLE_COLUMNS.date.asc,
+		],
 		viewAllHref: "/sightings",
 		listItem: (row) => ({
 			href: {
@@ -213,6 +241,7 @@ function birdNameOrUnknown(row: Sighting) {
 	return row.bird.commonName;
 }
 
+/** Return primary or default image of bird. */
 function primaryImageOrDefault(images: BirdImage[]) {
 	const primary = images.find((img) => img.isPrimary);
 	if (!primary) return images[0];

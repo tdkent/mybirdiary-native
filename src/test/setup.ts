@@ -34,6 +34,10 @@ jest.mock("react-native-appwrite", () => ({
 			JSON.stringify({ method: "limit", values: [limit] }),
 		cursorAfter: (rowId: string) =>
 			JSON.stringify({ method: "cursorAfter", values: [rowId] }),
+		orderAsc: (col: string) =>
+			JSON.stringify({ method: "orderAsc", values: [col] }),
+		orderDesc: (col: string) =>
+			JSON.stringify({ method: "orderDesc", values: [col] }),
 	},
 
 	Permission: {
@@ -65,11 +69,11 @@ jest.mock("uniwind", () => ({
 	withUniwind: (component: React.ComponentType<unknown>) => component,
 }));
 
-// Console
-global.console = {
-	...console,
-	error: jest.fn(),
-};
+// Mock Stack.Toolbar
+jest.mock("@/components/list/toolbar", () => ({
+	__esModule: true,
+	default: () => null,
+}));
 
 beforeEach(() => {
 	jest.clearAllMocks();
