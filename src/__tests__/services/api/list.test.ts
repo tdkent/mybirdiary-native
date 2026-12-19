@@ -111,6 +111,7 @@ describe("getListData", () => {
 				Query.select(["*", "bird.*"]),
 				Query.limit(UI.list.limit),
 				Query.orderDesc(SIGHTING_SORT_COLUMN.col),
+				Query.orderDesc("$id"),
 			],
 		});
 		expect(result).toEqual({
@@ -209,6 +210,7 @@ describe("getListData", () => {
 					Query.select(["*", "bird.*"]),
 					Query.limit(UI.list.limit),
 					Query.orderDesc(SIGHTING_SORT_COLUMN.col),
+					Query.orderDesc("$id"),
 					Query.cursorAfter(SIGHTING_GREAT_BLUE_HERON.$id),
 				],
 			});

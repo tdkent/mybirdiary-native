@@ -19,13 +19,12 @@ export async function getListData<T extends TableName>({
 }) {
 	const { tableId, listSelect } = TABLES[table];
 
-	const sortOrder =
-		sort.order === "asc" ? Query.orderAsc(sort.col) : Query.orderDesc(sort.col);
+	const sortOrder = getSortOrder(table, sort);
 
 	const queries = [
 		Query.select(listSelect),
 		Query.limit(UI.list.limit),
-		sortOrder,
+		...sortOrder,
 	];
 
 	try {
@@ -45,4 +44,18 @@ export async function getListData<T extends TableName>({
 	} catch (e) {
 		throw new Error(getErrorMessage(e));
 	}
+}
+
+function getSortOrder(table: TableName, sort: SortableTableColumn) {
+	const sortQuery: string[] = [];
+
+	sort.order === "asc"
+		? sortQuery.push(Query.orderAsc(sort.col))
+		: sortQuery.push(Query.orderDesc(sort.col));
+
+	if (table === "sightings") {
+		sortQuery.push(Query.orderDesc("$id"));
+	}
+
+	return sortQuery;
 }
