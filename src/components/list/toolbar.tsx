@@ -5,10 +5,11 @@ import type { SortableTableColumn } from "@/constants/db";
 
 interface Props {
 	sortColumns: SortableTableColumn[];
+	sort: SortableTableColumn;
 	setSort: Dispatch<SetStateAction<SortableTableColumn>>;
 }
 
-export default function Toolbar({ sortColumns, setSort }: Props) {
+export default function Toolbar({ sortColumns, sort, setSort }: Props) {
 	return (
 		<Stack.Toolbar placement="right">
 			<Stack.Toolbar.Menu
@@ -24,6 +25,7 @@ export default function Toolbar({ sortColumns, setSort }: Props) {
 						<Stack.Toolbar.MenuAction
 							key={item.id}
 							onPress={() => setSort(item)}
+							isOn={sort.id === item.id}
 						>
 							{item.label}
 						</Stack.Toolbar.MenuAction>

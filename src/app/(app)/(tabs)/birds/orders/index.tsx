@@ -13,7 +13,7 @@ export default function BirdOrdersScreen() {
 
 	return (
 		<ThemedSafeView>
-			<Toolbar sortColumns={sortColumns} setSort={setSort} />
+			<Toolbar sortColumns={sortColumns} sort={sort} setSort={setSort} />
 			<ThemedText variant="heading">
 				{MESSAGES.birdOrders.titles.index}
 			</ThemedText>

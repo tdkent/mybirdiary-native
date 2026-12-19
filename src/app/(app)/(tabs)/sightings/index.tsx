@@ -16,7 +16,7 @@ export default function SightingsScreen() {
 
 	return (
 		<ThemedSafeView>
-			<Toolbar sortColumns={sortColumns} setSort={setSort} />
+			<Toolbar sortColumns={sortColumns} sort={sort} setSort={setSort} />
 			<ThemedText variant="heading">
 				{MESSAGES.sightings.titles.index}
 			</ThemedText>
