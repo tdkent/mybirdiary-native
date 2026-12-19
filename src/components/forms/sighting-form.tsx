@@ -14,7 +14,6 @@ import { MESSAGES } from "@/constants/messages";
 import { queryKeys } from "@/lib/query-keys";
 import { createSighting } from "@/services/api/mutate";
 import { SightingSchema } from "@/services/validation/sighting";
-import { SIGHTING_SORT_COLUMN } from "@/test/fixtures";
 import type { SightingFormInputs, SightingMutation } from "@/types/forms";
 import { getOneYearAgo, getToday } from "@/utils/dates";
 
@@ -60,11 +59,7 @@ export default function SightingForm({ userId }: Props) {
 		}) => createSighting({ userId, formValues }),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
-				queryKey: queryKeys.list({
-					table: "sightings",
-					userId,
-					sort: SIGHTING_SORT_COLUMN,
-				}),
+				queryKey: queryKeys.lists({ table: "sightings", userId }),
 			});
 			router.push("/sightings");
 		},

@@ -4,6 +4,7 @@ import { View } from "react-native";
 import SightingForm from "@/components/forms/sighting-form";
 import List from "@/components/list/list";
 import { MESSAGES } from "@/constants/messages";
+import { TABLES } from "@/constants/tables";
 import { UI } from "@/constants/ui";
 import { getListData } from "@/services/api/list";
 import { createSighting } from "@/services/api/mutate";
@@ -13,7 +14,6 @@ import {
 	BLUE_JAY_VALID,
 	NO_RESULTS_INPUT,
 	SIGHTING_GREEN_HERON,
-	SIGHTING_SORT_COLUMN,
 	USER_ID,
 } from "@/test/fixtures";
 import { MOCK_EMPTY_LIST_PAGE, MOCK_LIST_PAGE_SIGHTINGS } from "@/test/mocks";
@@ -293,7 +293,7 @@ describe("SightingForm", () => {
 					<List
 						table="sightings"
 						userId={USER_ID}
-						sort={SIGHTING_SORT_COLUMN}
+						sort={TABLES.sightings.sortColumns[0]}
 					/>
 				</View>,
 				queryClient,

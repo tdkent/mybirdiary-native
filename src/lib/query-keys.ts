@@ -10,6 +10,11 @@ export const queryKeys = {
 
 		return [table] as const;
 	},
+	/** Use to invalidate all lists and sort orders. */
+	lists: ({ table, userId }: { table: TableName; userId?: string }) => {
+		const key = queryKeys.all({ table, userId });
+		return [...key, "list"] as const;
+	},
 	list: ({
 		table,
 		userId,
@@ -19,8 +24,8 @@ export const queryKeys = {
 		userId?: string;
 		sort: SortableTableColumn;
 	}) => {
-		const key = queryKeys.all({ table, userId });
-		return [...key, "list", { sort: sort.id }] as const;
+		const key = queryKeys.lists({ table, userId });
+		return [...key, { sort: sort.id }] as const;
 	},
 	detail: ({
 		table,

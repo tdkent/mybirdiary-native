@@ -1,3 +1,4 @@
+import { TABLES } from "@/constants/tables";
 import { queryKeys } from "@/lib/query-keys";
 import {
 	BIRD_GREEN_HERON,
@@ -95,6 +96,33 @@ describe("queryKeys factory", () => {
 		});
 	});
 
+	describe("lists", () => {
+		test("returns the sightings list prefix without a sort", () => {
+			expect(
+				queryKeys.lists({ table: "sightings", userId: USER_ID }),
+			).toStrictEqual(["sightings", USER_ID, "list"]);
+		});
+
+		test("returns the birds list prefix without a user", () => {
+			expect(queryKeys.lists({ table: "birds" })).toStrictEqual([
+				"birds",
+				"list",
+			]);
+		});
+
+		test("is a prefix of list keys in every sort order", () => {
+			const lists = queryKeys.lists({ table: "sightings", userId: USER_ID });
+
+			for (const sort of TABLES.sightings.sortColumns) {
+				expect(
+					queryKeys
+						.list({ table: "sightings", userId: USER_ID, sort })
+						.slice(0, lists.length),
+				).toEqual(lists);
+			}
+		});
+	});
+
 	describe("all", () => {
 		test.each([
 			{ table: "sightings" as const, userId: USER_ID },
@@ -103,6 +131,9 @@ describe("queryKeys factory", () => {
 		])("is a prefix of $table list and detail keys", ({ table, userId }) => {
 			const all = queryKeys.all({ table, userId });
 
+			expect(queryKeys.lists({ table, userId }).slice(0, all.length)).toEqual(
+				all,
+			);
 			expect(
 				queryKeys
 					.list({ table, userId, sort: BIRD_SORT_COLUMN })
