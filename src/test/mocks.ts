@@ -81,6 +81,12 @@ export const MOCK_APPWRITE_LIST_BIRDS = Object.freeze({
 	total: 2,
 });
 
+/** Appwrite list with 1 bird, unlike the 2-bird list */
+export const MOCK_APPWRITE_LIST_ONE_BIRD = Object.freeze({
+	rows: [BIRD_GREAT_BLUE_HERON],
+	total: 1,
+});
+
 /** Appwrite list with 2 bird families */
 export const MOCK_APPWRITE_LIST_BIRD_FAMILIES = Object.freeze({
 	rows: [BIRD_FAMILY_ARDEIDAE, BIRD_FAMILY_ACCIPITRIDAE],
@@ -104,6 +110,9 @@ export const MOCK_EMPTY_LIST_PAGE = listPage(MOCK_EMPTY_APPWRITE_LIST);
 
 /** List page with 2 birds */
 export const MOCK_LIST_PAGE_BIRDS = listPage(MOCK_APPWRITE_LIST_BIRDS);
+
+/** List page with 1 bird, for telling a refetch apart from the first load */
+export const MOCK_LIST_PAGE_ONE_BIRD = listPage(MOCK_APPWRITE_LIST_ONE_BIRD);
 
 /** List page with 2 bird families */
 export const MOCK_LIST_PAGE_BIRD_FAMILIES = listPage(

@@ -78,3 +78,9 @@ jest.mock("@/components/list/toolbar", () => ({
 beforeEach(() => {
 	jest.clearAllMocks();
 });
+
+// renderRouter turns on fake timers and never turns them off, so later tests in
+// the same file would run with timers that never fire unless advanced.
+afterEach(() => {
+	jest.useRealTimers();
+});
