@@ -153,10 +153,17 @@ export const MESSAGES = {
 		},
 		titles: {
 			index: "My Account",
+			settings: "Settings",
 		},
 		body: "Show account and profile info. Session options.",
+		fields: {
+			colorTheme: "Color Theme",
+		},
 		actions: {
 			logout: "Log out",
+			light: "Light",
+			dark: "Dark",
+			system: "System",
 		},
 	},
 	notFound: {

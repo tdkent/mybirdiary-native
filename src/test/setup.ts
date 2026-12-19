@@ -65,7 +65,13 @@ jest.mock("react-native-appwrite", () => ({
 
 // Uniwind
 jest.mock("uniwind", () => ({
-	useUniwind: jest.fn(),
+	Uniwind: {
+		setTheme: jest.fn(),
+	},
+	useUniwind: jest.fn().mockReturnValue({
+		theme: "system",
+		hasAdaptiveThemes: true,
+	}),
 	withUniwind: (component: React.ComponentType<unknown>) => component,
 }));
 
