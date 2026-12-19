@@ -2,6 +2,7 @@ import { Platform } from "expo";
 import { Stack } from "expo-router";
 import type { Dispatch, SetStateAction } from "react";
 import type { SortableTableColumn } from "@/constants/db";
+import { MESSAGES } from "@/constants/messages";
 
 interface Props {
 	sortColumns: SortableTableColumn[];
@@ -18,7 +19,7 @@ export default function Toolbar({ sortColumns, sort, setSort }: Props) {
 						? "arrow.up.arrow.down"
 						: require("@/assets/icons/sort.png")
 				}
-				title="Sort By:"
+				title={MESSAGES.common.sort.title}
 			>
 				{sortColumns.map((item) => {
 					return (

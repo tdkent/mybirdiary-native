@@ -69,10 +69,7 @@ describe("createSighting", () => {
 			msg: MESSAGES.common.errors.appwriteUnexpected,
 		},
 	])("$type error throws with correct message", async ({ type, code, msg }) => {
-		global.console = {
-			...console,
-			error: jest.fn(),
-		};
+		jest.spyOn(console, "error").mockImplementation(() => {});
 
 		mockCreateRow.mockRejectedValueOnce(
 			new AppwriteException("xxx", code, type),

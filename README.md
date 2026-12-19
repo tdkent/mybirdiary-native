@@ -31,6 +31,7 @@ The application is still in early development, with the second milestone (MVP #2
 - [ ] Apply basic styling
 - [ ] Add manual light/dark mode switcher
 - [x] Paginate lists (infinite scroll)
+- [x] Sort lists
 
 ### Limitations and stubs
 
@@ -171,9 +172,9 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 `birds`
 
 - `$id`: stable uuid
-- `commonName`: common name of the bird species (varchar (64), required)
-- `searchName`: common name with some special characters removed, used for search and sorting (varchar (64), required)
-- `scientificName`: scientific name of the bird species (varchar (64), required)
+- `commonName`: common name of the bird species (varchar (64), required, unique)
+- `searchName`: common name with some special characters removed, used for search and sorting (varchar (64), required, unique)
+- `scientificName`: scientific name of the bird species (varchar (64), required, unique)
 - `description`: description of the bird (varchar (255), required)
 - `birdImages`: all images of the bird (from two-way `bird_images` relationship)
 - `birdFamily`: family of bird (relationship)
@@ -188,8 +189,8 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 `bird_families`
 
 - `$id`: stable uuid
-- `commonName`: common name of the bird family (varchar (64), required)
-- `scientificName`: scientific name of the bird family (varchar (64), required)
+- `commonName`: common name of the bird family (varchar (64), required, unique)
+- `scientificName`: scientific name of the bird family (varchar (64), required, unique)
 - `description`: description of the bird family (varchar (255), required)
 - `birds`: all birds related to the family (from two-way `birds` relationship)
 - `birdOrder`: order of bird family (relationship)
@@ -204,8 +205,8 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 `bird_orders`
 
 - `$id`: stable uuid
-- `commonName`: common name of the bird order (varchar (64), required)
-- `scientificName`: scientific name of the bird order (varchar (64), required)
+- `commonName`: common name of the bird order (varchar (64), required, unique)
+- `scientificName`: scientific name of the bird order (varchar (64), required, unique)
 - `description`: description of the bird order (varchar (255), required)
 - `birdFamilies`: all bird families related to the order (from two-way `bird_families` relationship)
 - `$createdAt`: auto-generated when row is created (datetime)
@@ -217,7 +218,7 @@ Uses [Appwrite TablesDB](https://appwrite.io/docs/products/databases/tablesdb)
 - `author`: cleaned up author string for display (varchar (255), required)
 - `authorOriginal`: original author attribution copied from source (varchar (255), required)
 - `license`: usage license of the image (varchar (64), required)
-- `imageKey`: key used to fetch image from bucket (varchar (64), required)
+- `imageKey`: key used to fetch image from bucket (varchar (64), required, unique)
 - `variant`: variation of depicted bird (enum: "Adult", "Juvenile")
 - `isPrimary`: if true, use image as header (boolean, default `false`)
 - `bird`: bird depicted in the image (relationship)
@@ -388,33 +389,38 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 
 ### Where tests live
 
-| Folder                      | What it covers                                                                                                            |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `src/__tests__/components/` | Forms, generic `List` and `Details`, `DescriptionList`, `GoBackButton`, `ImageAttribution`, root navigator error boundary |
-| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                                      |
-| `src/__tests__/context/`    | Auth context                                                                                                              |
-| `src/__tests__/hooks/`      | `useUser`                                                                                                                 |
-| `src/__tests__/lib/`        | Query key factory, route param validation                                                                                 |
-| `src/__tests__/screens/`    | Each route screen                                                                                                         |
-| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping                             |
-| `src/test/`                 | Not tests: Jest env and setup, test `QueryClient` helpers, static data and Appwrite/auth mocks                            |
+| Folder                      | What it covers                                                                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/__tests__/components/` | Forms, generic `List` and `Details`, the list sort `Toolbar`, `DescriptionList`, `GoBackButton`, `ImageAttribution`, root navigator error boundary |
+| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                                                               |
+| `src/__tests__/context/`    | Auth context                                                                                                                                       |
+| `src/__tests__/hooks/`      | `useUser`                                                                                                                                          |
+| `src/__tests__/lib/`        | Query key factory, route param validation                                                                                                          |
+| `src/__tests__/screens/`    | Each route screen                                                                                                                                  |
+| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping                                                      |
+| `src/test/`                 | Not tests: Jest env and setup, test helpers, static data and Appwrite/auth mocks                                                                   |
 
 `src/test/` holds:
 
 - `env.ts`: fixed `EXPO_PUBLIC_*` values, set before any module loads, so tests don't need a `.env`
 - `setup.ts`: the global mocks below
 - `query-client.tsx`: `renderWithClient`, `createTestQueryClient` and `createQueryWrapper`
-- `fixtures.ts`: static test data, including a default Appwrite row and full bird, bird image, family, order and sighting rows built on it. Every full bird row has at least one image, like the production data. The `_BASE` bird rows have no images and exist only so image rows can point back to their bird.
+- `fixtures.ts`: static test data, including a default Appwrite row and full bird, bird image, family, order and sighting rows built on it. Every full bird row has at least one image, like the production data. The `_BASE` bird rows have no images and exist only so image rows can point back to their bird. It also has sort options for `services/api` and query key tests; component and screen tests use the real ones from `TABLES[table].sortColumns`.
 - `mocks.ts`: Appwrite lists, the list pages built from them (`MOCK_LIST_PAGE_*`), edge-case rows (sighting with no bird, sighting with no notes), `MOCK_USER` and the default auth context
+- `flash-list.ts`: `flushFlashList()`, which lets FlashList finish loading inside `act`. Await it once a list's rows are on screen, or React warns about an update to FlashList that wasn't wrapped in `act(...)`. It hangs under fake timers, so it doesn't work in tests that call `renderRouter`.
+- `stack-toolbar.tsx`: `MockStackToolbar`, stand-ins for `Stack.Toolbar`, `Menu` and `MenuAction`. The real ones send their items to the native header, which Jest can't render, so tests of the sort menu mock `expo-router`'s `Stack.Toolbar` with these. They render the menu title as text and each action as a radio button that's checked when `isOn` is true.
 
 ### Global mocks
 
 `src/test/setup.ts` mocks these modules for every test:
 
-- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query` (`select`, `limit` and `cursorAfter`), `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
+- `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query` (`select`, `limit`, `cursorAfter`, `orderAsc` and `orderDesc`), `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
 - `uniwind`
+- `components/list/toolbar`: replaced with a component that renders nothing, since `Stack.Toolbar` needs a navigator. `toolbar.test.tsx` and the sort test in `birds.test.tsx` undo this with `jest.unmock` and use `MockStackToolbar`.
 
-Before each test it also clears all mocks and silences `console.error`.
+Before each test it clears all mocks. After each test it switches back to real timers, because `renderRouter` turns on fake timers and never turns them off, and restores `jest.spyOn` mocks.
+
+`console.error` isn't silenced globally, so unexpected React errors print. Tests that expect an error silence it themselves with `jest.spyOn(console, "error").mockImplementation(() => {})`.
 
 TanStack Query is **not** mocked. Components that use it are rendered inside a real test `QueryClient` with `renderWithClient`, and tests control the data by mocking the `services/api` modules.
 
@@ -456,7 +462,8 @@ It doesn't run on PRs that only change `.husky/`, `assets/`, `README.md`, `CLAUD
 
 ```text
 assets/
-└── bird-images/         bird image files (gitignored)
+├── bird-images/         bird image files (gitignored)
+└── icons/               Android sort menu icon
 data/                    seed CSVs for Appwrite import (gitignored)
 src/
 ├── app/                 Expo Router screens and layouts
@@ -470,10 +477,10 @@ src/
 │   ├── details/         generic Details, DescriptionList, NotFound
 │   ├── forms/           auth-form, sighting-form
 │   │   └── inputs/      bird name input with fuzzy search, search results
-│   ├── list/            generic List and ListItem
+│   ├── list/            generic List and ListItem, sort Toolbar
 │   ├── navigators/      root-navigator with Stack.Protected and the screen error boundary
 │   └── ui/              themed primitives, splash, ScreenErrorBoundary
-├── constants/           bird search data, config, licenses, messages, navigation, tables, ui
+├── constants/           bird search data, config, sortable columns (db), licenses, messages, navigation, tables, ui
 ├── context/             auth context
 ├── hooks/               use-auth, use-user
 ├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle, route param validation
@@ -484,7 +491,7 @@ src/
 ├── types/               db, forms, ui
 ├── utils/               date helpers
 ├── __tests__/           Jest tests
-└── test/                Jest env and setup, test QueryClient, fixtures, mocks
+└── test/                Jest env and setup, test QueryClient, fixtures, mocks, FlashList and Stack.Toolbar helpers
 ```
 
 See [CLAUDE.md](CLAUDE.md) for coding conventions and how the data layer fits together.

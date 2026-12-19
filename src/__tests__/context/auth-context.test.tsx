@@ -130,10 +130,7 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache when login fails", async () => {
-			global.console = {
-				...console,
-				error: jest.fn(),
-			};
+			jest.spyOn(console, "error").mockImplementation(() => {});
 			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent isLogin />
@@ -276,6 +273,7 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache if registration fails", async () => {
+			jest.spyOn(console, "error").mockImplementation(() => {});
 			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
@@ -377,10 +375,7 @@ describe("AuthContext", () => {
 		});
 
 		test("displays an error if logout fails", async () => {
-			global.console = {
-				...console,
-				error: jest.fn(),
-			};
+			jest.spyOn(console, "error").mockImplementation(() => {});
 			const { getByRole, findByText } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />
@@ -402,10 +397,7 @@ describe("AuthContext", () => {
 		});
 
 		test("does not clear the query cache if logout fails", async () => {
-			global.console = {
-				...console,
-				error: jest.fn(),
-			};
+			jest.spyOn(console, "error").mockImplementation(() => {});
 			const { findByText, getByRole, queryClient } = await renderWithClient(
 				<AuthProvider>
 					<AuthTestComponent />

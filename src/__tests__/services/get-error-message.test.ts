@@ -31,10 +31,7 @@ describe("getErrorMessage", () => {
 	test.each(appwriteErrors)(
 		"match appwrite type to error message: %s",
 		({ type, msg }) => {
-			global.console = {
-				...console,
-				error: jest.fn(),
-			};
+			jest.spyOn(console, "error").mockImplementation(() => {});
 
 			const errorMsg = getErrorMessage(new AppwriteException("xxx", 400, type));
 			expect(errorMsg).toBe(msg);
@@ -42,6 +39,8 @@ describe("getErrorMessage", () => {
 	);
 
 	test("unknown error returns correct message", () => {
+		jest.spyOn(console, "error").mockImplementation(() => {});
+
 		const msg = getErrorMessage(Error("unknown error"));
 		expect(msg).toBe(MESSAGES.common.errors.unknown);
 	});
