@@ -158,12 +158,15 @@ export const MESSAGES = {
 		body: "Show account and profile info. Session options.",
 		fields: {
 			colorTheme: "Color Theme",
+			lightTheme: "Light",
+			darkTheme: "Dark",
+			systemTheme: "System",
 		},
 		actions: {
 			logout: "Log out",
-			light: "Light",
-			dark: "Dark",
-			system: "System",
+		},
+		errors: {
+			themeStorage: "There was an error updating the color theme.",
 		},
 	},
 	notFound: {

@@ -1,3 +1,11 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// AsyncStorage: the package's in-memory mock. The native module throws on
+// import in Jest, so any suite that renders a component using it would fail.
+jest.mock("@react-native-async-storage/async-storage", () =>
+	require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+);
+
 // Appwrite
 jest.mock("react-native-appwrite", () => ({
 	Client: jest.fn().mockImplementation(() => ({
@@ -81,8 +89,11 @@ jest.mock("@/components/list/toolbar", () => ({
 	default: () => null,
 }));
 
-beforeEach(() => {
+beforeEach(async () => {
 	jest.clearAllMocks();
+	// clearAllMocks doesn't empty the mock's store, so saved values would
+	// otherwise carry over between tests.
+	await AsyncStorage.clear();
 });
 
 afterEach(() => {
