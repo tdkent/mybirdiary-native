@@ -10,6 +10,7 @@ import { queryClient } from "@/lib/query-client";
 import "../global.css";
 import "../lib/query-lifecycle";
 
+// Set fallback theme value synchronously
 Uniwind.setTheme("system");
 
 SplashScreen.preventAutoHideAsync();

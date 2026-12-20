@@ -27,9 +27,11 @@ The application is still in early development, with the second milestone (MVP #2
 - [x] Add new Bird Order list and details screens
 - [x] Display bird images
 - [x] Create sighting form uses production data
+- [ ] Edit sightings
+- [ ] Delete sightings
 - [x] Name input searches bird data to show auto-fill options
 - [ ] Apply basic styling
-- [ ] Add manual light/dark mode switcher
+- [x] Add manual light/dark mode switcher
 - [x] Paginate lists (infinite scroll)
 - [x] Sort lists
 
@@ -381,24 +383,22 @@ Updates any invalid package versions.
 
 Runs [expo-doctor](https://docs.expo.dev/develop/tools/#expo-doctor)
 
-
-
 ## Testing
 
 Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 
 ### Where tests live
 
-| Folder                      | What it covers                                                                                                                                     |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/__tests__/components/` | Forms, generic `List` and `Details`, the list sort `Toolbar`, `DescriptionList`, `GoBackButton`, `ImageAttribution`, root navigator error boundary |
-| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                                                               |
-| `src/__tests__/context/`    | Auth context                                                                                                                                       |
-| `src/__tests__/hooks/`      | `useUser`                                                                                                                                          |
-| `src/__tests__/lib/`        | Query key factory, route param validation                                                                                                          |
-| `src/__tests__/screens/`    | Each route screen                                                                                                                                  |
-| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping                                                      |
-| `src/test/`                 | Not tests: Jest env and setup, test helpers, static data and Appwrite/auth mocks                                                                   |
+| Folder                      | What it covers                                                                                                                                                               |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/__tests__/components/` | Forms, generic `List` and `Details`, the list sort `Toolbar`, `DescriptionList`, `GoBackButton`, `ImageAttribution`, `SplashScreenController`, root navigator error boundary |
+| `src/__tests__/constants/`  | `TABLES` row mappers                                                                                                                                                         |
+| `src/__tests__/context/`    | Auth context                                                                                                                                                                 |
+| `src/__tests__/hooks/`      | `useUser`, `useRestoreTheme`                                                                                                                                                 |
+| `src/__tests__/lib/`        | Query key factory, route param validation                                                                                                                                    |
+| `src/__tests__/screens/`    | Each route screen                                                                                                                                                            |
+| `src/__tests__/services/`   | API wrappers (`auth`, `list`, `details`, `mutate`), validation schemas, error-message mapping                                                                                |
+| `src/test/`                 | Not tests: Jest env and setup, test helpers, static data and Appwrite/auth mocks                                                                                             |
 
 `src/test/` holds:
 
@@ -415,16 +415,19 @@ Tests use Jest with the `jest-expo` preset and React Native Testing Library.
 `src/test/setup.ts` mocks these modules for every test:
 
 - `react-native-appwrite`: `Client`, `Account`, `TablesDB`, `ID` and `AppwriteException`, plus fakes for `Query` (`select`, `limit`, `cursorAfter`, `orderAsc` and `orderDesc`), `Permission` and `Role` that return the same strings as the real SDK. No test reaches a real Appwrite backend.
-- `uniwind`
+- `uniwind`: `Uniwind.setTheme` is a `jest.fn()`, and `useUniwind()` returns the system theme
+- `@react-native-async-storage/async-storage`: the package's own in-memory Jest mock, since the native module throws on import in Jest. Tests can override a read with `mockResolvedValueOnce`.
 - `components/list/toolbar`: replaced with a component that renders nothing, since `Stack.Toolbar` needs a navigator. `toolbar.test.tsx` and the sort test in `birds.test.tsx` undo this with `jest.unmock` and use `MockStackToolbar`.
 
-Before each test it clears all mocks. After each test it switches back to real timers, because `renderRouter` turns on fake timers and never turns them off, and restores `jest.spyOn` mocks.
+Before each test it clears all mocks and empties the AsyncStorage mock's store. After each test it switches back to real timers, because `renderRouter` turns on fake timers and never turns them off, and restores `jest.spyOn` mocks.
 
 `console.error` isn't silenced globally, so unexpected React errors print. Tests that expect an error silence it themselves with `jest.spyOn(console, "error").mockImplementation(() => {})`.
 
 TanStack Query is **not** mocked. Components that use it are rendered inside a real test `QueryClient` with `renderWithClient`, and tests control the data by mocking the `services/api` modules.
 
 The bird search data (`src/constants/bird-search.json`) isn't mocked either. The sighting form looks up bird IDs in it, so a bird fixture used in a form test needs the same `$id` and `commonName` as its row in that file.
+
+`@expo/ui` components, such as the theme switcher's `Picker`, render as native view nodes in Jest. Their text isn't queryable and a `Picker` can't be pressed, so testing one needs an `@expo/ui` mock.
 
 ### Testing scripts
 
@@ -479,10 +482,10 @@ src/
 │   │   └── inputs/      bird name input with fuzzy search, search results
 │   ├── list/            generic List and ListItem, sort Toolbar
 │   ├── navigators/      root-navigator with Stack.Protected and the screen error boundary
-│   └── ui/              themed primitives, splash, ScreenErrorBoundary
+│   └── ui/              themed primitives, splash, ScreenErrorBoundary, ThemeSwitcher
 ├── constants/           bird search data, config, sortable columns (db), licenses, messages, navigation, tables, ui
 ├── context/             auth context
-├── hooks/               use-auth, use-user
+├── hooks/               use-auth, use-user, use-restore-theme
 ├── lib/                 Appwrite client, QueryClient, query keys, query lifecycle, route param validation
 ├── services/
 │   ├── api/             Appwrite auth, list, details, mutate
